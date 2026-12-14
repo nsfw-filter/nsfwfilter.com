@@ -2,7 +2,7 @@
 title: "How we got a ViT NSFW model running in the browser"
 date: 2026-07-02T10:07:21+05:30
 image: "images/news/new-model/cover.jpg"
-image_alt: "A strip of film with ordinary photos, one blurred and crossed out in red, under the words A ViT model running in the browser"
+image_alt: "A ViT model running in the browser, beside a screenshot of the NSFW Filter popup over a page of blurred images"
 type: "regular"
 description: "How we benchmarked open NSFW models for v3.0.0, picked Marqo's ViT-Tiny, and converted it from PyTorch to TensorFlow.js so it runs inside the extension."
 draft: false

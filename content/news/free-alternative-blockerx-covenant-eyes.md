@@ -2,7 +2,7 @@
 title: "A free alternative to BlockerX and Covenant Eyes"
 date: 2026-06-14T17:00:00+05:30
 image: "images/news/free-alternative-blockerx-covenant-eyes/cover.jpg"
-image_alt: "A strip of film with ordinary photos, one blurred and crossed out in red, under the words A free alternative to BlockerX and Covenant Eyes"
+image_alt: "A free alternative to BlockerX and Covenant Eyes, beside a screenshot of the NSFW Filter popup over a page of blurred images"
 type: "regular"
 description: "NSFW Filter is a free alternative to BlockerX and Covenant Eyes for blurring explicit images. No account, no reports. What it can replace and what not."
 draft: false

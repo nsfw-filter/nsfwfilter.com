@@ -3,7 +3,7 @@ title: "SafeSearch isn't enough"
 seoTitle: "Why SafeSearch misses explicit images on other sites"
 date: 2026-05-28T15:00:00+05:30
 image: "images/news/nsfw-filter-vs-safesearch/cover.jpg"
-image_alt: "A strip of film with ordinary photos, one blurred and crossed out in red, under the words SafeSearch isn't enough"
+image_alt: "SafeSearch isn't enough, beside a screenshot of the NSFW Filter popup over a page of blurred images"
 type: "regular"
 description: "SafeSearch filters Google's results, not the sites you open from them. NSFW Filter checks images on every page, on your device, and blurs explicit ones."
 draft: false

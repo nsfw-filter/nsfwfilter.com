@@ -2,7 +2,7 @@
 title: "NSFW image filter for Edge, Brave, Opera and Vivaldi"
 date: 2026-06-25T12:00:00+05:30
 image: "images/news/nsfw-image-filter-edge-brave-opera/cover.jpg"
-image_alt: "A strip of film with ordinary photos, one blurred and crossed out in red, under the words Works in Edge, Brave, Opera and Vivaldi"
+image_alt: "Works in Edge, Brave, Opera and Vivaldi, beside a screenshot of the NSFW Filter popup over a page of blurred images"
 type: "regular"
 description: "NSFW Filter blurs explicit images in Edge, Brave, Opera and Vivaldi, installed from the Chrome Web Store. Free, runs on your device, no account."
 draft: false

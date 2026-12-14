@@ -9,9 +9,7 @@
       {{- if $isPost }}
       {{- $kind := cond (in (slice "ph-release-2020" "v2.3.0" "v3.0.0" "v3.2.0" "how-we-added-a-more-accurate-model") .File.ContentBaseName) "Release" "Guide" }}
       <div class="byline">
-        {{ partial "picture.html" (dict "src" "images/people/navendu.jpg" "alt" "" "widths" (slice 88) "sizes" "44px") }}
         <div class="by">
-          <a href="https://navendu.me/" rel="author">Navendu Pottekkat</a>
           <span><span class="tag">{{ $kind }}</span><time datetime="{{ .PublishDate.Format "2006-01-02" }}">{{ .PublishDate.Format "Jan 2, 2006" }}</time><span aria-hidden="true">·</span><span>{{ .ReadingTime }} min read</span>{{ if ne (.Lastmod.Format "2006-01-02") (.PublishDate.Format "2006-01-02") }}<span aria-hidden="true">·</span><span>Updated <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod.Format "Jan 2, 2006" }}</time></span>{{ end }}</span>
         </div>
       </div>
@@ -30,18 +28,6 @@
     <div class="prose">
       {{ .Content | replaceRE "<table>" "<div class=\"table-wrap\"><table>" | replaceRE "</table>" "</table></div>" | safeHTML }}
     </div>
-    {{- if $isPost }}
-    <aside class="after">
-      <div class="author-box">
-        {{ partial "picture.html" (dict "src" "images/people/navendu.jpg" "alt" "" "widths" (slice 128) "sizes" "64px") }}
-        <div>
-          <b>Navendu Pottekkat</b>
-          <p>Navendu builds NSFW Filter and trained the model it runs. He writes about open source and on-device AI.</p>
-          <div class="links"><a href="https://navendu.me/">navendu.me</a><a href="https://github.com/pottekkat">GitHub</a></div>
-        </div>
-      </div>
-    </aside>
-    {{- end }}
   </div>
   {{- if $isPost }}
   {{- /* Hand-picked in front matter: date-based picks sent guide readers to

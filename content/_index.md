@@ -11,22 +11,29 @@ hero:
   image_alt: "The NSFW Filter popup open over a page of blurred images, showing 4,217 images blocked, the Blur effect selected and the strictness slider"
 
 stats:
-  - value: "96.4%"
+  - icon: "shield-check"
+    value: "96.4%"
     label: "of explicit photos blocked"
-  - value: "0.6%"
+  - icon: "check"
+    value: "0.6%"
     label: "of safe photos blocked by mistake"
-  - value: "3.7%"
+  - icon: "sparkles"
+    value: "3.7%"
     label: "of safe drawings and anime blocked by mistake"
-  - value: "11 MB"
+  - icon: "hard-drive"
+    value: "11 MB"
     label: "model, bundled in the extension"
 stats_note: "Measured at the default strictness on 18,242 held-out images, including 7,951 photos. [See the full results](/news/v3.2.0/)."
 
 steps:
-  - title: "Add it to your browser"
+  - icon: "download"
+    title: "Add it to your browser"
     text: "Install from the Chrome Web Store. It works in Chrome and in Edge, Brave, Opera and Vivaldi."
-  - title: "Browse as usual"
+  - icon: "globe"
+    title: "Browse as usual"
     text: "Images stay hidden while the model checks them, so an explicit one doesn't flash on screen first."
-  - title: "Explicit images stay blurred"
+  - icon: "droplet"
+    title: "Explicit images stay blurred"
     text: "Safe images appear as normal. Right-click a blurred image to unhide it if the filter got it wrong."
 
 features:

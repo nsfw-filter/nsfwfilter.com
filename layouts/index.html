@@ -30,7 +30,7 @@
     <h2 id="accuracy" class="sr-only">Accuracy</h2>
     <div class="stats">
       {{- range .Params.stats }}
-      <div class="stat"><b>{{ .value }}</b><span>{{ .label }}</span></div>
+      <div class="stat"><span class="ic">{{ partial "icon.html" (dict "name" .icon "size" 20) }}</span><b>{{ .value }}</b><span>{{ .label }}</span></div>
       {{- end }}
     </div>
     <p class="stats-note">{{ .Params.stats_note | markdownify }}</p>
@@ -41,12 +41,12 @@
   <div class="wrap">
     <div class="sec-head center">
       <span class="eyebrow">How it works</span>
-      <h2>Install once, then forget it's there</h2>
+      <h2>Install it and browse as usual</h2>
       <p>No account, no blocklist to keep up to date. The filter looks at the pixels of each image, so it works on sites nobody has ever listed.</p>
     </div>
     <ol class="steps">
-      {{- range .Params.steps }}
-      <li class="step"><h3>{{ .title }}</h3><p>{{ .text }}</p></li>
+      {{- range $i, $_ := .Params.steps }}
+      <li class="step"><div class="step-top"><span class="ic">{{ partial "icon.html" (dict "name" .icon "size" 22) }}</span><span class="step-n">Step {{ add $i 1 }}</span></div><h3>{{ .title }}</h3><p>{{ .text }}</p></li>
       {{- end }}
     </ol>
   </div>
@@ -57,7 +57,7 @@
     <div class="sec-head center">
       <span class="eyebrow">Filter effect</span>
       <h2 id="effects-h">Choose what a blocked image looks like</h2>
-      <p>Pick an effect to preview it. The flagged pictures here are stand-ins, and this preview doesn't run the model.</p>
+      <p>These are screenshots of the extension. Click an effect to switch. The pictures on the page are placeholders, not real photos.</p>
     </div>
     <div class="fx">
       <fieldset class="fx-pick">
@@ -66,9 +66,9 @@
         <label><input type="radio" name="fx" value="gray"><span>{{ partial "icon.html" (dict "name" "contrast" "size" 18) }}Gray</span></label>
         <label><input type="radio" name="fx" value="hide"><span>{{ partial "icon.html" (dict "name" "eye-off" "size" 18) }}Hide</span></label>
       </fieldset>
-      <div class="fx-grid" aria-hidden="true">
-        {{- range $i, $f := slice false true false true false false }}
-        <div class="fx-tile{{ if $f }} flagged{{ end }}" style="--a:{{ index (slice "#f59e7b" "#c084fc" "#5eead4" "#fbbf24" "#93c5fd" "#86efac") $i }};--b:{{ index (slice "#e2556f" "#db2777" "#0e7490" "#ea580c" "#4338ca" "#15803d") $i }}"><i></i></div>
+      <div class="fx-shots">
+        {{- range slice (dict "k" "blur" "alt" "The NSFW Filter popup with Blur selected, over a page where the flagged images are blurred") (dict "k" "gray" "alt" "The NSFW Filter popup with Gray selected, over a page where the flagged images are grayscale") (dict "k" "hide" "alt" "The NSFW Filter popup with Hide selected, over a page where the flagged images are hidden and only empty boxes remain") }}
+        <div class="s-{{ .k }}">{{ partial "picture.html" (dict "src" (printf "images/fx-%s.png" .k) "alt" .alt "widths" (slice 640 980 1600) "sizes" "(max-width: 1012px) calc(100vw - 32px), 980px") }}</div>
         {{- end }}
       </div>
     </div>
@@ -79,7 +79,7 @@
   <div class="wrap">
     <div class="sec-head">
       <span class="eyebrow">Features</span>
-      <h2>Small, quiet and in your control</h2>
+      <h2>What else it does</h2>
     </div>
     <div class="features">
       {{- range .Params.features }}
@@ -166,8 +166,8 @@
 <section class="section alt" id="guides">
   <div class="wrap">
     <div class="sec-head">
-      <span class="eyebrow">Guides</span>
-      <h2>Latest from the blog</h2>
+      <span class="eyebrow">News</span>
+      <h2>Guides and release notes</h2>
     </div>
     <div class="cards">
       {{- range first 3 (where site.RegularPages.ByDate.Reverse "Section" "in" site.Params.mainSections) }}
@@ -191,8 +191,8 @@
 <section class="section">
   <div class="wrap">
     <div class="band">
-      <h2>Browse without the surprises</h2>
-      <p>Free, open source, and private by default. Install takes a few seconds.</p>
+      <h2>Add NSFW Filter to your browser</h2>
+      <p>Free and open source. No account, no setup.</p>
       <div class="actions">
         <a class="btn btn-primary btn-lg plausible-event-name=Store+click plausible-event-placement=home-band" href="{{ $p.store }}">{{ partial "brand-icon.html" (dict "name" "chrome" "size" 20) }}Add to Chrome</a>
         <a class="btn btn-ghost btn-lg" href="/news/nsfw-image-filter-edge-brave-opera/">Edge, Brave or Opera?</a>

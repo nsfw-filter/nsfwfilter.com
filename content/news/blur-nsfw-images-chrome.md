@@ -3,7 +3,7 @@ title: "Blur NSFW images in Chrome automatically"
 seoTitle: "How to blur NSFW images in Chrome automatically"
 date: 2026-05-12T10:00:00+05:30
 image: "images/news/blur-nsfw-images-chrome/cover.jpg"
-image_alt: "A strip of film with ordinary photos, one blurred and crossed out in red, under the words Blur NSFW images in Chrome automatically"
+image_alt: "Blur NSFW images in Chrome automatically, beside a screenshot of the NSFW Filter popup over a page of blurred images"
 type: "regular"
 description: "Install NSFW Filter and Chrome blurs explicit images on every site. An 11 MB model checks each image on your computer. No blocklist, no account, no setup."
 draft: false

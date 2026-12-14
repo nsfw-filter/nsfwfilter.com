@@ -2,7 +2,7 @@
 title: "Free, open source NSFW image blockers compared"
 date: 2026-06-18T11:00:00+05:30
 image: "images/news/free-open-source-nsfw-blocker-comparison/cover.jpg"
-image_alt: "A strip of film with ordinary photos, one blurred and crossed out in red, under the words Free NSFW image blockers, compared"
+image_alt: "Free NSFW image blockers, compared, beside a screenshot of the NSFW Filter popup over a page of blurred images"
 type: "regular"
 description: "Image blockers and site blockers do different jobs. How NSFW Filter, HaramBlur, BlockerX, Covenant Eyes and SafeSearch differ, and which one you need."
 draft: false

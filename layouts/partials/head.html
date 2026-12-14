@@ -36,8 +36,9 @@
 {{- with .OutputFormats.Get "markdown" }}
 <link rel="alternate" type="text/markdown" href="{{ .Permalink }}" title="{{ $.Title }} (markdown)">
 {{- end }}
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0e0d1c" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light">
+<meta name="author" content="{{ site.Params.metadata.author }}">
 {{- with site.Params.site_verification.google }}
 <meta name="google-site-verification" content="{{ . }}">
 {{- end }}

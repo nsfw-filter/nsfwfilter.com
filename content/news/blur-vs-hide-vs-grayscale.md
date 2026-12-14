@@ -3,7 +3,7 @@ title: "Blur, gray or hide: choosing a filter effect"
 seoTitle: "Blur vs grayscale vs hide for NSFW images"
 date: 2026-06-02T09:00:00+05:30
 image: "images/news/blur-vs-hide-vs-grayscale/cover.jpg"
-image_alt: "A strip of film with ordinary photos, one blurred and crossed out in red, under the words Blur, gray or hide?"
+image_alt: "Blur, gray or hide?, beside a screenshot of the NSFW Filter popup over a page of blurred images"
 type: "regular"
 description: "NSFW Filter can blur, gray out or hide the images it blocks. What each effect looks like, where each one fits, and what Filter strictness changes."
 draft: false

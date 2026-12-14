@@ -2,7 +2,7 @@
 title: "NSFW Filter v1 launches on Product Hunt"
 date: 2020-07-30T10:07:21+05:30
 image: "images/news/ph-release-2020/cover.jpg"
-image_alt: "A strip of film with ordinary photos, one blurred and crossed out in red, under the words Version 1 launches"
+image_alt: "Version 1 launches, beside a screenshot of the NSFW Filter popup over a page of blurred images"
 type: "regular"
 description: "NSFW Filter v1 is on Product Hunt: a free, open source browser extension that hides NSFW images using a TensorFlow.js model that runs in your browser."
 draft: false

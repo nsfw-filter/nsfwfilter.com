@@ -3,7 +3,7 @@ title: "Blur NSFW images on Reddit and X"
 seoTitle: "How to blur NSFW images on Reddit and X (Twitter)"
 date: 2026-06-09T13:00:00+05:30
 image: "images/news/blur-nsfw-reddit-twitter/cover.jpg"
-image_alt: "A strip of film with ordinary photos, one blurred and crossed out in red, under the words Blur NSFW images on Reddit and X"
+image_alt: "Blur NSFW images on Reddit and X, beside a screenshot of the NSFW Filter popup over a page of blurred images"
 type: "regular"
 description: "Reddit and X only blur posts someone marked NSFW. NSFW Filter checks every image on your device and blurs explicit ones, marked or not, logged in or not."
 draft: false

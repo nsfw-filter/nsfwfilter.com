@@ -2,7 +2,7 @@
 title: "How on-device NSFW image filtering works"
 date: 2026-07-04T09:30:00+05:30
 image: "images/news/how-on-device-nsfw-image-filtering-works/cover.jpg"
-image_alt: "A strip of film with ordinary photos, one blurred and crossed out in red, under the words How on-device image filtering works"
+image_alt: "How on-device image filtering works, beside a screenshot of the NSFW Filter popup over a page of blurred images"
 type: "regular"
 description: "How NSFW Filter checks every image inside your browser with an 11 MB model: hide first, classify in an offscreen document on the GPU, and upload nothing."
 draft: false

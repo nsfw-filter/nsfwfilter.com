@@ -32,9 +32,3 @@ The extension is free, with no ads and no paid tier, and its code is GPL-3.0. Tw
 ## Get in touch
 
 Bugs and feature requests go to [GitHub issues](https://github.com/nsfw-filter/nsfw-filter/issues), where other people can find the answer too. For anything else, including licensing and press, email [contact@nsfwfilter.com](mailto:contact@nsfwfilter.com).
-
-## The photos on this site
-
-Every photo here is an ordinary picture in the public domain (CC0), from Wikimedia Commons. None of them are explicit. The blurred, crossed-out frame shows what the extension does to a blocked image, using a safe photo. Thanks to the photographers:
-
-{{< photo-credits >}}
