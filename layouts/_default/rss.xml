@@ -8,7 +8,7 @@
   <channel>
     <title>NSFW Filter news</title>
     <link>{{ "news/" | absURL }}</link>
-    <description>Guides and release notes for NSFW Filter, the browser extension that blurs explicit images on your device.</description>
+    <description>Guides and release notes for NSFW Filter, the browser extension that blocks explicit images on your device.</description>
     <language>en-us</language>
     <image>
       <url>{{ "images/logo-512.png" | absURL }}</url>

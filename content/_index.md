@@ -1,11 +1,11 @@
 ---
 title: "NSFW Filter"
 seoTitle: "NSFW Filter: block NSFW images in Chrome with on-device AI"
-description: "Free, open source browser extension that blurs NSFW images on any website. The 11 MB AI model runs in your browser, and nothing is uploaded."
+description: "Free, open source browser extension that blocks NSFW images on any website. The 11 MB AI model runs in your browser, and nothing is uploaded."
 
 hero:
   title: "Block NSFW images <em>using AI</em>"
-  lede: "Blurs explicit images on any website. The AI model runs in your browser."
+  lede: "Blocks explicit images on any website. The AI model runs in your browser."
   image: "images/hero-popup.png"
   image_alt: "The NSFW Filter popup open over a page of blurred images, showing 4,217 images blocked, the Blur effect selected and the strictness slider"
 
@@ -32,7 +32,7 @@ steps:
     title: "Browse"
     text: "Images stay hidden until they're checked."
   - icon: "droplet"
-    title: "Explicit images stay blurred"
+    title: "Explicit images stay blocked"
     text: "Right-click one and choose **Unhide this** to show it."
 
 features:
