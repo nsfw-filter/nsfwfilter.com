@@ -101,25 +101,28 @@
       </div>
     </div>
     <figure class="netlog">
+      {{- $total := 0 }}{{ $max := 0 }}
+      {{- range $n.hosts }}{{ $total = add $total .ext }}{{ if gt .ext $max }}{{ $max = .ext }}{{ end }}{{ end }}
       <div class="nl-head">
-        <span class="nl-title">{{ partial "icon.html" (dict "name" "network" "size" 16) }}Requests by host</span>
+        <span class="nl-title">{{ partial "icon.html" (dict "name" "network" "size" 16) }}Chrome network log</span>
         <span class="nl-page">{{ $n.page }}</span>
       </div>
-      <table class="nl-hosts">
-        <thead><tr><th scope="col">Host</th><th scope="col">Page</th><th scope="col" class="ext">NSFW Filter</th></tr></thead>
-        <tbody>
-          {{- range $n.hosts }}
-          <tr><td>{{ .name }}</td><td>{{ .page }}</td><td class="ext">{{ .ext }}</td></tr>
-          {{- end }}
-          <tr class="nl-other"><td>Any other host</td><td>0</td><td class="ext">0</td></tr>
-        </tbody>
-      </table>
-      <div class="nl-sample" aria-label="Some of the requests NSFW Filter made">
-        {{- range $n.sample }}
-        <div class="nl-req"><span class="f">{{ .file }}</span><span class="h">{{ .host }}</span><span class="s">{{ .kb }} kB</span></div>
+      <div class="nl-totals">
+        <div><b>{{ $total }}</b><span>requests from NSFW Filter, all to servers the page already used</span></div>
+        <div class="nl-zero"><b>0</b><span>to any other server</span></div>
+      </div>
+      <ul class="nl-bars" aria-label="NSFW Filter requests by server">
+        {{- range sort $n.hosts "ext" "desc" }}{{ if gt .ext 0 }}
+        <li><span class="h">{{ .name }}</span><span class="bar"><i style="width: {{ div (mul .ext 100) $max }}%"></i></span><span class="c">{{ .ext }}</span></li>
+        {{- end }}{{ end }}
+      </ul>
+      <div class="nl-sample">
+        <p>Images it loaded to check</p>
+        {{- range first 3 $n.sample }}
+        <div class="nl-req"><span class="f">{{ .file }}</span><span class="s">{{ .kb }} kB</span></div>
         {{- end }}
       </div>
-      <figcaption>From Chrome's net log of one visit with NSFW Filter {{ $n.version }}, {{ $n.captured }}. Each request is counted under the initiator Chrome recorded for it. Chrome's own update traffic is left out.</figcaption>
+      <figcaption>One visit with NSFW Filter {{ $n.version }}, recorded {{ $n.captured }}.</figcaption>
     </figure>
   </div>
 </section>

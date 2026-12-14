@@ -8,31 +8,31 @@
       <div>
         <h2>Product</h2>
         <ul>
-          <li><a class="plausible-event-name=Store+click plausible-event-placement=footer" href="{{ site.Params.product.store }}">Add to Chrome</a></li>
-          <li><a href="/news/nsfw-image-filter-edge-brave-opera/">Other browsers</a></li>
-          <li><a href="/news/how-on-device-nsfw-image-filtering-works/">How it works</a></li>
-          <li><a href="/privacy/">Privacy</a></li>
+          <li><a class="plausible-event-name=Store+click plausible-event-placement=footer" href="{{ site.Params.product.store }}">{{ partial "brand-icon.html" (dict "name" "chrome" "size" 16) }}<span>Add to Chrome</span></a></li>
+          <li><a href="/news/nsfw-image-filter-edge-brave-opera/">{{ partial "icon.html" (dict "name" "app-window" "size" 16) }}<span>Other browsers</span></a></li>
+          <li><a href="/news/how-on-device-nsfw-image-filtering-works/">{{ partial "icon.html" (dict "name" "book-open-text" "size" 16) }}<span>How it works</span></a></li>
+          <li><a href="/privacy/">{{ partial "icon.html" (dict "name" "lock" "size" 16) }}<span>Privacy</span></a></li>
         </ul>
       </div>
       <div>
         <h2>Developers</h2>
         <ul>
-          <li><a href="/model/">Model</a></li>
-          <li><a href="/demo/">Demo</a></li>
-          <li><a href="/licensing/">Licensing</a></li>
-          <li><a href="{{ site.Params.product.huggingface }}">Hugging Face</a></li>
-          <li><a href="{{ site.Params.product.github }}">Source code</a></li>
+          <li><a href="/model/">{{ partial "icon.html" (dict "name" "cpu" "size" 16) }}<span>Model</span></a></li>
+          <li><a href="/demo/">{{ partial "icon.html" (dict "name" "image-up" "size" 16) }}<span>Demo</span></a></li>
+          <li><a href="/licensing/">{{ partial "icon.html" (dict "name" "badge-check" "size" 16) }}<span>Licensing</span></a></li>
+          <li><a href="{{ site.Params.product.huggingface }}">{{ partial "brand-icon.html" (dict "name" "huggingface" "size" 16) }}<span>Hugging Face</span></a></li>
+          <li><a href="{{ site.Params.product.github }}">{{ partial "brand-icon.html" (dict "name" "github" "size" 16) }}<span>Source code</span></a></li>
         </ul>
       </div>
       <div>
         <h2>Project</h2>
         <ul>
-          <li><a href="/about/">About</a></li>
-          <li><a href="/news/">News</a></li>
-          <li><a href="/news/index.xml">RSS feed</a></li>
-          <li><a href="{{ site.Params.product.github }}/issues">Report an issue</a></li>
-          <li><a href="https://www.patreon.com/nsfwfilter">Sponsor on Patreon</a></li>
-          <li><a href="mailto:contact@nsfwfilter.com">contact@nsfwfilter.com</a></li>
+          <li><a href="/about/">{{ partial "icon.html" (dict "name" "info" "size" 16) }}<span>About</span></a></li>
+          <li><a href="/news/">{{ partial "icon.html" (dict "name" "newspaper" "size" 16) }}<span>News</span></a></li>
+          <li><a href="/news/index.xml">{{ partial "icon.html" (dict "name" "rss" "size" 16) }}<span>RSS feed</span></a></li>
+          <li><a href="{{ site.Params.product.github }}/issues">{{ partial "icon.html" (dict "name" "bug" "size" 16) }}<span>Report an issue</span></a></li>
+          <li><a href="https://www.patreon.com/nsfwfilter">{{ partial "brand-icon.html" (dict "name" "patreon" "size" 16) }}<span>Sponsor on Patreon</span></a></li>
+          <li><a href="mailto:contact@nsfwfilter.com">{{ partial "icon.html" (dict "name" "mail" "size" 16) }}<span>contact@nsfwfilter.com</span></a></li>
         </ul>
       </div>
     </div>
