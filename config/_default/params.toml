@@ -3,7 +3,7 @@ mainSections = ["news"]
 # One source for numbers that show up in copy and in JSON-LD. Update rating and
 # users from the Chrome Web Store listing when they move.
 [product]
-version = "3.2.0"
+version = "3.2.1"
 store = "https://chromewebstore.google.com/detail/nsfw-filter/kmgagnlkckiamnenbpigfaljmanlbbhh"
 rating = "4.0"
 ratingCount = 66
