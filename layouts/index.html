@@ -34,13 +34,9 @@
   </div>
 </section>
 
-<section class="section alt" id="how-it-works">
+<section class="section-tight alt" id="how-it-works">
   <div class="wrap">
-    <div class="sec-head center">
-      <span class="eyebrow">How it works</span>
-      <h2>Install it. That's it.</h2>
-      <p>No account, no blocklists. It looks at the images themselves, so it works on every site.</p>
-    </div>
+    <h2 class="sr-only">How it works</h2>
     <ol class="steps">
       {{- range $i, $_ := .Params.steps }}
       <li class="step"><div class="step-top"><span class="ic">{{ partial "icon.html" (dict "name" .icon "size" 22) }}</span><span class="step-n">Step {{ add $i 1 }}</span></div><h3>{{ .title }}</h3><p>{{ .text }}</p></li>
@@ -52,7 +48,6 @@
 <section class="section" id="effects" aria-labelledby="effects-h">
   <div class="wrap">
     <div class="sec-head center">
-      <span class="eyebrow">Filter effect</span>
       <h2 id="effects-h">Blur, gray or hide</h2>
       <p>Pick how blocked images look. Screenshots use placeholder images.</p>
     </div>
@@ -75,7 +70,6 @@
 <section class="section alt" id="features">
   <div class="wrap">
     <div class="sec-head">
-      <span class="eyebrow">Features</span>
       <h2>The details</h2>
     </div>
     <div class="features">
@@ -93,7 +87,6 @@
 <section class="section" id="privacy">
   <div class="wrap split">
     <div class="body">
-      <span class="eyebrow">Privacy</span>
       <h2>Nothing leaves your computer</h2>
       <p>Most filters send your images to a server. Ours ships the AI inside the extension, so every image is checked right in your browser.</p>
       <ul class="checks">
@@ -128,7 +121,6 @@
       <div class="row"><span class="k">Formats</span><span class="v">TF.js, ONNX, PyTorch</span></div>
     </div>
     <div class="body">
-      <span class="eyebrow">For developers</span>
       <h2>Use our model in your app</h2>
       <p>The same 11 MB model, for your product. It catches 97.8% of explicit photos at a 1% false positive rate. NSFWJS catches 72.3%.</p>
       <p>Free for personal use and research. Commercial licenses available.</p>
@@ -144,7 +136,6 @@
 <section class="section" id="reviews">
   <div class="wrap">
     <div class="sec-head center">
-      <span class="eyebrow">Reviews</span>
       <h2>Rated {{ $p.rating }} by {{ $p.ratingCount }} people on the Chrome Web Store</h2>
       <p><a href="{{ $p.store }}/reviews">Read every review on the store</a></p>
     </div>
@@ -163,7 +154,6 @@
 <section class="section alt" id="guides">
   <div class="wrap">
     <div class="sec-head">
-      <span class="eyebrow">News</span>
       <h2>From the blog</h2>
     </div>
     <div class="cards">
@@ -178,7 +168,6 @@
 <section class="section" id="faq">
   <div class="wrap faq-wrap">
     <div class="sec-head center">
-      <span class="eyebrow">FAQ</span>
       <h2>Frequently asked questions</h2>
     </div>
     {{ partial "faq.html" (dict "faq" .Params.faq "openFirst" true) }}
