@@ -20,6 +20,9 @@ The extension works in Chrome, Edge, Brave, Opera and Vivaldi. Nothing a user br
 {{ with site.GetPage "/model" }}
 - [Model documentation]({{ .Permalink }}){{ with .OutputFormats.Get "markdown" }} ([markdown]({{ .Permalink }})){{ end }}: Formats, thresholds, accuracy, code and license.
 {{- end }}
+{{- with site.GetPage "/demo" }}
+- [Live demo]({{ .Permalink }}): Run the model on your own images in the browser. Nothing is uploaded.
+{{- end }}
 - [Model weights]({{ site.Params.product.huggingface }}): TensorFlow.js, ONNX and PyTorch files on Hugging Face.
 {{- with site.GetPage "/licensing" }}
 - [Commercial license]({{ .Permalink }}): What a commercial license covers and how to request one.

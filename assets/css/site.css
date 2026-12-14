@@ -15,6 +15,8 @@
   --on-accent: #ffffff;
   --ok: #166534;
   --ok-soft: #dcfce7;
+  --stop: #b42318;
+  --stop-soft: #fdecea;
   --code-bg: #15142c;
   --code-ink: #e6e6f5;
   --shadow: 0 1px 2px rgba(20, 19, 43, .06), 0 12px 32px -12px rgba(20, 19, 43, .18);
@@ -41,6 +43,8 @@
     --on-accent: #ffffff;
     --ok: #86efac;
     --ok-soft: #12301f;
+    --stop: #fca5a5;
+    --stop-soft: #3b1518;
     --code-bg: #0a0916;
     --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 12px 32px -12px rgba(0, 0, 0, .6);
   }
@@ -397,3 +401,37 @@ ul, ol { margin: 0; padding: 0; }
 .fx:has(input[value="hide"]:checked) .flagged i { opacity: 0; }
 @media (max-width: 600px) { .fx-grid { gap: 10px; } .fx-pick span { padding: 0 14px; } }
 @media (prefers-reduced-motion: reduce) { .fx-tile i { transition: none; } }
+
+/* Demo */
+.demo { max-width: var(--measure); margin: 36px auto 0; display: grid; gap: 20px; }
+.demo-drop { display: grid; justify-items: center; gap: 8px; padding: 40px 24px; border: 2px dashed var(--line); border-radius: var(--radius); background: var(--surface); text-align: center; cursor: pointer; transition: border-color .15s, background .15s; }
+.demo-drop .i { color: var(--accent); }
+.demo-drop b { font-size: 19px; color: var(--ink); }
+.demo-drop span { color: var(--muted); font-size: 16px; }
+.demo-drop:hover, .demo-drop.is-over { border-color: var(--accent); background: var(--accent-soft); }
+.demo-drop:focus-within { outline: 2px solid var(--accent); outline-offset: 3px; }
+.demo-bar { display: grid; gap: 6px; }
+.demo-strict { display: grid; gap: 8px; }
+.demo-strict-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; color: var(--ink); }
+.demo-strict-head output { color: var(--accent); font-weight: 650; font-variant-numeric: tabular-nums; }
+.demo-strict input { width: 100%; accent-color: var(--accent); min-height: 28px; margin: 0; }
+.demo-strict-ends { display: flex; justify-content: space-between; font-size: 14px; color: var(--muted); }
+.demo-note { font-size: 15px; color: var(--muted); }
+.demo-status { font-size: 15px; color: var(--muted); min-height: 1.5em; }
+.demo-progress { height: 4px; border-radius: 99px; background: var(--line); overflow: hidden; margin-top: -12px; }
+.demo-progress i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .2s; }
+.demo-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
+.demo-list:empty { display: none; }
+.demo-item { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--bg); display: grid; grid-template-rows: auto 1fr; }
+.demo-thumb { aspect-ratio: 4 / 3; background: var(--surface); overflow: hidden; }
+.demo-thumb img { width: 100%; height: 100%; object-fit: contain; filter: blur(28px) saturate(.8); transform: scale(1.15); transition: filter .25s, transform .25s; }
+.demo-item.is-safe img, .demo-item.is-shown img { filter: none; transform: none; }
+.demo-meta { display: grid; gap: 4px; padding: 12px 14px 14px; font-size: 15px; align-content: start; }
+.demo-verdict { justify-self: start; display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: 999px; font-size: 12.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; background: var(--surface); color: var(--muted); }
+.is-safe .demo-verdict { background: var(--ok-soft); color: var(--ok); }
+.is-blocked .demo-verdict { background: var(--stop-soft); color: var(--stop); }
+.demo-prob { color: var(--ink); font-weight: 600; margin-top: 4px; font-variant-numeric: tabular-nums; }
+.demo-detail { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+.demo-reveal { justify-self: start; margin-top: 6px; padding: 0; border: 0; background: none; color: var(--accent); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; min-height: 24px; }
+.demo-clear { justify-self: start; }
+@media (max-width: 600px) { .demo-drop { padding: 32px 16px; } .demo-list { grid-template-columns: 1fr 1fr; gap: 12px; } .demo-meta { padding: 10px 12px 12px; } }

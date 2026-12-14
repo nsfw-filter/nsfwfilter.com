@@ -1,0 +1,15 @@
+{
+  "name": "nsfwfilter-demo-tf",
+  "private": true,
+  "description": "Builds static/demo/tf.js, the TensorFlow.js subset the /demo/ page loads.",
+  "scripts": {
+    "build": "esbuild entry.js --bundle --format=esm --minify --ignore-annotations --legal-comments=none --target=es2020 --outfile=../../static/demo/tf.js && cp node_modules/@tensorflow/tfjs-backend-wasm/dist/tfjs-backend-wasm.wasm node_modules/@tensorflow/tfjs-backend-wasm/dist/tfjs-backend-wasm-simd.wasm ../../static/demo/"
+  },
+  "devDependencies": {
+    "@tensorflow/tfjs-backend-wasm": "4.22.0",
+    "@tensorflow/tfjs-backend-webgl": "4.22.0",
+    "@tensorflow/tfjs-converter": "4.22.0",
+    "@tensorflow/tfjs-core": "4.22.0",
+    "esbuild": "0.24.2"
+  }
+}

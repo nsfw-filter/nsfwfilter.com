@@ -12,10 +12,10 @@ outputs: ["HTML", "markdown"]
 
 explicit-image-classifier flags sexually explicit photos and drawings. It's 11 MB as a TensorFlow.js model, runs in a browser tab with no server, and catches 97.8% of explicit photos while blocking 1% of safe ones. NSFWJS catches 72.3% at the same setting.
 
-We trained it for [NSFW Filter](https://github.com/nsfw-filter/nsfw-filter), a browser extension that hides explicit images on your device, and it's the only model the extension ships since [v3.2.0](/news/v3.2.0/). The weights are on [Hugging Face](https://huggingface.co/navendu/explicit-image-classifier).
+We trained it for [NSFW Filter](https://github.com/nsfw-filter/nsfw-filter), a browser extension that hides explicit images on your device, and it's the only model the extension ships since [v3.2.0](/news/v3.2.0/). The weights are on [Hugging Face](https://huggingface.co/pottekkat/explicit-image-classifier), and you can [try it on your own images](/demo/) without installing anything.
 
 <div class="cta-row">
-<a class="btn btn-primary plausible-event-name=Model+download+click plausible-event-placement=model" href="https://huggingface.co/navendu/explicit-image-classifier">Get the weights</a>
+<a class="btn btn-primary plausible-event-name=Model+download+click plausible-event-placement=model" href="https://huggingface.co/pottekkat/explicit-image-classifier">Get the weights</a>
 <a class="btn btn-ghost plausible-event-name=License+page+click plausible-event-placement=model" href="/licensing/">Commercial license</a>
 </div>
 
@@ -70,7 +70,7 @@ At its own default threshold (`z` of -3 or higher), the trade looks different. P
 | FocalNet NSFW | 92.7 | 91.4 | 1.6 | 1.0 |
 | NSFWJS | 88.1 | 77.1 | 5.2 | 1.3 |
 
-The other models' default numbers are on the [Hugging Face model card](https://huggingface.co/navendu/explicit-image-classifier).
+The other models' default numbers are on the [Hugging Face model card](https://huggingface.co/pottekkat/explicit-image-classifier).
 
 A few things to keep in mind when reading these numbers:
 
@@ -100,7 +100,7 @@ The `tfjs/` folder on Hugging Face holds the fp16 graph model that NSFW Filter s
 import * as tf from "@tensorflow/tfjs";
 
 const model = await tf.loadGraphModel(
-  "https://huggingface.co/navendu/explicit-image-classifier/resolve/main/tfjs/model.json"
+  "https://huggingface.co/pottekkat/explicit-image-classifier/resolve/main/tfjs/model.json"
 );
 const z = tf.tidy(() => {
   const pixels = tf.browser.fromPixels(img);
@@ -147,7 +147,7 @@ We deleted every image Claude flagged as possibly showing a minor, without viewi
 
 ## License
 
-The weights are licensed under the [PolyForm Noncommercial License 1.0.0](https://huggingface.co/navendu/explicit-image-classifier/blob/main/LICENSE). Personal use, noncommercial research, and use by charities, schools and public bodies are free.
+The weights are licensed under the [PolyForm Noncommercial License 1.0.0](https://huggingface.co/pottekkat/explicit-image-classifier/blob/main/LICENSE). Personal use, noncommercial research, and use by charities, schools and public bodies are free.
 
 Commercial use needs a paid license. [Licensing](/licensing/) covers what it allows, or email [contact@nsfwfilter.com](mailto:contact@nsfwfilter.com) with what you're building and roughly how many images you'll check.
 
@@ -173,6 +173,6 @@ No. It only detects sexually explicit content. It isn't trained to detect child 
 
 ## Try it
 
-The easiest way to see the model work is NSFW Filter itself: it runs explicit-image-classifier on every image you browse, on your device. Read [how on-device NSFW image filtering works](/news/how-on-device-nsfw-image-filtering-works/) for the full path from page to prediction.
+The [demo](/demo/) runs this model in your browser on images you pick, with the same thresholds as the extension, and uploads nothing. To see it work while you browse, install NSFW Filter: it runs explicit-image-classifier on every image you see, on your device. Read [how on-device NSFW image filtering works](/news/how-on-device-nsfw-image-filtering-works/) for the full path from page to prediction.
 
 {{< chrome-cta label="Try it in NSFW Filter" >}}

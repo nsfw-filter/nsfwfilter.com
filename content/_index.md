@@ -71,5 +71,5 @@ faq:
   - question: "Does NSFW Filter slow down my browser?"
     answer: "Not noticeably on most machines. The model runs on your GPU through WebGL and falls back to WebAssembly on the CPU, and verdicts are cached, so an image you've already seen isn't checked again."
   - question: "Can I use the NSFW Filter model in my own app?"
-    answer: "Yes. The model is on Hugging Face as navendu/explicit-image-classifier, in TensorFlow.js, ONNX and PyTorch formats. It's free for personal use and research under the PolyForm Noncommercial License 1.0.0, and commercial use needs a paid license from contact@nsfwfilter.com. See [the model page](/model/)."
+    answer: "Yes. The model is on Hugging Face as pottekkat/explicit-image-classifier, in TensorFlow.js, ONNX and PyTorch formats. It's free for personal use and research under the PolyForm Noncommercial License 1.0.0, and commercial use needs a paid license from contact@nsfwfilter.com. See [the model page](/model/)."
 ---

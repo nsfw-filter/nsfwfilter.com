@@ -1,0 +1,13 @@
+explicit-image-classifier
+Copyright Navendu Pottekkat
+
+These weights are a modified version of Marqo/nsfw-image-detection-384
+(https://huggingface.co/Marqo/nsfw-image-detection-384) by Marqo, licensed
+under the Apache License, Version 2.0. A copy of that license is in
+LICENSE-APACHE-2.0. Marqo's model is itself fine-tuned from
+timm/vit_tiny_patch16_384.augreg_in21k_ft_in1k, also Apache-2.0.
+
+Changes: the two-class head was replaced with a single-logit head, and all
+layers were trained for a further 20 epochs by distillation on about 680,000
+images. The weights are also distributed converted to ONNX and TensorFlow.js
+(fp16).

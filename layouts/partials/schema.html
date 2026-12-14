@@ -129,7 +129,7 @@
     "alternateName" "NSFW Filter explicit image model"
     "description" .Params.description
     "url" .Permalink
-    "sameAs" "https://huggingface.co/navendu/explicit-image-classifier"
+    "sameAs" "https://huggingface.co/pottekkat/explicit-image-classifier"
     "license" "https://polyformproject.org/licenses/noncommercial/1.0.0/"
     "creator" (dict "@id" $personId)
     "publisher" (dict "@id" $orgId)
@@ -137,6 +137,24 @@
     "isBasedOn" "https://huggingface.co/Marqo/nsfw-image-detection-384"
     "acquireLicensePage" (absURL "licensing/")
     "isAccessibleForFree" true
+  ) -}}
+{{- end -}}
+
+{{- /* The demo is a tool people use, so it's a WebApplication, about the model. */ -}}
+{{- if eq .RelPermalink "/demo/" -}}
+  {{- $graph = $graph | append (dict
+    "@type" "WebApplication"
+    "@id" (print .Permalink "#app")
+    "name" "explicit-image-classifier demo"
+    "url" .Permalink
+    "description" .Params.description
+    "applicationCategory" "MultimediaApplication"
+    "browserRequirements" "Requires WebGL or WebAssembly"
+    "operatingSystem" "Any"
+    "isAccessibleForFree" true
+    "offers" (dict "@type" "Offer" "price" 0 "priceCurrency" "USD")
+    "about" (dict "@id" $modelId)
+    "publisher" (dict "@id" $orgId)
   ) -}}
 {{- end -}}
 

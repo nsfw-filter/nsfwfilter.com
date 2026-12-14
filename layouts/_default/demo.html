@@ -1,0 +1,53 @@
+{{ define "main" }}
+{{- $js := resources.Get "js/demo.js" | minify | fingerprint }}
+<article class="article">
+  <div class="wrap">
+    <header class="article-head">
+      {{ partial "crumbs.html" . }}
+      <h1>{{ .Title }}</h1>
+      {{ with .Params.subtitle }}<p class="dek">{{ . }}</p>{{ end }}
+    </header>
+
+    <section class="demo" id="demo" aria-label="Model demo"
+      data-tf="/demo/tf.js" data-wasm="/demo/" data-model="/models/explicit-image-classifier/model.json">
+      <label class="demo-drop" for="demo-file">
+        <input id="demo-file" class="sr-only" type="file" accept="image/*" multiple>
+        {{ partial "icon.html" (dict "name" "image-up" "size" 28) }}
+        <b>Choose images to check</b>
+        <span>or drop them here, or paste one. They stay on this device.</span>
+      </label>
+
+      <div class="demo-bar">
+        <label class="demo-strict" for="demo-strict">
+          <span class="demo-strict-head"><b>Filter strictness</b><output id="demo-strict-out" for="demo-strict">55, the default</output></span>
+          <input id="demo-strict" type="range" min="1" max="100" value="55" aria-describedby="demo-strict-note">
+          <span class="demo-strict-ends" aria-hidden="true"><span>Lenient</span><span>Strict</span></span>
+        </label>
+        <p id="demo-strict-note" class="demo-note">Same slider as the extension. It moves the block threshold, so the verdicts below update without checking again.</p>
+      </div>
+
+      <p class="demo-status" id="demo-status" role="status" aria-live="polite">The model (11 MB) downloads when you pick your first image.</p>
+      <div class="demo-progress" id="demo-progress" hidden><i></i></div>
+
+      <ul class="demo-list" id="demo-list" aria-label="Checked images"></ul>
+      <button class="btn btn-ghost btn-sm demo-clear" id="demo-clear" type="button" hidden>Clear images</button>
+    </section>
+
+    <div class="prose">
+      {{ .Content | replaceRE "<table>" "<div class=\"table-wrap\"><table>" | replaceRE "</table>" "</table></div>" | safeHTML }}
+    </div>
+  </div>
+</article>
+<template id="demo-item">
+  <li class="demo-item is-checking">
+    <div class="demo-thumb"><img alt=""></div>
+    <div class="demo-meta">
+      <span class="demo-verdict">Checking</span>
+      <span class="demo-prob"></span>
+      <span class="demo-detail"></span>
+      <button class="demo-reveal" type="button" hidden>Show image</button>
+    </div>
+  </li>
+</template>
+<script type="module" src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>
+{{ end }}
