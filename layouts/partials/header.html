@@ -1,12 +1,12 @@
 {{- $here := .RelPermalink -}}
 <header class="site-head">
   <div class="wrap head-in">
-    <a class="logo" href="/" aria-label="NSFW Filter home">{{ partial "icon.html" (dict "name" "funnel" "size" 22 "stroke" 2.4) }}<span>NSFW Filter</span></a>
+    <a class="logo" href="/" aria-label="NSFW Filter home">{{ partial "icon.html" (dict "name" "funnel" "size" 24 "stroke" 2.2) }}<span><b>NSFW</b> Filter</span></a>
     <nav class="nav" aria-label="Main">
       <a href="/model/"{{ if eq $here "/model/" }} aria-current="page"{{ end }}>Model</a>
       <a href="/news/"{{ if hasPrefix $here "/news/" }} aria-current="page"{{ end }}>News</a>
       <a class="hide-sm" href="{{ site.Params.product.github }}">GitHub</a>
     </nav>
-    <a class="btn btn-primary btn-sm head-cta plausible-event-name=Store+click plausible-event-placement=header" href="{{ site.Params.product.store }}"><span class="long">Add to Chrome</span><span class="short">Install</span></a>
+    <a class="btn btn-primary btn-sm head-cta plausible-event-name=Store+click plausible-event-placement=header" href="{{ site.Params.product.store }}">{{ partial "brand-icon.html" (dict "name" "chrome" "size" 17) }}<span>Add<span class="long"> to Chrome</span></span></a>
   </div>
 </header>

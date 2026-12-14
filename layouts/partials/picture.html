@@ -10,7 +10,7 @@
   {{- if not $small }}{{ $small = $r }}{{ end -}}
   {{- $set = $set | append (printf "%s %dw" $r.RelPermalink $r.Width) -}}
 {{- end -}}
-<img src="{{ $small.RelPermalink }}" srcset="{{ delimit (uniq $set) ", " }}" sizes="{{ $.sizes }}" width="{{ $small.Width }}" height="{{ $small.Height }}" alt="{{ $.alt }}"{{ if $.eager }} fetchpriority="high"{{ else if not $.above }} loading="lazy"{{ end }} decoding="async">
+<img src="{{ $small.RelPermalink }}" srcset="{{ delimit (uniq $set) ", " }}" sizes="{{ $.sizes }}" width="{{ $small.Width }}" height="{{ $small.Height }}" alt="{{ $.alt }}"{{ if $.eager }} fetchpriority="high"{{ else }} loading="lazy"{{ end }} decoding="async">
 {{- else -}}
 {{- with .src }}{{ errorf "picture: image %q not found in assets" . }}{{ end -}}
 {{- end -}}

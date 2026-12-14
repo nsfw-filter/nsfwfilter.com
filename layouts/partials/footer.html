@@ -2,26 +2,26 @@
   <div class="wrap">
     <div class="foot-grid">
       <div class="foot-about">
-        <a class="logo" href="/">{{ partial "icon.html" (dict "name" "funnel" "size" 20 "stroke" 2.4) }}<span>NSFW Filter</span></a>
-        <p>A free browser extension that blurs explicit images, checked by a model that runs on your own computer.</p>
+        <a class="logo" href="/">{{ partial "icon.html" (dict "name" "funnel" "size" 22 "stroke" 2.2) }}<span><b>NSFW</b> Filter</span></a>
+        <p>A free, open source browser extension that hides explicit images with an AI model that runs on your own device.</p>
       </div>
       <div>
-        <h2>Extension</h2>
+        <h2>Product</h2>
         <ul>
           <li><a class="plausible-event-name=Store+click plausible-event-placement=footer" href="{{ site.Params.product.store }}">Add to Chrome</a></li>
           <li><a href="/news/nsfw-image-filter-edge-brave-opera/">Edge, Brave and Opera</a></li>
           <li><a href="/news/how-on-device-nsfw-image-filtering-works/">How it works</a></li>
           <li><a href="/privacy/">Privacy</a></li>
-          <li><a href="{{ site.Params.product.github }}">Source code</a></li>
         </ul>
       </div>
       <div>
-        <h2>Model</h2>
+        <h2>Developers</h2>
         <ul>
-          <li><a href="/model/">Accuracy and specs</a></li>
-          <li><a href="/demo/">Try it in your browser</a></li>
+          <li><a href="/model/">The model</a></li>
+          <li><a href="/demo/">Try the model</a></li>
           <li><a href="/licensing/">Commercial license</a></li>
           <li><a href="{{ site.Params.product.huggingface }}">Hugging Face</a></li>
+          <li><a href="{{ site.Params.product.github }}">Source code</a></li>
         </ul>
       </div>
       <div>
@@ -29,15 +29,16 @@
         <ul>
           <li><a href="/about/">About</a></li>
           <li><a href="/news/">News and guides</a></li>
-          <li><a href="{{ site.Params.product.github }}/issues">Report a problem</a></li>
-          <li><a href="{{ site.Params.product.patreon }}">Sponsor on Patreon</a></li>
-          <li><a href="mailto:{{ site.Params.product.email }}">{{ site.Params.product.email }}</a></li>
+          <li><a href="/news/index.xml">RSS feed</a></li>
+          <li><a href="{{ site.Params.product.github }}/issues">Report an issue</a></li>
+          <li><a href="https://www.patreon.com/nsfwfilter">Sponsor on Patreon</a></li>
+          <li><a href="mailto:contact@nsfwfilter.com">contact@nsfwfilter.com</a></li>
         </ul>
       </div>
     </div>
     <div class="foot-base">
       <span>© 2020–{{ now.Year }} NSFW Filter</span>
-      <span>Extension GPL-3.0 · Model PolyForm Noncommercial 1.0.0 · <a href="/news/index.xml">RSS</a></span>
+      <span>Extension code: GPL-3.0. Model weights: PolyForm Noncommercial 1.0.0.</span>
     </div>
   </div>
 </footer>

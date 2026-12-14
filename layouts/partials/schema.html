@@ -187,12 +187,4 @@
   {{- $graph = $graph | append (dict "@type" "ItemList" "@id" (print .Permalink "#posts") "itemListElement" $items) -}}
 {{- end -}}
 
-{{- /* Same Q&A as the visible faq.html list, so the markup never claims
-       something the page doesn't show. */ -}}
-{{- with .Params.faq -}}
-  {{- $qs := slice -}}
-  {{- range . }}{{ $qs = $qs | append (dict "@type" "Question" "name" .question "acceptedAnswer" (dict "@type" "Answer" "text" (.answer | markdownify | plainify | htmlUnescape))) }}{{ end -}}
-  {{- $graph = $graph | append (dict "@type" "FAQPage" "@id" (print $.Permalink "#faq") "mainEntity" $qs) -}}
-{{- end -}}
-
 <script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" $graph | jsonify | safeJS }}</script>
