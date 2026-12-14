@@ -1,90 +1,67 @@
 ---
 title: "Free, open source NSFW image blockers compared"
-seoTitle: "Best free open source NSFW image blocker (compared)"
 date: 2026-06-18T11:00:00+05:30
 image: "images/news/free-open-source-nsfw-blocker-comparison/cover.jpg"
-image_alt: "NSFW Filter cover: free, open source NSFW image blockers compared"
-author: "Navendu Pottekkat"
+image_alt: "A strip of film with ordinary photos, one blurred and crossed out in red, under the words Free NSFW image blockers, compared"
 type: "regular"
-description: "NSFW image blockers compared: free vs. paid, open source vs. closed, on-device vs. cloud, image blur vs. site blocking. Which one fits what you need."
+description: "Image blockers and site blockers do different jobs. How NSFW Filter, HaramBlur, BlockerX, Covenant Eyes and SafeSearch differ, and which one you need."
 draft: false
 llms: true
 related_posts: ["free-alternative-blockerx-covenant-eyes", "how-on-device-nsfw-image-filtering-works", "v3.2.0"]
 ---
 
-If you want a free NSFW image blocker whose code is open source and whose model runs entirely on your device, use NSFW Filter. That's the combination this comparison is about. The rest of this post covers what the alternatives do differently and when one of them fits you better, because a couple of the popular ones solve a different problem.
+NSFW Filter is a free, open source browser extension that blurs explicit images on any site, with a model that runs on your own computer. If that's what you want, install it. Some tools that show up in the same search do a different job, and for some people that job is the right one.
 
-## Two different jobs, one search
+## Image blockers and site blockers
 
-Search for a way to block adult content and you get two kinds of tool mixed together.
+Tools that block adult content come in two kinds.
 
-One kind blocks whole sites. You give it a blocklist or a DNS service, and requests to known adult domains fail. BlockerX, CleanBrowsing and Covenant Eyes are in this group. They're built for parental control and for people in recovery who want a site gone and hard to turn back on.
+A site blocker stops whole domains. It checks each address against a list, often through DNS, and refuses the known adult sites. BlockerX, CleanBrowsing and Covenant Eyes work this way. They're made for parents, and for people in recovery who want a site gone and hard to bring back.
 
-The other kind looks at images. It runs a classifier over the pictures on whatever page you're on and hides the explicit ones, whatever the domain. NSFW Filter, HaramBlur and NSFWBlur are in this group. This is what you want when an explicit image can turn up anywhere: in a feed, a search result, an embed on an otherwise safe page.
+An image blocker looks at the pictures. It runs a classifier on every image on the page and hides the explicit ones, whatever site they're on. NSFW Filter, HaramBlur and NSFWBlur work this way. That's what you need when explicit images turn up on sites you'd never block: a feed, an image search, an embed in a news article.
 
-They're layers more than competitors. A site blocker can't judge one image on a domain it allows, and an image blocker doesn't take a site offline. Plenty of people run one of each.
+The two barely overlap. A site blocker can't judge one image on a site it allows, and an image blocker won't stop you from opening a site. Plenty of people run one of each.
 
 {{< chrome-cta >}}
 
-## The comparison
+## The tools side by side
 
-The table puts the image-level tools next to a couple of common site-level and built-in options, so the difference above is easy to see. Features change, so verify anything that matters to you.
+Features and prices change, so check the ones that matter to you on each tool's own site.
 
-<div class="table-responsive">
-<table class="table table-bordered">
-<thead>
-<tr>
-<th>Tool</th><th>Free</th><th>Open source</th><th>On-device</th><th>Blurs images</th><th>Full-site block</th><th>Account</th><th>Adjustable effect</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>NSFW Filter</strong></td><td>Yes</td><td>Code (GPL-3.0); model weights free for personal use</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td><td>Yes (Blur / Gray / Hide)</td>
-</tr>
-<tr>
-<td>HaramBlur</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td><td>Partial</td>
-</tr>
-<tr>
-<td>NSFWBlur</td><td>Freemium</td><td>No</td><td>Yes</td><td>Yes</td><td>No</td><td>Varies</td><td>Partial</td>
-</tr>
-<tr>
-<td>BlockerX</td><td>Freemium</td><td>No</td><td>No</td><td>No</td><td>Yes</td><td>Yes</td><td>n/a</td>
-</tr>
-<tr>
-<td>Covenant Eyes</td><td>Paid</td><td>No</td><td>No</td><td>No</td><td>Yes (+ monitoring)</td><td>Yes</td><td>n/a</td>
-</tr>
-<tr>
-<td>Google SafeSearch</td><td>Yes</td><td>No</td><td>No</td><td>Search only</td><td>No</td><td>No</td><td>No</td>
-</tr>
-</tbody>
-</table>
-</div>
+| Tool | What it does | Cost | Source code |
+|---|---|---|---|
+| NSFW Filter | Blurs, grays or hides explicit images | Free | Open (GPL-3.0) |
+| HaramBlur | Blurs images | Free | Open |
+| NSFWBlur | Blurs images | Free tier, paid upgrades | Closed |
+| BlockerX | Blocks sites | Free tier, paid upgrades | Closed |
+| Covenant Eyes | Blocks sites and reports activity to a partner | Paid | Closed |
+| Google SafeSearch | Filters Google search results | Free | Closed |
 
-## What "open source" covers here
+## Why the source code matters
 
-Every image blocker says it runs locally and keeps your data private. That's easy to write and impossible to check when the code is closed.
+Every image blocker says it runs locally and keeps your browsing private. When the code is closed, you can't check.
 
-NSFW Filter's code is [on GitHub](https://github.com/nsfw-filter/nsfw-filter) under GPL-3.0. You, or anyone you trust, can read exactly what it does with the images it sees: it classifies them in your browser and does nothing else with them. For a tool whose whole promise is privacy, that's the difference between trusting a marketing line and reading the code.
+NSFW Filter's code is [on GitHub](https://github.com/nsfw-filter/nsfw-filter) under GPL-3.0. Anyone can read what it does with the images it sees: it classifies them in your browser and does nothing else with them. HaramBlur is open source too and also runs on your device. If it suits you better, use it.
 
-The model is a separate piece. It's [explicit-image-classifier](/model/), an 11 MB Vision Transformer we trained for the extension, and its weights are published on Hugging Face under the PolyForm Noncommercial license. That makes them free for personal use and research, but not open source in the strict sense, since commercial use needs a paid license. For you as a user it changes nothing: the extension is free, and the model ships inside it.
-
-HaramBlur deserves credit too. It's also open source and runs on your device, and if its behavior fits you better, use it.
+The model is a separate piece. [explicit-image-classifier](/model/) is an 11 MB Vision Transformer we trained for the extension. Its weights are on Hugging Face under the PolyForm Noncommercial License, free for personal use and research. That isn't an open source license, because commercial use needs a paid one. If you only use the extension, it makes no difference: the extension is free, and the model ships inside it.
 
 ## What NSFW Filter does well
 
-It catches explicit images on any site, including ones no blocklist has heard of. At the default strictness, v3.2.0 blocks 96.4% of explicit photos and 0.6% of safe ones in a test set of 7,951 random web photos. On anime and art from Danbooru it blocks 97.6% of explicit drawings and 3.7% of safe ones (the [v3.2.0 post](/news/v3.2.0/) has the full numbers). Lingerie and swimwear mostly pass at the default. If you want those caught too, raise **Filter strictness**.
+It catches explicit images on any site, including ones no blocklist has heard of. At the default strictness, v3.2.0 blocks 96.4% of explicit photos and 0.6% of safe ones in a test set of 7,951 random web photos. On drawings from Danbooru, it blocks 97.6% of explicit ones and 3.7% of safe ones. The [v3.2.0 post](/news/v3.2.0/) has the full numbers.
 
-It hides every image before the page paints and reveals it only once it's classified safe, so an explicit image doesn't flash on screen while it's checked. Animated GIF, WebP, APNG and AVIF are checked frame by frame, and videos are checked from frames sampled as they play. [How on-device filtering works](/news/how-on-device-nsfw-image-filtering-works/) explains the mechanics.
+The default blocks nudity and sex. Lingerie and swimwear mostly get through. If you want those caught too, move **Filter strictness** toward Strict.
 
-You pick the effect (Blur, Gray or Hide), and settings apply to the open page without a reload.
+Images are hidden as the page loads and shown only once they're checked, so an explicit image doesn't flash on screen first. Animated GIF, WebP, APNG and AVIF images are checked frame by frame. A video stays hidden until its poster is checked, then a frame is checked about every 10 seconds. [How on-device NSFW image filtering works](/news/how-on-device-nsfw-image-filtering-works/) has the details.
 
-## Honest scope
+You pick the effect (Blur, Gray or Hide, [compared here](/news/blur-vs-hide-vs-grayscale/)), and a change applies to the open page without a reload.
 
-NSFW Filter doesn't block whole sites, and it doesn't filter text. It isn't an accountability tool: it reports to nobody. Anyone with access to the browser can switch it off from the popup.
+## What it doesn't do
 
-It runs in Chrome and Chromium browsers (Edge, Brave, Opera, Vivaldi), [all from the Chrome Web Store](/news/nsfw-image-filter-edge-brave-opera/). There's no Firefox or Safari version.
+It doesn't block sites or filter text. It isn't an accountability app and reports to no one. Anyone who can open the browser can switch it off from the popup.
 
-If you need a site-level block with a password and uninstall protection for recovery, use a dedicated blocker, and run NSFW Filter next to it as a free image layer. We cover that setup in [the free alternative to BlockerX and Covenant Eyes](/news/free-alternative-blockerx-covenant-eyes/).
+It runs in Chrome and in the Chromium browsers that install from the Chrome Web Store: [Edge, Brave, Opera and Vivaldi](/news/nsfw-image-filter-edge-brave-opera/). There's no Firefox or Safari version.
+
+If you need a site block with a password and uninstall protection, use a dedicated site blocker and run NSFW Filter next to it for images. [A free alternative to BlockerX and Covenant Eyes](/news/free-alternative-blockerx-covenant-eyes/) covers that setup.
 
 {{< chrome-cta label="Get NSFW Filter, free" >}}
 
@@ -92,16 +69,16 @@ If you need a site-level block with a password and uninstall protection for reco
 
 ### Is there a free, open source NSFW image blocker?
 
-Yes. NSFW Filter is a free extension for Chrome and other Chromium browsers. Its code is open source under GPL-3.0, and its model runs on your device, with weights that are free for personal use. It blurs, grays out or hides explicit images on any site, with no account and no data collection.
+Yes. NSFW Filter is a free extension for Chrome and other Chromium browsers, and its code is open source under GPL-3.0. It blurs, grays or hides explicit images on any site with a model that runs on your device. There's no account, and nothing you look at is uploaded.
 
-### What is the difference between an image blocker and a site blocker?
+### What's the difference between an image blocker and a site blocker?
 
-An image blocker like NSFW Filter looks at the images on a page and hides the explicit ones, on any site. A site blocker like BlockerX or CleanBrowsing blocks whole domains by URL or DNS. A site blocker can't judge one image on a site it allows, and an image blocker doesn't take a site offline.
+An image blocker like NSFW Filter checks the images on a page and hides the explicit ones, on any site. A site blocker like BlockerX or CleanBrowsing blocks whole domains by address or DNS. A site blocker can't judge one image on a site it allows, and an image blocker doesn't stop you from opening a site.
 
 ### Which NSFW blocker is best for privacy?
 
-One that classifies images on your device and sends nothing to a server, and whose code you can read to confirm that. NSFW Filter does both. Accountability and cloud filtering tools send some record of your activity off your machine by design.
+One that checks images on your device and publishes its code, so you can confirm nothing is sent anywhere. NSFW Filter does both. Accountability apps send a record of your activity off your computer by design, because reporting it is their job.
 
 ### Does NSFW Filter work in Firefox or Safari?
 
-No. It works in Chrome and Chromium browsers (Edge, Brave, Opera, Vivaldi), installed from the Chrome Web Store.
+No. It works in Chrome and Chromium browsers (Edge, Brave, Opera and Vivaldi), installed from the Chrome Web Store.

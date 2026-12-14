@@ -1,0 +1,5 @@
+<ul class="credits">
+{{- range site.Data.photos }}
+  <li><a href="{{ .source }}">{{ .title }}</a> by {{ .artist }}</li>
+{{- end }}
+</ul>

@@ -1,7 +1,7 @@
 ---
 title: "explicit-image-classifier"
 seoTitle: "Explicit image classifier: an 11 MB on-device NSFW model"
-subtitle: "An 11 MB NSFW image model that runs in the browser. Open weights, free for personal use and research."
+subtitle: "An 11 MB NSFW image model that runs in the browser. Free for personal use and research, licensed for commercial use."
 description: "An 11 MB NSFW detection model for TensorFlow.js, ONNX and PyTorch. It catches 97.8% of explicit photos at a 1% false positive rate. NSFWJS: 72.3%."
 type: "page"
 toc: true
@@ -62,7 +62,7 @@ Every model puts its default cutoff in a different place, so the fair comparison
 
 It catches the most explicit photos and explicit drawings of any model here. Its weak spot is the last column: at this cutoff it blocks 11.8% of safe drawings, more than any other model.
 
-At its own default threshold (`z` of -3 or higher), the trade looks different. Percent blocked:
+Each model's own default threshold gives a different trade. Ours blocks at `z` of -3 or higher. Percent blocked at each default:
 
 | Model | Explicit photos | Explicit drawings | Safe photos | Safe drawings |
 |---|---|---|---|---|
@@ -72,7 +72,7 @@ At its own default threshold (`z` of -3 or higher), the trade looks different. P
 
 The other models' default numbers are on the [Hugging Face model card](https://huggingface.co/pottekkat/explicit-image-classifier).
 
-A few things to keep in mind when reading these numbers:
+What to keep in mind when reading these numbers:
 
 - The set has 505 explicit photos, 6,518 safe photos, 876 explicit drawings and 3,706 safe drawings. With 505 explicit photos, 96.4% is give or take 1.6 points.
 - We used the same set to pick this checkpoint over our other candidates and to confirm the default threshold, so this model's numbers may be slightly optimistic.

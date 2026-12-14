@@ -8,11 +8,11 @@
   </div>
 </section>
 <section class="wrap" aria-label="Posts">
-  <div class="cards">
+  <ol class="posts" reversed>
     {{- range $i, $p := $pager.Pages }}
-    {{ partial "post-card.html" (dict "page" $p "lead" (and (eq $i 0) (eq $pager.PageNumber 1)) "eager" (eq $i 0) "heading" "h2") }}
+    {{ partial "post-card.html" (dict "page" $p "eager" (and (eq $i 0) (eq $pager.PageNumber 1))) }}
     {{- end }}
-  </div>
+  </ol>
   {{- if gt $pager.TotalPages 1 }}
   <nav class="pager" aria-label="Pages">
     {{- range $pager.Pagers }}

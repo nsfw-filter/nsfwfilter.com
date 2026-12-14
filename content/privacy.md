@@ -1,22 +1,23 @@
 ---
 title: "Privacy"
-seoTitle: "Privacy policy: the extension collects nothing"
-description: "NSFW Filter checks images on your device and collects no data. No account, no analytics, no uploads. This page covers the extension and this website."
+seoTitle: "Privacy policy: NSFW Filter collects nothing"
+description: "NSFW Filter checks images on your own device and collects no data: no account, no analytics, no uploads. This page also covers what the website records."
 type: "page"
+og_image: "images/og/privacy.jpg"
 ---
 
-NSFW Filter, the browser extension, collects nothing. It has no account, no analytics and no server to send anything to. This page explains what it does with the pages you visit, and what this website records.
+NSFW Filter collects nothing. The extension has no account, no analytics and no server to send anything to. This page explains what it does with the pages you visit, and what this website records (not much).
 
 ## The extension
 
-The extension checks images with an AI model that ships inside it and runs in your browser. Images, URLs and the pages you visit are never sent to us or to anyone else.
+Images are checked by a model that ships inside the extension and runs in your browser. Images, URLs and the pages you visit are never sent to us or to anyone else.
 
-To check an image, the extension loads it from the same address the page already requested. That is the only network traffic it creates. It never contacts a server run by NSFW Filter, because there isn't one.
+To check an image, the extension loads it from the address the page already asked for. That's the only network traffic it causes. It never contacts an NSFW Filter server, because there isn't one.
 
 It keeps two things on your computer:
 
-- **Your settings**, in the browser's extension storage: whether the filter is on, the effect, strictness, your allowed sites and the count of images blocked. They stay on the device and are removed when you uninstall.
-- **Recent verdicts**, in memory: whether each of the last 200 image addresses was safe, so the same image isn't checked twice. This list is gone when the browser stops the extension's background worker.
+- **Your settings**, in the browser's extension storage: whether the filter is on, the effect, the strictness, your allowed sites and the count of images blocked. Uninstalling the extension removes them.
+- **Recent verdicts**, in memory: whether each of the last 200 image addresses was safe, so the same image isn't checked twice. The list is gone whenever the browser stops the extension's background worker.
 
 ### Permissions
 
@@ -25,7 +26,7 @@ It keeps two things on your computer:
 | Read and change data on all websites | To hide images on any page and check them before they appear |
 | Storage | To save your settings |
 | Offscreen | To run the model in a hidden extension page, away from the pages you browse |
-| Context menus | For the right-click "Unhide this" option |
+| Context menus | For "Unhide this" in the right-click menu |
 
 The extension's code is open source under GPL-3.0, so you can check all of this [on GitHub](https://github.com/nsfw-filter/nsfw-filter).
 
@@ -33,13 +34,15 @@ The extension's code is open source under GPL-3.0, so you can check all of this 
 
 nsfwfilter.com is a static site hosted on GitHub Pages. It sets no cookies.
 
-It counts visits with [Plausible Analytics](https://plausible.io/data-policy), which records page views, clicks on the install, model download and licensing buttons, the referring site, browser, operating system and country, without cookies and without storing IP addresses or anything that identifies you. GitHub may log requests to serve the site, as covered by [GitHub's privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
+Visits are counted with [Plausible Analytics](https://plausible.io/data-policy). It records page views, clicks on the install, model download and licensing buttons, the referring site, and your browser, operating system and country. It uses no cookies and stores no IP addresses or anything else that identifies you. GitHub may log requests in order to serve the site, as its [privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement) describes.
+
+The [demo](/demo/) downloads the model from this site and runs it in your browser. The images you check there are never uploaded.
 
 If you email contact@nsfwfilter.com, we use your address only to reply.
 
 ## The model
 
-The image classifier on [the model page](/model/) runs wherever you put it. When you use it in your own app, we receive nothing from that app.
+When you run the classifier from [the model page](/model/) in your own app, it runs wherever you put it. We receive nothing from that app.
 
 ## Changes and contact
 

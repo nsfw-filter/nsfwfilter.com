@@ -1,5 +1,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="{{ site.Params.metadata.author }}">
 
 {{- $is404 := eq .Kind "404" -}}
 {{- $suffix := " | NSFW Filter" -}}
@@ -36,8 +37,10 @@
 {{- with .OutputFormats.Get "markdown" }}
 <link rel="alternate" type="text/markdown" href="{{ .Permalink }}" title="{{ $.Title }} (markdown)">
 {{- end }}
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0e0d1c" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f2f3f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14181a" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="/fonts/franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/serif.woff2" as="font" type="font/woff2" crossorigin>
 {{- with site.Params.site_verification.google }}
 <meta name="google-site-verification" content="{{ . }}">
 {{- end }}

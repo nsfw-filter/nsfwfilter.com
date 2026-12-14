@@ -6,7 +6,7 @@ subtitle: "Check your own images with explicit-image-classifier, the model NSFW 
 description: "Test an NSFW image detection model on your own images. explicit-image-classifier runs in your browser with TensorFlow.js, so nothing is uploaded."
 layout: "demo"
 type: "page"
-og_image: "images/model/cover.jpg"
+og_image: "images/og/demo.jpg"
 ---
 
 ## What the numbers mean
