@@ -1,60 +1,57 @@
 ---
-title: "SafeSearch isn't enough: block explicit images everywhere"
+title: "SafeSearch isn't enough: blur explicit images everywhere"
 date: 2026-05-28T15:00:00+05:30
-image: "images/news/nsfw-filter-vs-safesearch/cover.png"
+image: "images/news/nsfw-filter-vs-safesearch/cover.jpg"
+image_alt: "NSFW Filter cover: SafeSearch vs. an on-device image filter"
 author: "Navendu Pottekkat"
 type: "regular"
-description: "Google SafeSearch only filters search results, not the rest of the web. Here is how to block explicit images on every site with an on-device AI filter."
+description: "SafeSearch only filters Google's search results, not the sites you click through to. Here's how to blur explicit images on every site, on your device."
 draft: false
-faq:
-  - question: "Does SafeSearch block images on all websites?"
-    answer: "No. SafeSearch only filters explicit results inside Google Search, including Google Images. It has no effect on other websites, social feeds, forums, or images embedded from third parties. For those you need a filter that checks images on every page."
-  - question: "Why do I still see explicit images with SafeSearch on?"
-    answer: "Because SafeSearch only covers Google's own search results. Once you leave the results page and visit a site directly, SafeSearch stops applying. An on-device image filter like NSFW Filter checks the images on every page you visit, not just search."
-  - question: "Can I use SafeSearch and NSFW Filter together?"
-    answer: "Yes, and it is a good combination. SafeSearch keeps explicit results out of Google Search, and NSFW Filter blurs explicit images everywhere else. They cover different gaps and do not conflict."
+related_posts: ["blur-nsfw-images-chrome", "free-open-source-nsfw-blocker-comparison", "blur-nsfw-reddit-twitter"]
 ---
 
-Google SafeSearch only filters images inside Google Search. It does nothing on the rest of the web. If you have SafeSearch on and still run into explicit images, that is not a bug, it is the boundary of what SafeSearch does. To filter images everywhere else, you need something that checks images on every page, not just search results. That is the gap NSFW Filter fills.
+Google SafeSearch only filters Google's search results. It does nothing on the sites you click through to. If you have SafeSearch on and still run into explicit images, that's not a bug, it's where SafeSearch stops. To catch images everywhere else, you need something that checks the images on every page. That's the gap NSFW Filter fills.
 
-## What SafeSearch actually covers
+## What SafeSearch covers
 
-SafeSearch is a filter on Google's search results, including Google Images. When it is on, Google tries to keep explicit results out of what it shows you. That is useful, and if you use Google Images a lot you should leave it on.
+SafeSearch is a filter on Google Search, including Google Images. When it's on, Google keeps explicit results out of what it shows you. If you use Google Images a lot, leave it on.
 
-But it is scoped to Google. The instant you click through to a website, or open a social feed, or land on a page with an image embedded from somewhere else, SafeSearch is no longer in the picture. It never saw those images. It only ever filtered the search results page.
+But it only knows about Google's results page. Click through to a website, open a social feed, or land on a page with an image embedded from somewhere else, and SafeSearch never sees those images.
 
-## The structural blind spot
+## Why you can't turn it up to fix this
 
-The web is mostly not search results. Explicit images turn up in comment sections, on forums, in feeds, in ads, and embedded from image hosts onto pages about something else entirely. SafeSearch cannot touch any of that, because it is a search-results filter, not a page filter.
+Most of the web isn't search results. Explicit images turn up in comment sections, forums, feeds and ads, and get embedded from image hosts onto pages about something else entirely. SafeSearch can't touch any of that, because it filters a list of results, not the pages behind them.
 
-This is not a setting you can turn up to fix. It is what the tool is. Reddit's own NSFW blur and X's sensitive-media setting have the same shape of limit: each one only covers its own content, and only while you stay logged in with the setting on.
+Site-level settings have the same kind of limit. Reddit's NSFW blur and X's sensitive-media setting each cover only their own site, and only while you're logged in with the setting on. They also rely on someone labeling the post first.
 
 {{< chrome-cta >}}
 
 ## How per-page image filtering fills the gap
 
-NSFW Filter works one level down from all of that. Instead of filtering a site's results, it looks at the images on whatever page you are on and checks each one with an AI model running in your browser. Explicit images get blurred or hidden before you see them, on any site, including images embedded from third parties.
+NSFW Filter works on the images themselves. On every page you open, it hides each image as it loads, checks it with an AI model running in your browser, and reveals it only if it's safe. Explicit images stay blurred (or grayed out, or hidden). That includes images embedded from third parties.
 
-Because it reads the pixels rather than trusting a site's own setting, it does not matter whether the site has an NSFW toggle or whether you are logged in. It catches the image either way. And because the classification runs on your device, none of your browsing is uploaded to make it work. [Here is how that on-device filtering works](/news/how-on-device-nsfw-image-filtering-works/).
+Because it reads the pixels instead of trusting a site's label, it doesn't matter whether the site has an NSFW setting, whether you're logged in, or whether anyone tagged the post. The model, an [11 MB Vision Transformer we trained](/model/), ships inside the extension, so none of your browsing is uploaded to make this work. [Here's how on-device filtering works](/news/how-on-device-nsfw-image-filtering-works/) if you want the details.
+
+At the default strictness it blocks nudity and sex. Swimwear and lingerie mostly pass. Raise **Filter strictness** in the popup if you want those caught too.
 
 ## Use both
 
-This is not SafeSearch versus NSFW Filter. Leave SafeSearch on to keep explicit results out of Google, and run NSFW Filter to blur explicit images everywhere else. Belt and suspenders. They cover different gaps and do not get in each other's way.
+Leave SafeSearch on to keep explicit results out of Google, and run NSFW Filter to blur explicit images on every other site. They cover different gaps and don't get in each other's way.
 
-If the images you run into are mostly on social platforms, [blurring NSFW on Reddit and X](/news/blur-nsfw-reddit-twitter/) is worth a read. Otherwise, the two-minute install is [here](/news/blur-nsfw-images-chrome/).
+If the images you run into are mostly on social sites, see [how to blur NSFW on Reddit and X](/news/blur-nsfw-reddit-twitter/). To set it up, [follow the two-minute install for Chrome](/news/blur-nsfw-images-chrome/). It also works in [Edge, Brave and Opera](/news/nsfw-image-filter-edge-brave-opera/).
 
 {{< chrome-cta label="Filter images everywhere with NSFW Filter" >}}
 
 ## Frequently asked questions
 
-### Does SafeSearch block images on all websites?
+### Does SafeSearch block explicit images on all websites?
 
-No. SafeSearch only filters explicit results inside Google Search, including Google Images. It has no effect on other websites, social feeds, forums, or images embedded from third parties. For those you need a filter that checks images on every page.
+No. SafeSearch only filters Google's own search results, including Google Images. It has no effect on other websites, social feeds, forums, or images embedded from third parties. For those you need a filter that checks the images on every page.
 
 ### Why do I still see explicit images with SafeSearch on?
 
-Because SafeSearch only covers Google's own search results. Once you leave the results page and visit a site directly, SafeSearch stops applying. An on-device image filter like NSFW Filter checks the images on every page you visit, not just search.
+Because SafeSearch only covers Google's search results. Once you click through to a site, SafeSearch no longer applies. An on-device image filter like NSFW Filter checks the images on every page you open, not just search.
 
 ### Can I use SafeSearch and NSFW Filter together?
 
-Yes, and it is a good combination. SafeSearch keeps explicit results out of Google Search, and NSFW Filter blurs explicit images everywhere else. They cover different gaps and do not conflict.
+Yes, and you should. SafeSearch keeps explicit results out of Google Search, and NSFW Filter blurs explicit images on every other site. They cover different gaps and don't conflict.

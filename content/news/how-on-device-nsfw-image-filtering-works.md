@@ -1,61 +1,92 @@
 ---
 title: "How on-device NSFW image filtering works"
 date: 2026-07-04T09:30:00+05:30
-image: "images/news/how-on-device-nsfw-image-filtering-works/cover.png"
+image: "images/news/how-on-device-nsfw-image-filtering-works/cover.jpg"
+image_alt: "NSFW Filter cover: how on-device NSFW image filtering works"
 author: "Navendu Pottekkat"
 type: "regular"
-description: "NSFW Filter classifies every image in your browser with a bundled AI model. Nothing you browse is uploaded. Here is exactly how that works."
+description: "How NSFW Filter checks every image in your browser with an 11 MB model: hide-first CSS, an offscreen document, WebGL with a WASM fallback, and no uploads."
 draft: false
-faq:
-  - question: "Does NSFW Filter upload my images or browsing to a server?"
-    answer: "No. The model is bundled inside the extension and runs in your browser. Classification happens on your device, and no image or page you visit is sent anywhere. You can confirm this by reading the source on GitHub or watching the network tab while it runs."
-  - question: "What model does NSFW Filter use?"
-    answer: "By default it uses the gantman/nsfwjs MobileNet model, a small convolutional network that runs fast on almost any machine. Since v3.0.0 you can also switch to a newer Vision Transformer model that is more accurate on hard images, at a small speed cost."
-  - question: "Does it slow down my browser?"
-    answer: "Classification runs on the GPU through WebGL when available, and falls back to CPU otherwise. Images load in parallel and the model checks them one at a time. On a normal page you will not notice it after the first few images warm the model up."
-  - question: "Is NSFW Filter safe to install?"
-    answer: "It is free, open source, and auditable on GitHub. It requests only the permissions it needs to read images on pages and store your settings locally. There is no account, no telemetry, and no remote code."
+llms: true
+related_posts: ["blur-nsfw-images-chrome", "v3.2.0", "blur-vs-hide-vs-grayscale"]
 ---
 
-Short version: NSFW Filter checks every image on a page with an AI model that runs inside your browser, hides each image until the model says it is safe, and never sends anything you browse to a server. This post is the long version, because "runs locally" is a claim every clone makes and few explain.
+NSFW Filter checks every image on a page with an 11 MB AI model that runs inside your browser. Each image is hidden until the model says it's safe, and nothing you browse is sent to a server. This post walks through exactly how that works, from the CSS rule that runs before the page renders to the GPU shader that does the math.
 
-## What "on-device" actually means
+"Runs locally" is a claim a lot of extensions make. The source for everything below is [on GitHub](https://github.com/nsfw-filter/nsfw-filter), so you don't have to take our word for any of it.
 
-Most content filters work at the network level. You point your DNS or your router at a blocklist, and requests to known adult domains get dropped. That approach never sees the image itself. It only sees the URL, so it cannot tell a safe photo from an explicit one on a site it does not recognize, and it misses anything embedded from a third party.
+## The pipeline
 
-NSFW Filter does the opposite. It looks at the pixels. When a page loads, the extension finds the images on it and asks a machine-learning model, "is this safe for work?" The model is a file bundled inside the extension. It runs in your browser using [TensorFlow.js](https://www.tensorflow.org/js), the same way a web app runs JavaScript. No request leaves your machine to classify anything.
+This is what happens to an image, start to finish:
 
-That is the whole privacy story, and it is worth being precise about it: the model weights ship with the extension, the math runs on your CPU or GPU, and the only thing that ever crosses the network is the page you were already loading.
+1. A stylesheet hides it before the page paints.
+2. The content script finds it and sends its URL to the extension's service worker.
+3. The service worker returns a cached verdict if it has one, or forwards the URL to an offscreen document.
+4. The offscreen document loads the image and runs the model on your GPU (or CPU).
+5. The verdict comes back, and the content script reveals the image or applies your filter effect.
 
-{{< chrome-cta >}}
+The rest of this post goes through each step.
 
 ## Hide first, reveal when safe
 
-The order of operations matters more than people expect. If you classified an image and then hid it, there would be a window where an explicit image is on screen before the model finishes. NSFW Filter avoids that by hiding first.
+Order matters here. If you classified an image and then hid it, an explicit image would be on screen for as long as the model took to decide. So NSFW Filter hides first.
 
-The moment the page starts parsing, a small style rule hides every image that has not been checked yet. Each image is then handed to the model. If it comes back safe-for-work, the extension reveals it. If it comes back explicit, the image stays hidden, or gets blurred or grayscaled, depending on the effect you picked. Safe images appear a beat later than they would without the extension. Explicit images never get their moment on screen.
+The content script runs at `document_start`, before the browser has parsed any of the page. The first thing it does is inject one CSS rule:
 
-Tiny images, icons and spacers a few pixels wide, are let through without classification. Running a neural network on a 16-pixel favicon is a waste, and those images are never the problem.
+```css
+img:not([data-nsfw-filter-status]),
+video:not([data-nsfw-filter-status]) { visibility: hidden !important }
+```
 
-## The models
+Every image and video that hasn't been tagged yet is invisible. As the filter checks each one, it sets `data-nsfw-filter-status` to `sfw` or `nsfw`, which takes the element out of that rule. Safe images become visible. Explicit ones get your **Filter effect** (Blur by default, or Gray or Hide), which you can compare in [blur vs. hide vs. grayscale](/news/blur-vs-hide-vs-grayscale/).
 
-The default model is the [gantman/nsfwjs](https://github.com/GantMan/nsfwjs) MobileNet, a compact convolutional network trained to sort images into categories like neutral, drawing, and explicit. It is small and fast, which is why it has been the default since the beginning. It runs comfortably on a laptop with no dedicated GPU.
+A `MutationObserver` then watches the page for new images, so infinite scroll and lazy-loaded feeds get the same treatment. Two safety valves keep the page usable. Images 41 pixels or smaller in either dimension (icons, avatars, spacers) are tagged safe without running the model. And if the extension's settings can't load within 4 seconds, the rule is removed so a page never stays blank.
 
-Since v3.0.0 you can switch to a newer Vision Transformer model. Vision Transformers read an image as a grid of patches rather than sliding a filter across it, and the newer one is noticeably better on the hard cases, skin-heavy but safe photos that older models tend to over-flag. It is a little heavier to run. The trade is accuracy for speed, and you get to choose. We wrote up how we picked and converted it in [a separate post](/news/how-we-added-a-more-accurate-model/).
+{{< chrome-cta >}}
 
-## Why it makes no network requests to classify
+## Where the model runs
 
-The extension is a Manifest V3 build, which is the current format Chrome and every other Chromium browser use. MV3 ships with a strict content security policy: an extension cannot load or run code fetched from the internet. Everything it executes has to be in the package you installed.
+Manifest V3 makes this part a little awkward. The extension's background is a service worker, and a service worker has no DOM, so it can't decode an image with `new Image()` or draw it to a canvas.
 
-For a privacy tool that is a feature, not a limit. The model and the small WebAssembly runtime that backs the CPU path are both bundled. The classifier prefers your GPU through WebGL, because compiling a shader and running it on the GPU stays inside the browser's sandbox, and falls back to single-threaded WebAssembly on the CPU when WebGL cannot run the model. Either way, the computation happens on hardware you own.
+The fix is an [offscreen document](https://developer.chrome.com/docs/extensions/reference/api/offscreen), a hidden extension page that has a DOM. The service worker forwards each image URL there. The offscreen document loads the image (waiting up to 10 seconds for slow servers), runs the model, and returns `true` or `false`. It stays open between pages, so the model loads once and stays warm.
 
-If you want to check rather than take our word for it, open your browser's network tab and browse with the extension on. You will see the page's own requests and nothing from the extension calling home, because there is nothing to call.
+The service worker keeps the last 200 verdicts in a cache keyed by URL. Scroll back up a feed, or open a page that reuses a thumbnail, and the answer is instant.
+
+## The model
+
+The model is [explicit-image-classifier](/model/), an 11 MB Vision Transformer we trained for this extension. It's a ViT-Tiny with 5.6 million parameters, fine-tuned from Marqo's nsfw-image-detection-384 on about 680,000 photos and drawings. It replaced the two models (nsfwjs MobileNet and Marqo's ViT) that earlier versions let you choose between, so the download dropped from 40 MB to 11 MB. The [v3.2.0 release post](/news/v3.2.0/) has the before-and-after numbers.
+
+A Vision Transformer cuts the image into 16x16 pixel patches and looks at how they relate to each other, rather than sliding small filters across it the way older convolutional models do. Ours takes a 384x384 input.
+
+Preprocessing matters more than you'd think. The offscreen document draws the image to a canvas at its natural size (capped at 2048 pixels on the long side), then does a single resize to 384x384, the same way the training images were resized. Earlier versions squeezed images to 224x224 first, and that alone made the model miss some explicit images.
+
+The model outputs a score: the log-odds that the image is explicit. The **Filter strictness** slider in the popup maps to a threshold on that score. At the default of 55, an image is blocked when the score is -3 or higher. Slide toward Strict and the threshold drops, so more borderline images (lingerie, swimwear) get caught. Slide toward Lenient and it rises.
+
+## WebGL first, WebAssembly as a fallback
+
+TensorFlow.js runs the model. It prefers the WebGL backend, which runs the math as shaders on your GPU. That works under Manifest V3's content security policy because shaders compile on the GPU, not through JavaScript `eval`.
+
+WebGL being available doesn't mean it can run the whole model, so the first classification is a warm-up on a blank image. If that fails or takes too long, the offscreen document restarts itself on the WebAssembly backend, which runs on your CPU. It's single-threaded on purpose: the multi-threaded build spawns workers from `blob:` URLs, which the extension's CSP blocks.
+
+Images load in parallel, but the model checks them one at a time. Each check has a 10-second timeout, so one stuck image can't hold up every image behind it.
+
+## Animated images and video
+
+A plain `<img>` only gives a canvas the first frame of an animation, and a GIF can open on a harmless frame. So for animated GIF, WebP, APNG and AVIF files, the offscreen document fetches the file and decodes it with the browser's `ImageDecoder`. It samples up to 8 frames (always the first and last, the rest evenly spaced), skips frames that are near-identical, and blocks the image if any sampled frame is explicit. The whole animation gets a 20-second budget.
+
+Videos are hidden by the same CSS rule. The filter checks the poster image, then captures frames as the video plays, about once every 10 seconds of playback, and blocks the video if a frame is explicit. The browser won't let an extension read frames from DRM-protected video or from cross-origin video served without CORS headers, so for those only the poster gets checked. CSS background images larger than 41 pixels are checked too.
+
+## Why nothing leaves your machine
+
+NSFW Filter is a Manifest V3 extension with the policy `script-src 'self' 'wasm-unsafe-eval'`. It can't run code from the internet, so everything it executes is in the package you installed, including the WebAssembly runtime. Manifest V3 would let it download model weights, since those are data, but we bundle them too, so nothing is fetched after you install it.
+
+There's no account, no analytics and no remote config. The only network requests the extension makes are for images the page you're on already asked for, because the offscreen document has to load each image itself to read its pixels. Those often come straight from your browser's cache.
+
+To check, open DevTools on any page with the extension on and watch the Network tab. For more detail, tick **Show logs in browser console** in the popup, then open `chrome://extensions`, find NSFW Filter, and inspect `offscreen.html`. You'll see which backend it picked and the score for every image.
 
 ## Where this fits
 
-On-device image classification is the right tool when you want explicit images blurred anywhere they show up, on any site, without handing your browsing history to a filtering company. It is not a site blocker and not an accountability tool, and it reads static images rather than video. If you want the honest comparison against other approaches, we lay it out in [the best free, open source NSFW image blocker](/news/free-open-source-nsfw-blocker-comparison/). If you just want it running, [here is the two-minute setup for Chrome](/news/blur-nsfw-images-chrome/).
-
-NSFW Filter is free and open source. You can read every line of what runs on your machine [on GitHub](https://github.com/nsfw-filter/nsfw-filter).
+Classifying pixels on your device is the right tool when you want explicit images caught on any site, including ones no blocklist knows about, without handing your browsing to a filtering company. It isn't a site blocker or an accountability app, and it doesn't filter text. If you're weighing it against those, read [our comparison of NSFW blockers](/news/free-open-source-nsfw-blocker-comparison/) or [how it differs from SafeSearch](/news/nsfw-filter-vs-safesearch/). To set it up, [it takes two minutes in Chrome](/news/blur-nsfw-images-chrome/).
 
 {{< chrome-cta label="Get NSFW Filter" >}}
 
@@ -63,16 +94,16 @@ NSFW Filter is free and open source. You can read every line of what runs on you
 
 ### Does NSFW Filter upload my images or browsing to a server?
 
-No. The model is bundled inside the extension and runs in your browser. Classification happens on your device, and no image or page you visit is sent anywhere. You can confirm this by reading the source on GitHub or watching the network tab while it runs.
+No. The model ships inside the extension and runs in your browser, so no image, URL or page you visit is sent to us or anyone else. The only requests the extension makes are for images the page already asked for. You can check this in the source on GitHub or in your browser's network tab.
 
 ### What model does NSFW Filter use?
 
-By default it uses the gantman/nsfwjs MobileNet model, a small convolutional network that runs fast on almost any machine. Since v3.0.0 you can also switch to a newer Vision Transformer model that is more accurate on hard images, at a small speed cost.
+Since v3.2.0 it uses one model, our own explicit-image-classifier. It's an 11 MB Vision Transformer (ViT-Tiny, 5.6 million parameters) fine-tuned from Marqo's nsfw-image-detection-384 on about 680,000 photos and drawings. There is no model picker.
 
-### Does it slow down my browser?
+### Does NSFW Filter slow down my browser?
 
-Classification runs on the GPU through WebGL when available, and falls back to CPU otherwise. Images load in parallel and the model checks them one at a time. On a normal page you will not notice it after the first few images warm the model up.
+Not noticeably on most machines. The model runs on your GPU through WebGL and falls back to WebAssembly on the CPU. Images load in parallel and are classified one at a time, and verdicts are cached, so an image you've already seen isn't checked again.
 
-### Is NSFW Filter safe to install?
+### Why are images hidden for a moment when a page loads?
 
-It is free, open source, and auditable on GitHub. It requests only the permissions it needs to read images on pages and store your settings locally. There is no account, no telemetry, and no remote code.
+That's on purpose. NSFW Filter hides every image as soon as the page starts loading and reveals each one only after the model says it's safe. Safe images show up a beat later, and explicit ones stay blurred. No model is perfect, so a few explicit images still get through: the [v3.2.0 post](/news/v3.2.0/) has the miss rates.

@@ -1,0 +1,7 @@
+{{- /* Inline lucide icon from assets/lucide/<name>.svg (inner markup only). */ -}}
+{{- $size := .size | default 20 -}}
+{{- with resources.Get (printf "lucide/%s.svg" .name) -}}
+<svg class="i" width="{{ $size }}" height="{{ $size }}" viewBox="0 0 24 24" fill="{{ if $.fill }}currentColor{{ else }}none{{ end }}" stroke="currentColor" stroke-width="{{ $.stroke | default 2 }}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{{ .Content | safeHTML }}</svg>
+{{- else -}}
+{{- errorf "icon: no lucide icon named %q" .name -}}
+{{- end -}}

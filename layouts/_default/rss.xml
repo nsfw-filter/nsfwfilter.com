@@ -1,0 +1,38 @@
+{{- /* One feed of posts for both /index.xml and /news/index.xml, so the model
+       page (no date) never shows up as a year-0001 item. Full content, since
+       readers in a feed reader shouldn't have to click through. */ -}}
+{{- $pages := where site.RegularPages "Section" "in" site.Params.mainSections -}}
+{{- $pages = $pages.ByDate.Reverse -}}
+{{- printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>NSFW Filter news</title>
+    <link>{{ "news/" | absURL }}</link>
+    <description>Guides and release notes for NSFW Filter, the browser extension that blurs explicit images on your device.</description>
+    <language>en-us</language>
+    <image>
+      <url>{{ "images/logo-512.png" | absURL }}</url>
+      <title>NSFW Filter news</title>
+      <link>{{ "news/" | absURL }}</link>
+    </image>
+    {{- with $pages }}<lastBuildDate>{{ (index . 0).Date.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</lastBuildDate>{{ end }}
+    {{- with .OutputFormats.Get "RSS" }}
+    {{ printf "<atom:link href=%q rel=\"self\" type=%q />" .Permalink .MediaType | safeHTML }}
+    {{- end }}
+    {{- range $pages }}
+    <item>
+      <title>{{ .Title }}</title>
+      <link>{{ .Permalink }}</link>
+      <guid>{{ .Permalink }}</guid>
+      <pubDate>{{ .Date.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</pubDate>
+      <author>contact@nsfwfilter.com (Navendu Pottekkat)</author>
+      <description>{{ .Description | default .Summary | plainify }}</description>
+      <content:encoded>{{- /* Feed readers have no base URL, so root-relative and fragment links must be absolute. */ -}}
+      {{- $base := strings.TrimSuffix "/" site.BaseURL -}}
+      {{- $c := .Content | replaceRE `(href|src)="/` (printf `$1="%s/` $base) | replaceRE `href="#` (printf `href="%s#` .Permalink) -}}
+      {{- $c = $c | replaceRE `(srcset="|, )/` (printf `${1}%s/` $base) -}}
+      {{ printf "<![CDATA[%s]]>" ($c | replaceRE "]]>" "]]&gt;") | safeHTML }}</content:encoded>
+    </item>
+    {{- end }}
+  </channel>
+</rss>

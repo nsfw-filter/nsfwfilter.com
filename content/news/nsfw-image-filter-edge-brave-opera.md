@@ -1,45 +1,61 @@
 ---
 title: "NSFW image filter for Edge, Brave, Opera and Vivaldi"
 date: 2026-06-25T12:00:00+05:30
-image: "images/news/nsfw-image-filter-edge-brave-opera/cover.png"
+image: "images/news/nsfw-image-filter-edge-brave-opera/cover.jpg"
+image_alt: "NSFW Filter cover: NSFW image filter for Edge, Brave, Opera and Vivaldi"
 author: "Navendu Pottekkat"
 type: "regular"
-description: "NSFW Filter is a Chromium extension, so it works on Edge, Brave, Opera, and Vivaldi from the Chrome Web Store, with the same on-device image filtering."
+description: "NSFW Filter blocks explicit images in Edge, Brave, Opera and Vivaldi. Install it from the Chrome Web Store in each browser. Free, on-device, no account."
 draft: false
-faq:
-  - question: "Does NSFW Filter work on Microsoft Edge?"
-    answer: "Yes. Edge is built on Chromium and supports Chrome Web Store extensions. Install NSFW Filter from the Chrome Web Store and it works the same as it does on Chrome, with the same on-device image filtering."
-  - question: "Can I use NSFW Filter on Brave, Opera, or Vivaldi?"
-    answer: "Yes. Brave, Opera, and Vivaldi are all Chromium browsers that support Chrome Web Store extensions. The same install and the same settings work on all of them."
-  - question: "Does NSFW Filter work on Firefox?"
-    answer: "Not currently. NSFW Filter is a Chromium Manifest V3 extension, so it runs on Chrome, Edge, Brave, Opera, and Vivaldi. Firefox uses a different extension format and is not supported today."
+llms: true
+related_posts: ["blur-nsfw-images-chrome", "blur-vs-hide-vs-grayscale", "how-on-device-nsfw-image-filtering-works"]
 ---
 
-NSFW Filter runs on Microsoft Edge, Brave, Opera, and Vivaldi, not just Chrome. All of them are built on Chromium and support Chrome Web Store extensions, so the same install and the same on-device image filtering work across all of them. You install it once from the Chrome Web Store and it behaves the same everywhere.
+NSFW Filter works on Microsoft Edge, Brave, Opera and Vivaldi, not only Chrome. All four are built on Chromium and can install extensions from the Chrome Web Store, so you install the same extension from the same [listing](https://chromewebstore.google.com/detail/nsfw-filter/kmgagnlkckiamnenbpigfaljmanlbbhh) and get the same on-device image filtering.
 
 ## Why one extension covers all of them
 
-Edge, Brave, Opera, and Vivaldi are different browsers on the surface, but underneath they share the same engine: Chromium. Extensions are written against Chromium's APIs, so a single Manifest V3 extension runs on all of them without a separate build.
+Edge, Brave, Opera and Vivaldi look different, but they all run on Chromium, the open source project behind Chrome. Extensions talk to Chromium's extension APIs, so a Manifest V3 extension built for Chrome runs on the others without changes.
 
-NSFW Filter is exactly that: one Chromium MV3 extension. There is no Edge version and Brave version to keep track of. There is one extension, and each browser installs it from the same [Chrome Web Store listing](https://chromewebstore.google.com/detail/nsfw-filter/kmgagnlkckiamnenbpigfaljmanlbbhh).
+NSFW Filter is one of those. There's no separate Edge or Brave version to look for. Every browser installs the same build from the Chrome Web Store and gets the same updates from there.
 
 {{< chrome-cta >}}
 
 ## Installing on each browser
 
-**Microsoft Edge.** Edge can install from the Chrome Web Store directly. Open the listing in Edge, and if it prompts you to allow extensions from other stores, allow it, then click Add.
+Open the [NSFW Filter listing](https://chromewebstore.google.com/detail/nsfw-filter/kmgagnlkckiamnenbpigfaljmanlbbhh) in the browser you want to use, then:
 
-**Brave.** Brave installs Chrome Web Store extensions with no extra steps. Open the listing and add it.
+| Browser | What to do |
+|---|---|
+| Microsoft Edge | Click **Allow extensions from other stores** in the banner, then add the extension |
+| Brave | Add it directly, no extra step |
+| Opera | Add it directly. Older guides mention an Install Chrome Extensions add-on, which Opera no longer needs |
+| Vivaldi | Add it directly, no extra step |
 
-**Opera and Vivaldi.** Both support Chrome Web Store extensions. On Opera you may need the "Install Chrome Extensions" helper the first time; after that it is the same as Chrome.
+The button may still say **Add to Chrome** in other browsers. That's expected, and clicking it installs into the browser you're using.
 
-Whichever browser you use, what you get is identical: images hidden until an on-device model checks them, explicit ones blurred, and nothing you browse leaving your machine. [Here is how that classification works](/news/how-on-device-nsfw-image-filtering-works/).
+After installing, reload any tabs you already had open. New pages are filtered from the start. If you want the toolbar icon visible, pin it from the browser's extensions menu.
 
-## What stays the same across browsers
+## What you get in every browser
 
-The model, the effects (blur, grayscale, hide), the strictness setting, and the site allow-list all behave the same on every Chromium browser. Your settings are stored locally in whichever browser you installed it on. If you compare tools before settling in, [the free, open source comparison](/news/free-open-source-nsfw-blocker-comparison/) is the place to start.
+The extension is identical everywhere. Every image starts hidden, gets checked by [our 11 MB model](/model/) on your device, and is revealed only if it's safe. Explicit images are blurred by default.
 
-**Firefox** is the one exception. It uses a different extension format, so NSFW Filter does not run there today. If you need a Firefox option specifically, look for a Gecko-compatible image filter; this is not one yet.
+The model runs on the GPU through WebGL and falls back to the CPU (WebAssembly) if WebGL isn't available. If you've turned off hardware acceleration in your browser's settings, filtering still works, just on the CPU. [How on-device NSFW image filtering works](/news/how-on-device-nsfw-image-filtering-works/) explains both paths.
+
+The popup is the same in every browser too:
+
+- **Filter effect**: Blur, Gray or Hide. [Blur, grayscale, or hide](/news/blur-vs-hide-vs-grayscale/) compares them.
+- **Filter strictness**: 55 by default, which blocks nudity and sex but lets most lingerie and swimwear through. Move it toward Strict to catch those.
+- **Allow this site** and **Manage allowed sites** for sites you don't want filtered.
+- **Protection** to pause filtering.
+
+Settings are stored locally in the browser you installed it on. If you use NSFW Filter in two browsers, set each one up separately.
+
+None of it needs an account, and no image or browsing data leaves your machine in any browser. For how this compares with other blockers, see the [free and open source NSFW blocker comparison](/news/free-open-source-nsfw-blocker-comparison/).
+
+## Firefox and Safari
+
+NSFW Filter doesn't run on Firefox or Safari. Both use their own extension stores and engines, and we only ship the Chromium build. If you're on Firefox or Safari and want NSFW Filter, you'll need a Chromium browser for now.
 
 {{< chrome-cta label="Add NSFW Filter to your browser" >}}
 
@@ -47,12 +63,12 @@ The model, the effects (blur, grayscale, hide), the strictness setting, and the 
 
 ### Does NSFW Filter work on Microsoft Edge?
 
-Yes. Edge is built on Chromium and supports Chrome Web Store extensions. Install NSFW Filter from the Chrome Web Store and it works the same as it does on Chrome, with the same on-device image filtering.
+Yes. Edge is built on Chromium and can install extensions from the Chrome Web Store. Open the NSFW Filter listing in Edge, allow extensions from other stores when Edge asks, and click Add to Chrome. It works the same as on Chrome.
 
 ### Can I use NSFW Filter on Brave, Opera, or Vivaldi?
 
-Yes. Brave, Opera, and Vivaldi are all Chromium browsers that support Chrome Web Store extensions. The same install and the same settings work on all of them.
+Yes. All three are Chromium browsers that support Chrome Web Store extensions. Brave, Opera and Vivaldi install it straight from the Chrome Web Store.
 
-### Does NSFW Filter work on Firefox?
+### Does NSFW Filter work on Firefox or Safari?
 
-Not currently. NSFW Filter is a Chromium Manifest V3 extension, so it runs on Chrome, Edge, Brave, Opera, and Vivaldi. Firefox uses a different extension format and is not supported today.
+No. NSFW Filter is a Chromium extension, so it runs on Chrome, Edge, Brave, Opera and Vivaldi. Firefox and Safari aren't supported.

@@ -1,74 +1,53 @@
-baseURL = "https://nsfwfilter.com"
-title = "NSFW Filter - Block NSFW content using AI"
-theme = "bigspring-hugo"
+baseURL = "https://nsfwfilter.com/"
+languageCode = "en-us"
+title = "NSFW Filter"
 timeZone = "America/New_York"
-paginate = 12
-summaryLength = 10
+paginate = 24
 enableRobotsTXT = true
+enableGitInfo = true
+disableKinds = ["taxonomy", "term"]
 
-disableKinds = ["taxonomy"]
+# llms.txt is a curated index for AI tools; the markdown format gives the model
+# page a plain-text twin that coding assistants can read without HTML noise.
+[outputFormats.llms]
+mediaType = "text/plain"
+baseName = "llms"
+isPlainText = true
+notAlternative = true
 
-[module]
-[[module.mounts]]
-source = "assets"
-target = "assets"
-
-[[module.mounts]]
-source = "hugo_stats.json"
-target = "assets/watching/hugo_stats.json"
-
-[build]
-noJSConfigInAssets = false
-useResourceCacheWhen = 'fallback'
-[build.buildStats]
-enable = true
-[[build.cachebusters]]
-source = 'assets/.*\.(js|ts|jsx|tsx)'
-target = '(js|scripts|javascript)'
-[[build.cachebusters]]
-source = 'assets/.*\.(css|sass|scss)$'
-target = '(css|styles|scss|sass)'
-[[build.cachebusters]]
-source = '(postcss|tailwind)\.config\.js'
-target = '(css|styles|scss|sass)'
-[[build.cachebusters]]
-source = 'assets/.*\.(.*)$'
-target = '$1'
+[outputFormats.markdown]
+mediaType = "text/markdown"
+baseName = "index"
+isPlainText = true
 
 [outputs]
-home = ["HTML", "RSS", "JSON", "WebAppManifest"]
+home = ["HTML", "RSS", "llms"]
+section = ["HTML", "RSS"]
+page = ["HTML"]
 
 [imaging]
-# See https://github.com/disintegration/imaging
-quality = 90
+quality = 82
 resampleFilter = "lanczos"
 
-[caches]
 [caches.images]
 dir = ":resourceDir/_gen"
-maxAge = "720h"
+maxAge = -1
 
-[caches.assets]
-dir = ":resourceDir/_gen"
-maxAge = "720h"
-
-[markup]
 [markup.goldmark.renderer]
 unsafe = true
 
+# A standalone image renders as <figure>, which can't sit inside a <p>.
+[markup.goldmark.parser]
+wrapStandAloneImageWithinParagraph = false
+
 [markup.highlight]
-style = 'monokai' # see https://xyproto.github.io/splash/docs/all.html
+noClasses = true
+style = "github-dark"
 
-[markup.tableOfContents]
-startLevel = 2
-endLevel = 5
-ordered = true
+[sitemap]
+filename = "sitemap.xml"
 
-[mediaTypes]
-[mediaTypes."application/manifest+json"]
-suffixes = ["webmanifest"]
 
-[outputFormats]
-[outputFormats.WebAppManifest]
-mediaType = "application/manifest+json"
-rel = "manifest"
+# An explicit lastmod wins over Git, so a typo fix doesn't re-date a post.
+[frontmatter]
+  lastmod = ["lastmod", ":git", "date", "publishDate"]

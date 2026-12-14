@@ -1,0 +1,7 @@
+{{- /* Visible twin of the BreadcrumbList in schema.html. */ -}}
+<nav class="crumbs" aria-label="Breadcrumb">
+  <a href="/">Home</a>
+  {{- if in site.Params.mainSections .Section }}
+  {{ partial "icon.html" (dict "name" "chevron-right" "size" 14) }}<a href="{{ (site.GetPage .Section).RelPermalink }}">{{ (site.GetPage .Section).Title }}</a>
+  {{- end }}
+</nav>

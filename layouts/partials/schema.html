@@ -1,87 +1,172 @@
-{{- /* JSON-LD structured data. Built with dict/slice + jsonify so the output is
-       always valid JSON. Home gets Organization + WebSite + SoftwareApplication;
-       news posts get BlogPosting + BreadcrumbList (+ FAQPage when the page has a
-       `faq` list in front matter). Ratings are the real Chrome Web Store numbers. */ -}}
-{{- $webstore := "https://chromewebstore.google.com/detail/nsfw-filter/kmgagnlkckiamnenbpigfaljmanlbbhh" -}}
-{{- $orgId := printf "%s#organization" site.BaseURL -}}
+{{- /* JSON-LD as one @graph per page. Nodes link by absolute @id, but anything
+       Google reads for a rich result (author name/url on a post) is repeated
+       inline because Google does not follow @id references. Every claim here is
+       also visible on the page it describes. */ -}}
+{{- $base := print (strings.TrimSuffix "/" site.BaseURL) "/" -}}
+{{- $p := site.Params.product -}}
+{{- $orgId := print $base "#organization" -}}
+{{- $siteId := print $base "#website" -}}
+{{- $appId := print $base "#software" -}}
+{{- $modelId := print (absURL "model/") "#model" -}}
+{{- $personId := print $base "#navendu" -}}
+
+
+{{- $logo := dict "@type" "ImageObject" "@id" (print $base "#logo") "url" (absURL "images/logo-512.png") "width" 512 "height" 512 "caption" "NSFW Filter" -}}
+{{- $person := dict
+  "@type" "Person"
+  "@id" $personId
+  "name" "Navendu Pottekkat"
+  "url" "https://navendu.me/"
+  "sameAs" (slice "https://github.com/pottekkat" "https://navendu.me/")
+-}}
 {{- $org := dict
   "@type" "Organization"
   "@id" $orgId
   "name" "NSFW Filter"
-  "url" site.BaseURL
-  "logo" (dict "@type" "ImageObject" "url" (absURL "images/logo.svg"))
-  "sameAs" (slice
-    "https://github.com/nsfw-filter/nsfw-filter"
-    "https://www.patreon.com/nsfwfilter"
-    $webstore)
+  "url" $base
+  "logo" $logo
+  "image" (dict "@id" (print $base "#logo"))
+  "email" "contact@nsfwfilter.com"
+  "founder" (dict "@id" $personId)
+  "sameAs" (slice "https://github.com/nsfw-filter" site.Params.product.patreon)
 -}}
-
-{{- if .IsHome -}}
 {{- $website := dict
   "@type" "WebSite"
-  "@id" (printf "%s#website" site.BaseURL)
-  "url" site.BaseURL
-  "name" site.Title
-  "publisher" (dict "@id" $orgId)
--}}
-{{- $app := dict
-  "@type" "SoftwareApplication"
+  "@id" $siteId
+  "url" $base
   "name" "NSFW Filter"
-  "operatingSystem" "Chrome, Microsoft Edge, Brave, Opera"
-  "applicationCategory" "BrowserApplication"
-  "url" site.BaseURL
-  "downloadUrl" $webstore
   "description" site.Params.metadata.description
-  "isAccessibleForFree" true
-  "offers" (dict "@type" "Offer" "price" "0" "priceCurrency" "USD")
-  "aggregateRating" (dict
-    "@type" "AggregateRating"
-    "ratingValue" "3.9"
-    "ratingCount" "61"
-    "bestRating" "5"
-    "worstRating" "1")
+  "inLanguage" "en-US"
   "publisher" (dict "@id" $orgId)
 -}}
-{{- $graph := dict "@context" "https://schema.org" "@graph" (slice $org $website $app) -}}
-<script type="application/ld+json">{{ $graph | jsonify (dict "indent" "  ") | safeJS }}</script>
+{{- $graph := slice $org $website $person -}}
+
+{{- /* Page node. Kind decides the schema.org type. */ -}}
+{{- $desc := .Params.description | default (.Summary | plainify | truncate 160 | htmlUnescape) | default site.Params.metadata.description -}}
+{{- $pageType := "WebPage" -}}
+{{- if .IsHome }}{{ $pageType = "WebPage" }}
+{{- else if eq .Kind "section" }}{{ $pageType = "CollectionPage" }}
+{{- else if eq .RelPermalink "/about/" }}{{ $pageType = "AboutPage" }}
+{{- end -}}
+{{- $isPost := and (eq .Kind "page") (in site.Params.mainSections .Section) -}}
+
+{{- $shareImg := "" -}}
+{{- with resources.Get (.Params.og_image | default .Params.image | default site.Params.metadata.image) -}}
+  {{- $shareImg = (.Resize (printf "%dx jpg q82" (cond (gt .Width 1200) 1200 .Width))).Permalink -}}
 {{- end -}}
 
-{{- $isPost := and (eq .Kind "page") (in (slice "news" "post" "posts") .Section) -}}
-{{- if $isPost -}}
-{{- $imgURL := "" -}}
-{{- with .Params.image -}}
-  {{- with resources.Get . -}}{{- $imgURL = .Permalink -}}{{- end -}}
-{{- end -}}
-{{- $author := .Params.author | default site.Params.metadata.author -}}
-{{- $post := dict
-  "@type" "BlogPosting"
-  "headline" .Title
-  "description" (.Params.description | default .Summary)
-  "datePublished" (.PublishDate.Format "2006-01-02T15:04:05Z07:00")
-  "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00")
-  "author" (dict "@type" "Person" "name" $author)
-  "publisher" $org
-  "mainEntityOfPage" (dict "@type" "WebPage" "@id" .Permalink)
+{{- $page := dict
+  "@type" $pageType
+  "@id" .Permalink
   "url" .Permalink
+  "name" (.Params.seoTitle | default .Title | default site.Title)
+  "description" $desc
+  "inLanguage" "en-US"
+  "isPartOf" (dict "@id" $siteId)
 -}}
-{{- with $imgURL }}{{- $post = merge $post (dict "image" .) -}}{{- end -}}
-{{- $crumbs := slice
-  (dict "@type" "ListItem" "position" 1 "name" "Home" "item" site.BaseURL)
-  (dict "@type" "ListItem" "position" 2 "name" "News" "item" (absURL "news/"))
-  (dict "@type" "ListItem" "position" 3 "name" .Title "item" .Permalink)
--}}
-{{- $breadcrumb := dict "@type" "BreadcrumbList" "itemListElement" $crumbs -}}
-{{- $items := slice $post $breadcrumb -}}
-{{- with .Params.faq -}}
-  {{- $qas := slice -}}
-  {{- range . -}}
-    {{- $qas = $qas | append (dict
-      "@type" "Question"
-      "name" .question
-      "acceptedAnswer" (dict "@type" "Answer" "text" .answer)) -}}
+{{- with $shareImg }}{{ $page = merge $page (dict "primaryImageOfPage" (dict "@type" "ImageObject" "url" .)) }}{{ end -}}
+{{- if not .IsHome }}{{ $page = merge $page (dict "breadcrumb" (dict "@id" (print .Permalink "#breadcrumb"))) }}{{ end -}}
+{{- if .IsHome }}{{ $page = merge $page (dict "about" (dict "@id" $appId) "mainEntity" (dict "@id" $appId)) }}{{ end -}}
+{{- if eq .RelPermalink "/model/" }}{{ $page = merge $page (dict "about" (dict "@id" $modelId) "mainEntity" (dict "@id" $modelId)) }}{{ end -}}
+{{- if not $isPost }}{{ with .GitInfo }}{{ $page = merge $page (dict "dateModified" ($.Lastmod.Format "2006-01-02T15:04:05Z07:00")) }}{{ end }}{{ end -}}
+
+{{- $graph = $graph | append $page -}}
+
+{{- /* Breadcrumbs: only when there are at least two levels to show. */ -}}
+{{- if not .IsHome -}}
+  {{- $crumbs := slice (dict "@type" "ListItem" "position" 1 "name" "Home" "item" $base) -}}
+  {{- if $isPost -}}
+    {{- with site.GetPage .Section -}}
+      {{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" 2 "name" .Title "item" .Permalink) -}}
+    {{- end -}}
   {{- end -}}
-  {{- $items = $items | append (dict "@type" "FAQPage" "mainEntity" $qas) -}}
+  {{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" (add (len $crumbs) 1) "name" (.Params.breadcrumb | default .Title) "item" .Permalink) -}}
+  {{- $graph = $graph | append (dict "@type" "BreadcrumbList" "@id" (print .Permalink "#breadcrumb") "itemListElement" $crumbs) -}}
 {{- end -}}
-{{- $graph := dict "@context" "https://schema.org" "@graph" $items -}}
-<script type="application/ld+json">{{ $graph | jsonify (dict "indent" "  ") | safeJS }}</script>
+
+{{- /* The extension. No aggregateRating: the only ratings are on the Chrome Web
+       Store, and Google forbids marking up ratings gathered on another site. */ -}}
+{{- if or .IsHome (eq .RelPermalink "/model/") -}}
+  {{- $app := dict
+    "@type" "SoftwareApplication"
+    "@id" $appId
+    "name" "NSFW Filter"
+    "url" $base
+    "description" site.Params.metadata.description
+    "applicationCategory" "BrowserApplication"
+    "applicationSubCategory" "Content filtering"
+    "operatingSystem" "Windows, macOS, Linux, ChromeOS"
+    "softwareRequirements" "Google Chrome, Microsoft Edge, Brave, Opera or Vivaldi"
+    "sameAs" (slice $p.store $p.github)
+    "softwareVersion" $p.version
+    "downloadUrl" $p.store
+    "installUrl" $p.store
+    "license" "https://www.gnu.org/licenses/gpl-3.0.html"
+    "isAccessibleForFree" true
+    "offers" (dict "@type" "Offer" "price" 0 "priceCurrency" "USD")
+    "publisher" (dict "@id" $orgId)
+    "author" (dict "@id" $personId)
+    "image" (absURL "images/logo-512.png")
+    "featureList" (slice
+      "Blurs, grayscales or hides explicit images on any website"
+      "Classifies images on your device; nothing is uploaded"
+      "Checks frames of animated GIF, WebP, APNG and AVIF images"
+      "Checks videos from their poster and frames sampled during playback"
+      "Adjustable filter strictness"
+      "Per-site allowlist")
+  -}}
+  {{- $graph = $graph | append $app -}}
 {{- end -}}
+
+{{- /* The model. No schema.org type fits ML weights exactly; CreativeWork with
+       the license and download location is what search engines and LLMs can
+       actually use. */ -}}
+{{- if eq .RelPermalink "/model/" -}}
+  {{- $graph = $graph | append (dict
+    "@type" "CreativeWork"
+    "@id" $modelId
+    "name" "explicit-image-classifier"
+    "alternateName" "NSFW Filter explicit image model"
+    "description" .Params.description
+    "url" .Permalink
+    "sameAs" "https://huggingface.co/navendu/explicit-image-classifier"
+    "license" "https://polyformproject.org/licenses/noncommercial/1.0.0/"
+    "creator" (dict "@id" $personId)
+    "publisher" (dict "@id" $orgId)
+    "keywords" "NSFW detection, explicit image classification, TensorFlow.js, ONNX, ViT"
+    "isBasedOn" "https://huggingface.co/Marqo/nsfw-image-detection-384"
+    "acquireLicensePage" (absURL "licensing/")
+    "isAccessibleForFree" true
+  ) -}}
+{{- end -}}
+
+{{- if $isPost -}}
+  {{- $post := dict
+    "@type" "BlogPosting"
+    "@id" (print .Permalink "#article")
+    "headline" (.Params.seoTitle | default .Title)
+    "description" $desc
+    "url" .Permalink
+    "mainEntityOfPage" (dict "@id" .Permalink)
+    "isPartOf" (dict "@id" $siteId)
+    "datePublished" (.PublishDate.Format "2006-01-02T15:04:05Z07:00")
+    "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00")
+    "wordCount" .WordCount
+    "inLanguage" "en-US"
+    "author" (dict "@type" "Person" "@id" $personId "name" "Navendu Pottekkat" "url" "https://navendu.me/")
+    "publisher" (dict "@id" $orgId)
+    "about" (dict "@id" $appId)
+  -}}
+  {{- with $shareImg }}{{ $post = merge $post (dict "image" .) }}{{ end -}}
+  {{- $graph = $graph | append $post -}}
+{{- end -}}
+
+{{- if and (eq .Kind "section") (in site.Params.mainSections .Section) -}}
+  {{- $items := slice -}}
+  {{- range $i, $e := (where site.RegularPages "Section" .Section).ByDate.Reverse -}}
+    {{- $items = $items | append (dict "@type" "ListItem" "position" (add $i 1) "url" $e.Permalink "name" $e.Title) -}}
+  {{- end -}}
+  {{- $graph = $graph | append (dict "@type" "ItemList" "@id" (print .Permalink "#posts") "itemListElement" $items) -}}
+{{- end -}}
+
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" $graph | jsonify | safeJS }}</script>

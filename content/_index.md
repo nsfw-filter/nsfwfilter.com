@@ -1,79 +1,75 @@
 ---
-banner:
-  title : "Block NSFW images using AI"
-  image : "images/demo.png"
-  content : "NSFW Filter is a free, open source browser extension that automatically blurs or hides explicit images on any website, before you see them. It runs entirely on your device, so nothing you browse is ever uploaded."
-  button:
-    icon : "chrome"
-    enable : true
-    label : "Add to Chrome"
-    link : "https://chromewebstore.google.com/detail/nsfw-filter/kmgagnlkckiamnenbpigfaljmanlbbhh"
+title: "NSFW Filter"
+seoTitle: "NSFW Filter: block NSFW images in Chrome with on-device AI"
+description: "Free, open source extension that blurs explicit images on any website. An 11 MB AI model checks each image on your device, so nothing you browse is uploaded."
 
-fun_facts:
-  enable: true
-  fact_item:
-  - icon: "download"
-    counter: "2000"
-    counter_suffix: "+"
-    content: "users on the Chrome Web Store"
+hero:
+  eyebrow: "Free for Chrome, Edge, Brave and Opera"
+  title: "Block NSFW images <em>before you see them</em>"
+  lede: "NSFW Filter checks every image on the page with an AI model that runs on your own device, and blurs the explicit ones. Nothing you browse is uploaded, and there's nothing to set up."
+  image: "images/hero-popup.png"
+  image_alt: "The NSFW Filter popup open over a page of blurred images, showing 4,217 images blocked, the Blur effect selected and the strictness slider"
 
-  - icon: "star"
-    counter: "61"
-    counter_suffix: ""
-    content: "Chrome Web Store reviews"
+stats:
+  - value: "96.4%"
+    label: "of explicit photos blocked"
+  - value: "0.6%"
+    label: "of safe photos blocked by mistake"
+  - value: "3.7%"
+    label: "of safe drawings and anime blocked by mistake"
+  - value: "11 MB"
+    label: "model, bundled in the extension"
+stats_note: "Measured at the default strictness on 18,242 held-out images, including 7,951 photos. [See the full results](/news/v3.2.0/)."
 
-  - icon: "shield-half"
-    counter: "100"
-    counter_suffix: "%"
-    content: "runs on your device"
+steps:
+  - title: "Add it to your browser"
+    text: "Install from the Chrome Web Store. It works in Chrome and in Edge, Brave, Opera and Vivaldi."
+  - title: "Browse as usual"
+    text: "Images stay hidden while the model checks them, so an explicit one doesn't flash on screen first."
+  - title: "Explicit images stay blurred"
+    text: "Safe images appear as normal. Right-click a blurred image to unhide it if the filter got it wrong."
 
-feature:
-  enable : true
-  title : "Take back control of what you see"
-  content : "NSFW Filter checks images as they load and hides the ones you would rather not see. It does this without slowing your browser down or sending your browsing anywhere."
-  button:
-    enable : false
-    label : "See reviews"
-    link : ""
-  feature_item:
-  - name : "On-device AI"
-    icon : "cpu"
-    content : "A neural network classifies every image right in your browser."
-
-  - name : "No lag"
-    icon : "gauge"
-    content : "Filtering happens locally, so pages stay fast."
-
-  - name : "Private by design"
-    icon : "lock"
-    content : "Nothing you browse ever leaves your device."
-
-  - name : "Open source"
-    icon : "code"
-    content : "Free to use and free to inspect, on GitHub."
+features:
+  - icon: "eye-off"
+    title: "Unhide with a right-click"
+    text: "If the filter gets one wrong, right-click the image and unhide it. Changing a setting applies to the open page right away."
+  - icon: "sliders-horizontal"
+    title: "Strictness you control"
+    text: "The default blocks nudity and sex. Slide toward Strict to catch lingerie and swimwear too."
+  - icon: "film"
+    title: "GIFs and videos"
+    text: "Animated images are checked frame by frame, and videos are checked as they play."
+  - icon: "list-checks"
+    title: "Allow sites you trust"
+    text: "Turn the filter off for a site in one click. Each allowed site covers its subdomains."
+  - icon: "shield-check"
+    title: "Private by design"
+    text: "No account, no analytics, no server. The model runs in your browser on GPU or CPU."
+  - icon: "code"
+    title: "Open source"
+    text: "The extension is GPL-3.0 on GitHub, where anyone can read exactly what it does. It has 1,800+ stars there."
 
 testimonials:
-  enable: true
-  title: "What people say"
-  content: "NSFW Filter has helped thousands of people keep unwanted images out of their browsing."
-
-  testimonials_quotes:
   - quote: "Best extension on the store"
     name: "Lyle"
-
   - quote: "Honestly, it really does work, very well"
     name: "Cristian Silvestre"
-
   - quote: "I have found several add-ons with the same feature, but I think it is the best of them"
     name: "Noor Aldeen"
 
-call_to_action:
-  enable : true
-  title : "Try it yourself"
-  content : "Add NSFW Filter to Chrome and see how it works on your own browsing. Free and open source."
-  button:
-    icon : "chrome"
-    enable : true
-    label : "Add to Chrome"
-    link : "https://chromewebstore.google.com/detail/nsfw-filter/kmgagnlkckiamnenbpigfaljmanlbbhh"
+faq:
+  - question: "Is NSFW Filter free?"
+    answer: "Yes. The extension is free, has no paid tier and no ads, and its code is open source under GPL-3.0."
+  - question: "Does NSFW Filter upload my images or browsing to a server?"
+    answer: "No. The model ships inside the extension and runs in your browser, so no image, URL or page you visit is sent to us or anyone else. The only requests the extension makes are for images the page already asked for."
+  - question: "Which browsers does NSFW Filter work in?"
+    answer: "Chrome and other Chromium browsers: Microsoft Edge, Brave, Opera and Vivaldi all install it from the Chrome Web Store. It doesn't run on Firefox or Safari."
+  - question: "What does NSFW Filter block?"
+    answer: "At the default strictness it blocks nudity and sexual images, in photos and in drawings or anime. Suggestive images like lingerie and swimwear mostly pass unless you move Filter strictness toward Strict. It doesn't filter text or block whole sites."
+  - question: "Does NSFW Filter blur videos and GIFs?"
+    answer: "Yes. Animated GIF, WebP, APNG and AVIF images are checked frame by frame and blocked if any sampled frame is explicit. Videos stay hidden until their poster is checked, then a frame is checked about every 10 seconds of playback."
+  - question: "Does NSFW Filter slow down my browser?"
+    answer: "Not noticeably on most machines. The model runs on your GPU through WebGL and falls back to WebAssembly on the CPU, and verdicts are cached, so an image you've already seen isn't checked again."
+  - question: "Can I use the NSFW Filter model in my own app?"
+    answer: "Yes. The model is on Hugging Face as navendu/explicit-image-classifier, in TensorFlow.js, ONNX and PyTorch formats. It's free for personal use and research under the PolyForm Noncommercial License 1.0.0, and commercial use needs a paid license from contact@nsfwfilter.com. See [the model page](/model/)."
 ---

@@ -1,0 +1,6 @@
+{{- /* Trimmed on both sides: whitespace here would put a space before any
+       punctuation that follows the link. */ -}}
+{{- $u := urls.Parse .Destination -}}
+{{- $ext := and $u.Host (not (in (slice "nsfwfilter.com" "www.nsfwfilter.com") $u.Host)) -}}
+<a href="{{ .Destination | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if $ext }} rel="noopener"{{ end }}>{{ .Text | safeHTML }}</a>
+{{- /**/ -}}

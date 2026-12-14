@@ -1,0 +1,24 @@
+{{ define "main" }}
+{{- $pager := .Paginate (where site.RegularPages "Section" "in" site.Params.mainSections) -}}
+<section class="page-head">
+  <div class="wrap">
+    {{ partial "crumbs.html" . }}
+    <h1>{{ .Title }}</h1>
+    {{ with .Params.subtitle }}<p>{{ . }}</p>{{ end }}
+  </div>
+</section>
+<section class="wrap" aria-label="Posts">
+  <div class="cards">
+    {{- range $i, $p := $pager.Pages }}
+    {{ partial "post-card.html" (dict "page" $p "lead" (and (eq $i 0) (eq $pager.PageNumber 1)) "eager" (eq $i 0) "heading" "h2") }}
+    {{- end }}
+  </div>
+  {{- if gt $pager.TotalPages 1 }}
+  <nav class="pager" aria-label="Pages">
+    {{- range $pager.Pagers }}
+    {{- if eq .PageNumber $pager.PageNumber }}<span aria-current="page">{{ .PageNumber }}</span>{{ else }}<a href="{{ .URL }}">{{ .PageNumber }}</a>{{ end }}
+    {{- end }}
+  </nav>
+  {{- end }}
+</section>
+{{ end }}

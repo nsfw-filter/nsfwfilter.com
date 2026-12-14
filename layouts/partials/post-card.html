@@ -1,0 +1,10 @@
+{{- $p := .page -}}
+<a class="card{{ if .lead }} card-lead{{ end }}" href="{{ $p.RelPermalink }}">
+  <div class="thumb">{{ partial "picture.html" (dict "src" $p.Params.image "alt" "" "widths" (slice 400 800) "sizes" (cond (eq .lead true) "(max-width: 760px) 100vw, 640px" "(max-width: 600px) 100vw, (max-width: 900px) 50vw, 370px") "eager" .eager) }}</div>
+  <div>
+    {{ partial "post-meta.html" $p }}
+    {{- /* html/template escapes a computed tag name, so branch on the level. */}}
+    {{- if eq .heading "h2" }}<h2 class="card-title">{{ $p.Title }}</h2>{{ else }}<h3 class="card-title">{{ $p.Title }}</h3>{{ end }}
+    <p>{{ $p.Params.description | default ($p.Summary | plainify) }}</p>
+  </div>
+</a>

@@ -1,0 +1,8 @@
+{{- /* Markdown images resolve against assets/ so they get WebP srcsets and fixed
+       dimensions. Title text becomes the caption. */ -}}
+{{- $src := strings.TrimPrefix "/" .Destination -}}
+{{- if resources.Get $src -}}
+<figure>{{ partial "picture.html" (dict "src" $src "alt" .Text "widths" (slice 700 1400) "sizes" "(max-width: 720px) calc(100vw - 32px), 690px") }}{{ with .Title }}<figcaption>{{ . }}</figcaption>{{ end }}</figure>
+{{- else -}}
+<img src="{{ .Destination | safeURL }}" alt="{{ .Text }}" loading="lazy" decoding="async">
+{{- end -}}

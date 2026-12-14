@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+{{ partial "head.html" . }}
+{{- $css := resources.Get "css/site.css" | minify }}
+<style>{{ $css.Content | safeCSS }}</style>
+</head>
+<body class="{{ if .IsHome }}home{{ end }}">
+<a class="skip" href="#main">Skip to content</a>
+{{ partial "header.html" . }}
+<main id="main">
+{{ block "main" . }}{{ end }}
+</main>
+{{ partial "footer.html" . }}
+{{- /* Prefetch, not prerender: a prerendered page would run analytics for a view nobody saw. */}}
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.*"}}]},"eagerness":"moderate"}]}</script>
+</body>
+</html>

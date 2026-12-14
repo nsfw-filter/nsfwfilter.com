@@ -1,11 +1,8 @@
-{{- /* Inline "Add to Chrome" call to action for use inside article markdown.
-       Usage: {{< chrome-cta >}} or {{< chrome-cta label="Get NSFW Filter" caption="none" >}} */ -}}
+{{- /* Inline install box for article markdown.
+       {{< chrome-cta >}} or {{< chrome-cta label="Get NSFW Filter" >}} */ -}}
 {{- $label := .Get "label" | default "Add to Chrome" -}}
-{{- $link := .Get "link" | default "https://chromewebstore.google.com/detail/nsfw-filter/kmgagnlkckiamnenbpigfaljmanlbbhh" -}}
-{{- $caption := .Get "caption" | default "Free and open source. Runs entirely on your device." -}}
-<div class="chrome-cta text-center my-5">
-  <a href="{{ $link }}" {{ if hasPrefix $link "http" }}target="_blank" rel="noopener"{{ end }} class="btn btn-primary d-inline-flex align-items-center justify-content-center">{{ partial "brand" (dict "name" "chrome" "size" "18" "class" "me-2 align-middle") }}{{ $label }}</a>
-  {{- if and $caption (ne $caption "none") }}
-  <div class="text-muted small mt-2">{{ $caption }}</div>
-  {{- end }}
+<div class="cta-box">
+  <span class="mark">{{ partial "icon.html" (dict "name" "funnel" "size" 26 "stroke" 2.2) }}</span>
+  <span class="txt"><b>NSFW Filter</b><span>Free and open source. Runs on your device. {{ site.Params.product.users }} users.</span></span>
+  <a class="btn btn-primary plausible-event-name=Store+click plausible-event-placement=article" href="{{ site.Params.product.store }}">{{ partial "brand-icon.html" (dict "name" "chrome" "size" 18) }}{{ $label }}</a>
 </div>

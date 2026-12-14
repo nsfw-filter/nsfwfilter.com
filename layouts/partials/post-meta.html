@@ -1,0 +1,7 @@
+{{- $kind := cond (in (slice "ph-release-2020" "v2.3.0" "v3.0.0" "v3.2.0" "how-we-added-a-more-accurate-model") .File.ContentBaseName) "Release" "Guide" -}}
+{{- with .Params.category }}{{ $kind = . }}{{ end -}}
+<div class="meta">
+  <span class="tag">{{ $kind }}</span>
+  <time datetime="{{ .PublishDate.Format "2006-01-02" }}">{{ .PublishDate.Format "Jan 2, 2006" }}</time>
+  <span>{{ .ReadingTime }} min read</span>
+</div>

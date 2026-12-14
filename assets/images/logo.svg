@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 60" width="300" height="60">
-  <g transform="translate(2.42 7.63) scale(1.79)" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#6366f1" stroke-width="2"><path d="M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z"/></g>
-  <text x="52" y="41" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="34" letter-spacing="-0.5">
-    <tspan fill="#6366f1" font-weight="700">NSFW</tspan><tspan fill="#1d1d22" font-weight="500" dx="8">Filter</tspan>
-  </text>
-</svg>

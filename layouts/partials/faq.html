@@ -1,0 +1,11 @@
+{{- /* Renders front matter `faq` visibly; schema.html emits the same Q&A. */ -}}
+{{- with .faq -}}
+<div class="faq">
+  {{- range $i, $q := . }}
+  <details{{ if and $.openFirst (eq $i 0) }} open{{ end }}>
+    <summary>{{ $q.question }}</summary>
+    <div class="a">{{ $q.answer | markdownify }}</div>
+  </details>
+  {{- end }}
+</div>
+{{- end -}}

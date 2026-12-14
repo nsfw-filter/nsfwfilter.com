@@ -1,78 +1,38 @@
-favicon = "images/favicon.png"
-
-logo = "images/logo.svg"
-logo_darkmode = "images/logo-w.svg"
-
-logo_width = "180px"
-logo_webp = false
-logo_text = "NSFW Filter"
-# theme-mode
-theme_switcher = false
-theme_default = "light" # [light/dark/system]
-
 mainSections = ["news"]
 
-# custom script on header, example: custom_script= "<script>console.log(\"Hello World\")</script>" 
-custom_script = ""
-
-# copyright (the year is rendered dynamically in the footer partial)
-theme_copyright = true
-copyright = "Free and open source, released under the GPL-3.0 License."
-
-footer_menu_left = "Product"
-footer_menu_middle = "Open source"
-footer_menu_right = "Support"
-footer_content = "A free, open source browser extension that blocks not-safe-for-work images. Everything runs on your own device, so nothing you browse ever leaves it."
-
-[preloader]
-enable = false
-preloader = "" # use jpg, png, svg or gif format. example - "images/preloader.gif"
-
-[navigation_button]
-enable = true
-label = "Add to Chrome"
-icon = "chrome"
-link = "https://chromewebstore.google.com/detail/nsfw-filter/kmgagnlkckiamnenbpigfaljmanlbbhh"
-
-[navigation_button_secondary]
-enable = true
-label = "Support on Patreon"
-icon = "patreon"
-link = "https://www.patreon.com/nsfwfilter"
+# One source for numbers that show up in copy and in JSON-LD. Update rating and
+# users from the Chrome Web Store listing when they move.
+[product]
+version = "3.2.0"
+store = "https://chromewebstore.google.com/detail/nsfw-filter/kmgagnlkckiamnenbpigfaljmanlbbhh"
+rating = "4.0"
+ratingCount = 66
+users = "4,000+"
+stars = "1,800+"
+github = "https://github.com/nsfw-filter/nsfw-filter"
+huggingface = "https://huggingface.co/navendu/explicit-image-classifier"
+patreon = "https://www.patreon.com/nsfwfilter"
+email = "contact@nsfwfilter.com"
 
 [metadata]
-keywords = ["NSFW filter", "blur NSFW images", "block explicit images", "open source porn blocker", "on-device content filter", "browser extension"]
 description = "NSFW Filter is a free, open source browser extension that blurs or hides explicit images on any website, using AI that runs entirely on your device."
 author = "Navendu Pottekkat"
-image = "images/demo.png"                           # this image will be used as fallback if a page has no image of its own
+image = "images/og-default.jpg" # share image for pages without one of their own
 
 [plausible]
 enable = true
 domain = "nsfwfilter.com"
 
-# site verifications
 [site_verification]
 google = "k6EJof_ws51zkjlCaD8aUSzTkY7aUj3US_9h4krEZCQ"
 bing = ""
 
-# cookies
-[cookies]
-enable = false
-expire_days = 2
-content = "This site uses cookies. By continuing to use this website, you agree to their use."
-button = "I Accept"
-
+# Organization sameAs in JSON-LD.
 [[social]]
-title = "github"
-icon = "github"
 link = "https://github.com/nsfw-filter/nsfw-filter"
-
 [[social]]
-title = "patreon"
-icon = "patreon"
+link = "https://chromewebstore.google.com/detail/nsfw-filter/kmgagnlkckiamnenbpigfaljmanlbbhh"
+[[social]]
+link = "https://huggingface.co/navendu/explicit-image-classifier"
+[[social]]
 link = "https://www.patreon.com/nsfwfilter"
-
-[[social]]
-title = "chrome"
-icon = "chrome"
-link = "https://chrome.google.com/webstore/detail/nsfw-filter/kmgagnlkckiamnenbpigfaljmanlbbhh"

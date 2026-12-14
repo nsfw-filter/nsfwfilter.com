@@ -1,0 +1,7 @@
+{{- /* Brand marks (Simple Icons, CC0) from assets/brands/; lucide has none. */ -}}
+{{- $size := .size | default 20 -}}
+{{- with resources.Get (printf "brands/%s.svg" .name) -}}
+<svg class="i" width="{{ $size }}" height="{{ $size }}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">{{ .Content | safeHTML }}</svg>
+{{- else -}}
+{{- errorf "brand-icon: no brand named %q" .name -}}
+{{- end -}}

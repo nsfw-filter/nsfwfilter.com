@@ -1,0 +1,36 @@
+# NSFW Filter
+
+> A free, open source browser extension that blurs explicit images with an AI model running on the user's own device, and the 11 MB image classifier behind it, which developers can use in their own apps.
+
+The extension works in Chrome, Edge, Brave, Opera and Vivaldi. Nothing a user browses is uploaded: the model ships inside the extension. At the default strictness it blocks {{ index (index .Params.stats 0) "value" }} of explicit photos and {{ index (index .Params.stats 1) "value" }} of safe photos by mistake. The extension is GPL-3.0. The model weights are free for personal use and research under the PolyForm Noncommercial License 1.0.0; commercial use needs a paid license from {{ site.Params.product.email }}.
+
+## Extension
+
+- [Overview]({{ .Permalink }}): What the extension does, accuracy and FAQ.
+- [Chrome Web Store]({{ site.Params.product.store }}): Install the extension.
+- [Source code]({{ site.Params.product.github }}): The extension's GPL-3.0 code.
+{{- with site.GetPage "/privacy" }}
+- [Privacy policy]({{ .Permalink }}): The extension collects nothing.
+{{- end }}
+{{- with site.GetPage "/about" }}
+- [About]({{ .Permalink }}): Who builds NSFW Filter, its history and how it's funded.
+{{- end }}
+
+## Image classifier
+{{ with site.GetPage "/model" }}
+- [Model documentation]({{ .Permalink }}){{ with .OutputFormats.Get "markdown" }} ([markdown]({{ .Permalink }})){{ end }}: Formats, thresholds, accuracy, code and license.
+{{- end }}
+- [Model weights]({{ site.Params.product.huggingface }}): TensorFlow.js, ONNX and PyTorch files on Hugging Face.
+{{- with site.GetPage "/licensing" }}
+- [Commercial license]({{ .Permalink }}): What a commercial license covers and how to request one.
+{{- end }}
+
+## Guides
+{{ range where (where site.RegularPages "Section" "news") "Params.llms" true }}
+- [{{ .Title }}]({{ .Permalink }}): {{ .Description | plainify }}
+{{- end }}
+
+## Optional
+{{ range where (where site.RegularPages "Section" "news") "Params.llms" "!=" true }}
+- [{{ .Title }}]({{ .Permalink }}): {{ .Description | plainify }}
+{{- end }}

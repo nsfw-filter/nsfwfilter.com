@@ -1,0 +1,62 @@
+{{ define "main" }}
+{{- $isPost := in site.Params.mainSections .Section -}}
+<article class="article">
+  <div class="wrap">
+    <header class="article-head">
+      {{ partial "crumbs.html" . }}
+      <h1>{{ .Title }}</h1>
+      {{ with .Params.description }}<p class="dek">{{ . }}</p>{{ end }}
+      {{- if $isPost }}
+      {{- $kind := cond (in (slice "ph-release-2020" "v2.3.0" "v3.0.0" "v3.2.0" "how-we-added-a-more-accurate-model") .File.ContentBaseName) "Release" "Guide" }}
+      <div class="byline">
+        {{ partial "picture.html" (dict "src" "images/people/navendu.jpg" "alt" "" "widths" (slice 88) "sizes" "44px") }}
+        <div class="by">
+          <a href="https://navendu.me/" rel="author">Navendu Pottekkat</a>
+          <span><span class="tag">{{ $kind }}</span><time datetime="{{ .PublishDate.Format "2006-01-02" }}">{{ .PublishDate.Format "Jan 2, 2006" }}</time><span aria-hidden="true">·</span><span>{{ .ReadingTime }} min read</span>{{ if ne (.Lastmod.Format "2006-01-02") (.PublishDate.Format "2006-01-02") }}<span aria-hidden="true">·</span><span>Updated <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod.Format "Jan 2, 2006" }}</time></span>{{ end }}</span>
+        </div>
+      </div>
+      {{- end }}
+    </header>
+    {{- /* No cover here on purpose: it repeats the headline as a picture and
+           pushes the first paragraph below the fold on phones. Covers are for
+           cards and link previews. */}}
+    {{- $h2s := findRE `<h2[ >]` .Content }}
+    {{- if or .Params.toc (and $isPost (ge .WordCount 900) (ge (len $h2s) 5)) }}
+    <details class="toc">
+      <summary>On this page</summary>
+      {{ .Fragments.ToHTML 2 2 false | safeHTML }}
+    </details>
+    {{- end }}
+    <div class="prose">
+      {{ .Content | replaceRE "<table>" "<div class=\"table-wrap\"><table>" | replaceRE "</table>" "</table></div>" | safeHTML }}
+    </div>
+    {{- if $isPost }}
+    <aside class="after">
+      <div class="author-box">
+        {{ partial "picture.html" (dict "src" "images/people/navendu.jpg" "alt" "" "widths" (slice 128) "sizes" "64px") }}
+        <div>
+          <b>Navendu Pottekkat</b>
+          <p>Navendu builds NSFW Filter and trained the model it runs. He writes about open source and on-device AI.</p>
+          <div class="links"><a href="https://navendu.me/">navendu.me</a><a href="https://github.com/pottekkat">GitHub</a></div>
+        </div>
+      </div>
+    </aside>
+    {{- end }}
+  </div>
+  {{- if $isPost }}
+  {{- /* Hand-picked in front matter: date-based picks sent guide readers to
+         old release notes. */ -}}
+  {{- $related := slice -}}
+  {{- /* Matched by file name: GetPage reads the dots in "v3.2.0" as an extension. */ -}}
+  {{- $section := where site.RegularPages "Section" .Section -}}
+  {{- range $name := .Params.related_posts }}{{ range where $section "File.ContentBaseName" $name }}{{ $related = $related | append . }}{{ end }}{{ end -}}
+  {{- if lt (len $related) 3 }}{{ $related = first 3 (where $section "Permalink" "ne" .Permalink) }}{{ end -}}
+  <section class="wrap" aria-labelledby="more">
+    <div class="related">
+      <h2 id="more">Keep reading</h2>
+      <div class="cards">{{ range $related }}{{ partial "post-card.html" (dict "page" .) }}{{ end }}</div>
+    </div>
+  </section>
+  {{- end }}
+</article>
+{{ end }}

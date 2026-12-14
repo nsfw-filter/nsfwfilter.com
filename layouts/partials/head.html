@@ -1,30 +1,53 @@
 <meta charset="utf-8">
-<title>{{.Title | default site.Title}}</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
 
-<!-- responsive meta -->
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
+{{- $is404 := eq .Kind "404" -}}
+{{- $suffix := " | NSFW Filter" -}}
+{{- $title := .Params.seoTitle | default .Title | default site.Title -}}
+{{- if $is404 }}{{ $title = "Page not found" }}{{ end -}}
+{{- if and (not .IsHome) (not (strings.Contains $title "NSFW Filter")) (le (add (len $title) (len $suffix)) 60) }}{{ $title = print $title $suffix }}{{ end }}
+<title>{{ $title }}</title>
+<meta name="description" content="{{ .Params.description | default site.Params.metadata.description }}">
 
-<meta name="robots" content="index, follow">
+{{- /* Preview and staging builds must never be indexed; the 404 page is served
+       with a 404 status, so it gets no canonical either. */}}
+{{- if or (not hugo.IsProduction) $is404 .Params.noindex }}
+<meta name="robots" content="noindex, nofollow">
+{{- else }}
+<meta name="robots" content="index, follow, max-image-preview:large">
+{{- end }}
 
-<link rel="canonical" href="{{ if .Params.canonicalURL -}} {{ trim .Params.canonicalURL " " }} {{- else -}} {{ .Permalink }} {{- end }}">
+{{- if not $is404 }}
+{{- $canonical := .Permalink }}
+{{- with .Params.canonicalURL }}{{ $canonical = trim . " " }}{{ end }}
+{{- /* Page 2+ of a list names itself, not page 1. */}}
+{{- if and (not .Params.canonicalURL) (eq .Kind "section") (in site.Params.mainSections .Section) }}
+  {{- /* Same arguments as list.html, so Hugo reuses this paginator there. */}}
+  {{- $pager := .Paginate (where site.RegularPages "Section" "in" site.Params.mainSections) }}
+  {{- $canonical = $pager.URL | absURL }}
+{{- end }}
+<link rel="canonical" href="{{ $canonical }}">
+{{- end }}
 
-<!-- favicon -->
-{{ partialCached "favicon" . }}
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+{{- with .OutputFormats.Get "markdown" }}
+<link rel="alternate" type="text/markdown" href="{{ .Permalink }}" title="{{ $.Title }} (markdown)">
+{{- end }}
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e0d1c" media="(prefers-color-scheme: dark)">
+{{- with site.Params.site_verification.google }}
+<meta name="google-site-verification" content="{{ . }}">
+{{- end }}
+{{- with site.Params.site_verification.bing }}
+<meta name="msvalidate.01" content="{{ . }}">
+{{- end }}
 
-<!-- manifest -->
-{{ partialCached "manifest" . }}
+{{ if ne .Kind "404" }}{{ partial "share-meta.html" (dict "page" . "title" $title) }}{{ end }}
+{{ if ne .Kind "404" }}{{ partial "schema.html" . }}{{ end }}
 
-<!-- site verifications -->
-{{ partialCached "site-verifications.html" . }}
+<link rel="alternate" type="application/rss+xml" title="NSFW Filter news" href="{{ "news/index.xml" | absURL }}">
 
-<!-- opengraph and twitter card -->
-{{ partial "basic-seo.html" . }}
-
-<!-- structured data (JSON-LD) -->
-{{ partial "schema.html" . }}
-
-<!-- custom script -->
-{{ partialCached "custom-script.html" . }}
-
-<!-- Plausible Analytics -->
 {{ partialCached "plausible-analytics.html" . }}

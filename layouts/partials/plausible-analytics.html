@@ -1,4 +1,4 @@
-{{- if .Site.Params.plausible.enable -}}
+{{- if and hugo.IsProduction .Site.Params.plausible.enable -}}
 <!-- Privacy-friendly analytics by Plausible -->
 <script async src="https://plausible.io/js/pa-uRVCXbiC5wwo10XmrFPOS.js"></script>
 <script>

@@ -1,22 +1,11 @@
 {
   "name": "nsfw-filter-website",
-  "version": "2.0.0",
+  "version": "3.0.0",
+  "private": true,
   "license": "GPL-3.0-only",
   "author": "Navendu Pottekkat",
   "scripts": {
     "dev": "hugo server",
-    "build": "hugo --gc --minify --templateMetrics --templateMetricsHints --buildDrafts --buildExpired --buildFuture --forceSyncStatic",
-    "test": "hugo server --disableFastRender --navigateToChanged --templateMetrics --templateMetricsHints --buildDrafts --buildExpired --buildFuture --watch --forceSyncStatic -e production --minify",
-    "update-modules": "node ./scripts/clearModules.js && hugo mod clean --all && hugo mod get -u ./... && hugo mod tidy",
-    "project-setup": "node ./scripts/projectSetup.js",
-    "theme-setup": "node ./scripts/themeSetup.js",
-    "format": "prettier -w ."
-  },
-  "devDependencies": {
-    "@fullhuman/postcss-purgecss": "^5.0.0",
-    "postcss": "^8.4.20",
-    "postcss-cli": "^10.1.0",
-    "prettier": "^2.8.1",
-    "prettier-plugin-go-template": "0.0.13"
+    "build": "hugo --gc --minify"
   }
 }

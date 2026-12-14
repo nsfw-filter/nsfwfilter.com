@@ -1,0 +1,202 @@
+{{ define "main" }}
+{{- $p := site.Params.product -}}
+{{- $h := .Params.hero -}}
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">{{ $h.eyebrow }}</span>
+      <h1>{{ $h.title | safeHTML }}</h1>
+      <p class="lede">{{ $h.lede }}</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg plausible-event-name=Store+click plausible-event-placement=hero" href="{{ $p.store }}">{{ partial "brand-icon.html" (dict "name" "chrome" "size" 20) }}Add to Chrome, it's free</a>
+        <a class="btn btn-ghost btn-lg" href="/news/how-on-device-nsfw-image-filtering-works/">How it works</a>
+      </div>
+      <p class="desk-note">NSFW Filter runs in desktop browsers. On a phone? Open the store link on your computer to install it.</p>
+      <div class="proof">
+        <a href="{{ $p.store }}/reviews"><span class="stars">{{ range seq 4 }}{{ partial "icon.html" (dict "name" "star" "size" 16 "fill" true) }}{{ end }}{{ partial "icon.html" (dict "name" "star" "size" 16) }}</span><strong>{{ $p.rating }}</strong> from {{ $p.ratingCount }} ratings</a>
+        <span>{{ partial "icon.html" (dict "name" "download" "size" 16) }}<strong>{{ $p.users }}</strong> users</span>
+        <span>{{ partial "icon.html" (dict "name" "cloud-off" "size" 16) }}Runs on your device</span>
+      </div>
+    </div>
+    <div class="hero-shot">
+      {{ partial "picture.html" (dict "src" $h.image "alt" $h.image_alt "widths" (slice 640 900 1280 1800) "sizes" "(max-width: 900px) calc(100vw - 32px), 600px" "eager" true) }}
+    </div>
+  </div>
+</section>
+
+<section class="section-tight" aria-labelledby="accuracy">
+  <div class="wrap">
+    <h2 id="accuracy" class="sr-only">Accuracy</h2>
+    <div class="stats">
+      {{- range .Params.stats }}
+      <div class="stat"><b>{{ .value }}</b><span>{{ .label }}</span></div>
+      {{- end }}
+    </div>
+    <p class="stats-note">{{ .Params.stats_note | markdownify }}</p>
+  </div>
+</section>
+
+<section class="section alt" id="how-it-works">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="eyebrow">How it works</span>
+      <h2>Install once, then forget it's there</h2>
+      <p>No account, no blocklist to keep up to date. The filter looks at the pixels of each image, so it works on sites nobody has ever listed.</p>
+    </div>
+    <ol class="steps">
+      {{- range .Params.steps }}
+      <li class="step"><h3>{{ .title }}</h3><p>{{ .text }}</p></li>
+      {{- end }}
+    </ol>
+  </div>
+</section>
+
+<section class="section" id="effects" aria-labelledby="effects-h">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="eyebrow">Filter effect</span>
+      <h2 id="effects-h">Choose what a blocked image looks like</h2>
+      <p>Pick an effect to preview it. The flagged pictures here are stand-ins, and this preview doesn't run the model.</p>
+    </div>
+    <div class="fx">
+      <fieldset class="fx-pick">
+        <legend class="sr-only">Filter effect</legend>
+        <label><input type="radio" name="fx" value="blur" checked><span>{{ partial "icon.html" (dict "name" "droplet" "size" 18) }}Blur</span></label>
+        <label><input type="radio" name="fx" value="gray"><span>{{ partial "icon.html" (dict "name" "contrast" "size" 18) }}Gray</span></label>
+        <label><input type="radio" name="fx" value="hide"><span>{{ partial "icon.html" (dict "name" "eye-off" "size" 18) }}Hide</span></label>
+      </fieldset>
+      <div class="fx-grid" aria-hidden="true">
+        {{- range $i, $f := slice false true false true false false }}
+        <div class="fx-tile{{ if $f }} flagged{{ end }}" style="--a:{{ index (slice "#f59e7b" "#c084fc" "#5eead4" "#fbbf24" "#93c5fd" "#86efac") $i }};--b:{{ index (slice "#e2556f" "#db2777" "#0e7490" "#ea580c" "#4338ca" "#15803d") $i }}"><i></i></div>
+        {{- end }}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="features">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Features</span>
+      <h2>Small, quiet and in your control</h2>
+    </div>
+    <div class="features">
+      {{- range .Params.features }}
+      <div class="feature">
+        <div class="ic">{{ partial "icon.html" (dict "name" .icon "size" 22) }}</div>
+        <h3>{{ .title }}</h3>
+        <p>{{ .text }}</p>
+      </div>
+      {{- end }}
+    </div>
+  </div>
+</section>
+
+<section class="section" id="privacy">
+  <div class="wrap split">
+    <div class="body">
+      <span class="eyebrow">Privacy</span>
+      <h2>Your browsing never leaves your computer</h2>
+      <p>Many content filters send what you see to a server to be judged. NSFW Filter ships the model inside the extension and classifies each image in your browser, on your GPU or CPU.</p>
+      <ul class="checks">
+        <li>{{ partial "icon.html" (dict "name" "check" "size" 18) }}<span>No account, no analytics, no remote config</span></li>
+        <li>{{ partial "icon.html" (dict "name" "check" "size" 18) }}<span>The browser's security policy stops it from running code from the internet</span></li>
+        <li>{{ partial "icon.html" (dict "name" "check" "size" 18) }}<span>The only images it loads are ones the page already asked for</span></li>
+      </ul>
+      <div class="actions">
+        <a class="btn btn-ghost" href="/news/how-on-device-nsfw-image-filtering-works/">Read how it works {{ partial "icon.html" (dict "name" "arrow-right" "size" 18) }}</a>
+        <a class="btn btn-ghost" href="/privacy/">Privacy policy</a>
+      </div>
+    </div>
+    <div class="net" role="img" aria-label="Network log for a page with three images: every request goes to the site itself, none to NSFW Filter">
+      <div class="net-h"><span>Network requests</span><span>3 images checked</span></div>
+      <div class="net-r"><span>example.com/photo-1.jpg</span><i>local</i></div>
+      <div class="net-r"><span>example.com/photo-2.webp</span><i>local</i></div>
+      <div class="net-r"><span>example.com/loop.gif</span><i>local</i></div>
+      <div class="net-foot">0 requests to any NSFW Filter server. There isn't one.</div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="model">
+  <div class="wrap split">
+    <div class="panel" aria-label="Model summary">
+      <div class="panel-title">{{ partial "icon.html" (dict "name" "cpu" "size" 16) }}navendu/explicit-image-classifier</div>
+      <div class="row"><span class="k">Explicit photos caught at 1% false positives</span><span class="v up">97.8%</span></div>
+      <div class="row"><span class="k">NSFWJS at the same setting</span><span class="v">72.3%</span></div>
+      <div class="row"><span class="k">Size (TensorFlow.js, fp16)</span><span class="v">11 MB</span></div>
+      <div class="row"><span class="k">Parameters</span><span class="v">5.6M</span></div>
+      <div class="row"><span class="k">CPU time per image, 1 thread</span><span class="v">28 ms</span></div>
+      <div class="row"><span class="k">Formats</span><span class="v">TF.js, ONNX, PyTorch</span></div>
+    </div>
+    <div class="body">
+      <span class="eyebrow">For developers</span>
+      <h2>Put the same model in your own app</h2>
+      <p>The model behind NSFW Filter is a ViT-Tiny we trained on photos and drawings. It runs in a browser tab with no server and catches 25.5 points more explicit photos than NSFWJS at the same false positive rate.</p>
+      <p>It's free for personal use and research. Products, apps and moderation pipelines can license it for commercial use.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="/model/">See the model</a>
+        <a class="btn btn-ghost plausible-event-name=License+page+click plausible-event-placement=home-model" href="/licensing/">Commercial license</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="reviews">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="eyebrow">Reviews</span>
+      <h2>Rated {{ $p.rating }} by {{ $p.ratingCount }} people on the Chrome Web Store</h2>
+      <p><a href="{{ $p.store }}/reviews">Read every review on the store</a></p>
+    </div>
+    <div class="quotes">
+      {{- range .Params.testimonials }}
+      <figure class="quote">
+        <div class="qmark">{{ partial "icon.html" (dict "name" "quote" "size" 22) }}</div>
+        <blockquote><p>{{ .quote }}</p></blockquote>
+        <figcaption>{{ .name }}, Chrome Web Store</figcaption>
+      </figure>
+      {{- end }}
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="guides">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Guides</span>
+      <h2>Latest from the blog</h2>
+    </div>
+    <div class="cards">
+      {{- range first 3 (where site.RegularPages.ByDate.Reverse "Section" "in" site.Params.mainSections) }}
+      {{ partial "post-card.html" (dict "page" .) }}
+      {{- end }}
+    </div>
+    <div class="actions"><a class="btn btn-ghost" href="/news/">All guides and release notes {{ partial "icon.html" (dict "name" "arrow-right" "size" 18) }}</a></div>
+  </div>
+</section>
+
+<section class="section" id="faq">
+  <div class="wrap faq-wrap">
+    <div class="sec-head center">
+      <span class="eyebrow">FAQ</span>
+      <h2>Frequently asked questions</h2>
+    </div>
+    {{ partial "faq.html" (dict "faq" .Params.faq "openFirst" true) }}
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="band">
+      <h2>Browse without the surprises</h2>
+      <p>Free, open source, and private by default. Install takes a few seconds.</p>
+      <div class="actions">
+        <a class="btn btn-primary btn-lg plausible-event-name=Store+click plausible-event-placement=home-band" href="{{ $p.store }}">{{ partial "brand-icon.html" (dict "name" "chrome" "size" 20) }}Add to Chrome</a>
+        <a class="btn btn-ghost btn-lg" href="/news/nsfw-image-filter-edge-brave-opera/">Edge, Brave or Opera?</a>
+      </div>
+    </div>
+  </div>
+</section>
+{{ end }}

@@ -1,0 +1,16 @@
+{{- /* Responsive WebP from a page-resource-free asset path. Never upscales, and
+       width/height are always set so nothing shifts while loading. */ -}}
+{{- with resources.Get .src -}}
+{{- $img := . -}}
+{{- $set := slice -}}
+{{- $small := "" -}}
+{{- range $.widths -}}
+  {{- $w := cond (gt . $img.Width) $img.Width . -}}
+  {{- $r := $img.Resize (printf "%dx webp q78" $w) -}}
+  {{- if not $small }}{{ $small = $r }}{{ end -}}
+  {{- $set = $set | append (printf "%s %dw" $r.RelPermalink $r.Width) -}}
+{{- end -}}
+<img src="{{ $small.RelPermalink }}" srcset="{{ delimit (uniq $set) ", " }}" sizes="{{ $.sizes }}" width="{{ $small.Width }}" height="{{ $small.Height }}" alt="{{ $.alt }}"{{ if $.eager }} fetchpriority="high"{{ else }} loading="lazy"{{ end }} decoding="async">
+{{- else -}}
+{{- with .src }}{{ errorf "picture: image %q not found in assets" . }}{{ end -}}
+{{- end -}}

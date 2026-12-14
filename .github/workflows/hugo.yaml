@@ -22,43 +22,91 @@ defaults:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     env:
       HUGO_VERSION: 0.118.2
     steps:
       - name: Install Hugo CLI
         run: |
           wget -O ${{ runner.temp }}/hugo.deb https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.deb \
-          && sudo dpkg -i ${{ runner.temp }}/hugo.deb          
-      - name: Install Dart Sass
-        run: sudo snap install dart-sass
+          && sudo dpkg -i ${{ runner.temp }}/hugo.deb
       - name: Checkout
         uses: actions/checkout@v4
         with:
-          submodules: recursive
-          fetch-depth: 0
+          fetch-depth: 0 # full history: lastmod comes from git
       - name: Setup Pages
         id: pages
         uses: actions/configure-pages@v5
-      - name: Install Node.js dependencies
-        run: "[[ -f package-lock.json || -f npm-shrinkwrap.json ]] && npm ci || true"
+      # Resized images are keyed by source and settings, so a warm cache turns a
+      # multi-minute rebuild of every cover into a copy.
+      - name: Cache processed images
+        uses: actions/cache@v4
+        with:
+          path: resources/_gen
+          key: hugo-gen-${{ hashFiles('assets/images/**', 'config/**') }}
+          restore-keys: hugo-gen-
       - name: Build with Hugo
         env:
-          # For maximum backward compatibility with Hugo modules
           HUGO_ENVIRONMENT: production
-          HUGO_ENV: production
-        run: npm run build      
+        run: hugo --gc --minify
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: ./public
+      - name: Keep the sitemap for IndexNow
+        uses: actions/upload-artifact@v4
+        with:
+          name: sitemap
+          path: |
+            public/sitemap.xml
+            public/16c6285c8c5871954d3202bcd6edf80b.txt
+          retention-days: 1
 
   deploy:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     needs: build
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+  indexnow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    needs: deploy
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts
+      - name: Download sitemap
+        uses: actions/download-artifact@v4
+        with:
+          name: sitemap
+          path: public
+      - name: Restore IndexNow baseline
+        uses: actions/cache/restore@v4
+        with:
+          path: .indexnow
+          key: indexnow-sitemap-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: indexnow-sitemap-
+      # Only pages that are new, changed or removed since the last accepted run.
+      - name: Notify IndexNow
+        id: indexnow
+        continue-on-error: true
+        env:
+          INDEXNOW_KEY: 16c6285c8c5871954d3202bcd6edf80b # public by design, served at /16c6285c8c5871954d3202bcd6edf80b.txt
+        run: node scripts/indexnow.mjs --previous .indexnow/sitemap.xml --current public/sitemap.xml
+      - name: Record IndexNow baseline
+        if: steps.indexnow.outcome == 'success'
+        run: mkdir -p .indexnow && cp public/sitemap.xml .indexnow/sitemap.xml
+      - name: Save IndexNow baseline
+        if: steps.indexnow.outcome == 'success'
+        uses: actions/cache/save@v4
+        with:
+          path: .indexnow
+          key: indexnow-sitemap-${{ github.run_id }}-${{ github.run_attempt }}
