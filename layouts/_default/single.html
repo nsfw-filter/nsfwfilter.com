@@ -5,7 +5,9 @@
     <header class="article-head">
       {{ partial "crumbs.html" . }}
       <h1>{{ .Title }}</h1>
-      {{ with .Params.description }}<p class="dek">{{ . }}</p>{{ end }}
+      {{- /* Posts open with a lede that already summarizes them, and the SEO
+             description repeated it word for word. Pages opt in with subtitle. */}}
+      {{ with .Params.subtitle }}<p class="dek">{{ . }}</p>{{ end }}
       {{- if $isPost }}
       {{- $kind := cond (in (slice "ph-release-2020" "v2.3.0" "v3.0.0" "v3.2.0" "how-we-added-a-more-accurate-model") .File.ContentBaseName) "Release" "Guide" }}
       <div class="byline">
@@ -39,7 +41,7 @@
   {{- if lt (len $related) 3 }}{{ $related = first 3 (where $section "Permalink" "ne" .Permalink) }}{{ end -}}
   <section class="wrap" aria-labelledby="more">
     <div class="related">
-      <h2 id="more">Keep reading</h2>
+      <h2 id="more">Related posts</h2>
       <div class="cards">{{ range $related }}{{ partial "post-card.html" (dict "page" .) }}{{ end }}</div>
     </div>
   </section>

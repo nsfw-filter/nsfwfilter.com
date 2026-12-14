@@ -14,7 +14,7 @@
         <input id="demo-file" class="sr-only" type="file" accept="image/*" multiple>
         {{ partial "icon.html" (dict "name" "image-up" "size" 28) }}
         <b>Choose images to check</b>
-        <span>or drop them here, or paste one. They stay on this device.</span>
+        <span>Or drop or paste them here. They stay on this device.</span>
       </label>
 
       <div class="demo-bar">
@@ -23,14 +23,14 @@
           <input id="demo-strict" type="range" min="1" max="100" value="55" aria-describedby="demo-strict-note">
           <span class="demo-strict-ends" aria-hidden="true"><span>Lenient</span><span>Strict</span></span>
         </label>
-        <p id="demo-strict-note" class="demo-note">Same slider as the extension. It moves the block threshold, so the verdicts below update without checking again.</p>
+        <p id="demo-strict-note" class="demo-note">Same slider as the extension. Moving it updates the verdicts without checking again.</p>
       </div>
 
       <p class="demo-status" id="demo-status" role="status" aria-live="polite">The model (11 MB) downloads when you pick your first image.</p>
       <div class="demo-progress" id="demo-progress" hidden><i></i></div>
 
       <ul class="demo-list" id="demo-list" aria-label="Checked images"></ul>
-      <button class="btn btn-ghost btn-sm demo-clear" id="demo-clear" type="button" hidden>Clear images</button>
+      <button class="btn btn-ghost btn-sm demo-clear" id="demo-clear" type="button" hidden>{{ partial "icon.html" (dict "name" "trash-2" "size" 16) }}Clear images</button>
     </section>
 
     <div class="prose">
@@ -45,7 +45,7 @@
       <span class="demo-verdict">Checking</span>
       <span class="demo-prob"></span>
       <span class="demo-detail"></span>
-      <button class="demo-reveal" type="button" hidden>Show image</button>
+      <button class="demo-reveal" type="button" hidden><span class="ic-show">{{ partial "icon.html" (dict "name" "eye" "size" 16) }}</span><span class="ic-blur">{{ partial "icon.html" (dict "name" "droplet" "size" 16) }}</span><span class="lbl">Show image</span></button>
     </div>
   </li>
 </template>

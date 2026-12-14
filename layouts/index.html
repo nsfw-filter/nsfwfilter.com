@@ -1,6 +1,7 @@
 {{ define "main" }}
 {{- $p := site.Params.product -}}
 {{- $h := .Params.hero -}}
+{{- $store := "plausible-event-name=Store+click" -}}
 
 <section class="hero">
   <div class="wrap hero-grid">
@@ -8,10 +9,10 @@
       <h1>{{ $h.title | safeHTML }}</h1>
       <p class="lede">{{ $h.lede }}</p>
       <div class="hero-cta">
-        <a class="btn btn-primary btn-lg plausible-event-name=Store+click plausible-event-placement=hero" href="{{ $p.store }}">{{ partial "brand-icon.html" (dict "name" "chrome" "size" 20) }}Add to Chrome</a>
-        <a class="btn btn-ghost btn-lg other-browsers" href="/news/nsfw-image-filter-edge-brave-opera/"><span class="logos">{{ range slice "microsoftedge" "brave" "opera" "vivaldi" }}<span class="b-{{ . }}">{{ partial "brand-icon.html" (dict "name" . "size" 18) }}</span>{{ end }}</span>Other browsers</a>
+        {{ partial "btn.html" (dict "href" $p.store "label" "Add to Chrome" "brand" "chrome" "kind" "primary" "size" "lg" "class" (printf "%s plausible-event-placement=hero" $store)) }}
+        {{ partial "other-browsers.html" (dict "size" "lg") }}
       </div>
-      <p class="desk-note">NSFW Filter runs in desktop browsers. On a phone? Open the store link on your computer to install it.</p>
+      <p class="desk-note">Works in desktop browsers. Open this page on a computer to install it.</p>
       <a class="proof" href="{{ $p.store }}/reviews"><span class="stars" aria-hidden="true">{{ range seq 5 }}<span{{ if gt . (int (math.Round (float $p.rating))) }} class="off"{{ end }}>{{ partial "icon.html" (dict "name" "star" "size" 16 "fill" true "stroke" 0) }}</span>{{ end }}</span><span><strong>{{ $p.rating }}</strong> rating from {{ $p.ratingCount }} reviews, {{ $p.users }} users</span></a>
     </div>
     <div class="hero-shot">
@@ -39,7 +40,7 @@
     <h2 class="sr-only">How it works</h2>
     <ol class="steps">
       {{- range $i, $_ := .Params.steps }}
-      <li class="step"><div class="step-top"><span class="ic">{{ partial "icon.html" (dict "name" .icon "size" 22) }}</span><span class="step-n">Step {{ add $i 1 }}</span></div><h3>{{ .title }}</h3><p>{{ .text }}</p></li>
+      <li class="step"><div class="step-top"><span class="ic">{{ partial "icon.html" (dict "name" .icon "size" 22) }}</span><span class="step-n">Step {{ add $i 1 }}</span></div><h3>{{ .title }}</h3><p>{{ .text | markdownify }}</p></li>
       {{- end }}
     </ol>
   </div>
@@ -49,7 +50,7 @@
   <div class="wrap">
     <div class="sec-head center">
       <h2 id="effects-h">Blur, gray or hide</h2>
-      <p>Pick how blocked images look. Screenshots use placeholder images.</p>
+      <p>Choose how blocked images look.</p>
     </div>
     <div class="fx">
       <fieldset class="fx-pick">
@@ -63,15 +64,14 @@
         <div class="s-{{ .k }}">{{ partial "picture.html" (dict "src" (printf "images/fx-%s.png" .k) "alt" .alt "widths" (slice 640 980 1600) "sizes" "(max-width: 1012px) calc(100vw - 32px), 980px") }}</div>
         {{- end }}
       </div>
+      <p class="fx-note">Screenshots use placeholder images.</p>
     </div>
   </div>
 </section>
 
 <section class="section alt" id="features">
   <div class="wrap">
-    <div class="sec-head">
-      <h2>The details</h2>
-    </div>
+    <h2 class="sr-only">Features</h2>
     <div class="features">
       {{- range .Params.features }}
       <div class="feature">
@@ -84,28 +84,43 @@
   </div>
 </section>
 
+{{- $n := site.Data.netlog }}
 <section class="section" id="privacy">
   <div class="wrap split">
     <div class="body">
-      <h2>Nothing leaves your computer</h2>
-      <p>Most filters send your images to a server. Ours ships the AI inside the extension, so every image is checked right in your browser.</p>
+      <h2>Images are checked in your browser</h2>
+      <p>The model ships inside the extension. To check an image, NSFW Filter loads it again from the site that served it. Nothing goes anywhere else.</p>
       <ul class="checks">
         <li>{{ partial "icon.html" (dict "name" "check" "size" 18) }}<span>No account</span></li>
-        <li>{{ partial "icon.html" (dict "name" "check" "size" 18) }}<span>No analytics or tracking</span></li>
+        <li>{{ partial "icon.html" (dict "name" "check" "size" 18) }}<span>No analytics</span></li>
         <li>{{ partial "icon.html" (dict "name" "check" "size" 18) }}<span>No remote code</span></li>
       </ul>
       <div class="actions">
-        <a class="btn btn-ghost" href="/news/how-on-device-nsfw-image-filtering-works/">Read how it works {{ partial "icon.html" (dict "name" "arrow-right" "size" 18) }}</a>
-        <a class="btn btn-ghost" href="/privacy/">Privacy policy</a>
+        {{ partial "btn.html" (dict "href" "/news/how-on-device-nsfw-image-filtering-works/" "label" "How it works" "icon" "book-open-text") }}
+        {{ partial "btn.html" (dict "href" "/privacy/" "label" "Privacy policy" "icon" "lock") }}
       </div>
     </div>
-    <div class="net" role="img" aria-label="Network log for a page with three images: every request goes to the site itself, none to NSFW Filter">
-      <div class="net-h"><span>Network requests</span><span>3 images checked</span></div>
-      <div class="net-r"><span>example.com/photo-1.jpg</span><i>local</i></div>
-      <div class="net-r"><span>example.com/photo-2.webp</span><i>local</i></div>
-      <div class="net-r"><span>example.com/loop.gif</span><i>local</i></div>
-      <div class="net-foot">0 requests to any NSFW Filter server. There isn't one.</div>
-    </div>
+    <figure class="netlog">
+      <div class="nl-head">
+        <span class="nl-title">{{ partial "icon.html" (dict "name" "network" "size" 16) }}Requests by host</span>
+        <span class="nl-page">{{ $n.page }}</span>
+      </div>
+      <table class="nl-hosts">
+        <thead><tr><th scope="col">Host</th><th scope="col">Page</th><th scope="col" class="ext">NSFW Filter</th></tr></thead>
+        <tbody>
+          {{- range $n.hosts }}
+          <tr><td>{{ .name }}</td><td>{{ .page }}</td><td class="ext">{{ .ext }}</td></tr>
+          {{- end }}
+          <tr class="nl-other"><td>Any other host</td><td>0</td><td class="ext">0</td></tr>
+        </tbody>
+      </table>
+      <div class="nl-sample" aria-label="Some of the requests NSFW Filter made">
+        {{- range $n.sample }}
+        <div class="nl-req"><span class="f">{{ .file }}</span><span class="h">{{ .host }}</span><span class="s">{{ .kb }} kB</span></div>
+        {{- end }}
+      </div>
+      <figcaption>From Chrome's net log of one visit with NSFW Filter {{ $n.version }}, {{ $n.captured }}. Each request is counted under the initiator Chrome recorded for it. Chrome's own update traffic is left out.</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -121,13 +136,13 @@
       <div class="row"><span class="k">Formats</span><span class="v">TF.js, ONNX, PyTorch</span></div>
     </div>
     <div class="body">
-      <h2>Use our model in your app</h2>
-      <p>The same 11 MB model, for your product. It catches 97.8% of explicit photos at a 1% false positive rate. NSFWJS catches 72.3%.</p>
-      <p>Free for personal use and research. Commercial licenses available.</p>
+      <h2>Use the model in your app</h2>
+      <p>The extension's model is on Hugging Face in TF.js, ONNX and PyTorch formats.</p>
+      <p>Free for personal use and research. Commercial use needs a paid license.</p>
       <div class="actions">
-        <a class="btn btn-primary" href="/demo/">Try it on your images</a>
-        <a class="btn btn-ghost" href="/model/">See the model</a>
-        <a class="btn btn-ghost plausible-event-name=License+page+click plausible-event-placement=home-model" href="/licensing/">Commercial license</a>
+        {{ partial "btn.html" (dict "href" "/demo/" "label" "Try the demo" "icon" "image-up" "kind" "primary") }}
+        {{ partial "btn.html" (dict "href" "/model/" "label" "See the model" "icon" "cpu") }}
+        {{ partial "btn.html" (dict "href" "/licensing/" "label" "Licensing" "icon" "badge-check" "class" "plausible-event-name=License+page+click plausible-event-placement=home-model") }}
       </div>
     </div>
   </div>
@@ -136,52 +151,50 @@
 <section class="section" id="reviews">
   <div class="wrap">
     <div class="sec-head center">
-      <h2>Rated {{ $p.rating }} by {{ $p.ratingCount }} people on the Chrome Web Store</h2>
-      <p><a href="{{ $p.store }}/reviews">Read every review on the store</a></p>
+      <h2>Rated {{ $p.rating }} from {{ $p.ratingCount }} reviews</h2>
     </div>
     <div class="quotes">
       {{- range .Params.testimonials }}
       <figure class="quote">
         <div class="qmark">{{ partial "icon.html" (dict "name" "quote" "size" 22) }}</div>
         <blockquote><p>{{ .quote }}</p></blockquote>
-        <figcaption>{{ .name }}, Chrome Web Store</figcaption>
+        <figcaption>{{ .name }}</figcaption>
       </figure>
       {{- end }}
     </div>
+    <div class="actions center">{{ partial "btn.html" (dict "href" (printf "%s/reviews" $p.store) "label" "Read the reviews" "icon" "star") }}</div>
   </div>
 </section>
 
 <section class="section alt" id="guides">
   <div class="wrap">
-    <div class="sec-head">
-      <h2>From the blog</h2>
-    </div>
+    <h2 class="sr-only">Latest posts</h2>
     <div class="cards">
       {{- range first 3 (where site.RegularPages.ByDate.Reverse "Section" "in" site.Params.mainSections) }}
       {{ partial "post-card.html" (dict "page" .) }}
       {{- end }}
     </div>
-    <div class="actions"><a class="btn btn-ghost" href="/news/">All guides and release notes {{ partial "icon.html" (dict "name" "arrow-right" "size" 18) }}</a></div>
+    <div class="actions center">{{ partial "btn.html" (dict "href" "/news/" "label" "All posts" "icon" "newspaper") }}</div>
   </div>
 </section>
 
 <section class="section" id="faq">
   <div class="wrap faq-wrap">
     <div class="sec-head center">
-      <h2>Frequently asked questions</h2>
+      <h2>FAQ</h2>
     </div>
     {{ partial "faq.html" (dict "faq" .Params.faq "openFirst" true) }}
   </div>
 </section>
 
-<section class="section">
+<section class="section band-sec">
   <div class="wrap">
     <div class="band">
-      <h2>Try NSFW Filter</h2>
-      <p>Free and open source. Installs in seconds.</p>
+      <h2>Get NSFW Filter</h2>
+      <p>Free and open source.</p>
       <div class="actions">
-        <a class="btn btn-primary btn-lg plausible-event-name=Store+click plausible-event-placement=home-band" href="{{ $p.store }}">{{ partial "brand-icon.html" (dict "name" "chrome" "size" 20) }}Add to Chrome</a>
-        <a class="btn btn-ghost btn-lg" href="/news/nsfw-image-filter-edge-brave-opera/">Edge, Brave or Opera?</a>
+        {{ partial "btn.html" (dict "href" $p.store "label" "Add to Chrome" "brand" "chrome" "kind" "primary" "size" "lg" "class" (printf "%s plausible-event-placement=home-band" $store)) }}
+        {{ partial "other-browsers.html" (dict "size" "lg") }}
       </div>
     </div>
   </div>

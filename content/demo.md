@@ -2,33 +2,33 @@
 title: "Try the model in your browser"
 seoTitle: "NSFW image detection demo that runs in your browser"
 breadcrumb: "Demo"
-subtitle: "Check your own images with explicit-image-classifier, the model NSFW Filter runs. It runs in this tab, so your images aren't uploaded."
-description: "Test an NSFW image detection model on your own images. explicit-image-classifier runs in your browser with TensorFlow.js, so nothing is uploaded."
+subtitle: "Check your own images with explicit-image-classifier, the model inside NSFW Filter. It runs in this tab, and nothing is uploaded."
+description: "Test an NSFW image detection model on your own images. explicit-image-classifier runs in your browser with TensorFlow.js, and nothing is uploaded."
 layout: "demo"
 type: "page"
 og_image: "images/og/demo.jpg"
 ---
 
-## What the numbers mean
+## Reading the score
 
-The model gives each image one score, the log-odds that it's explicit. The explicit probability next to it is the same score on a 0 to 100% scale. An image is blocked when its log-odds reach the threshold set by the strictness slider: +4 at Lenient, −3 at the default and −8 at Strict.
+The model gives each image one score: the log-odds that it's explicit. The explicit probability is the same score as a percentage. An image is blocked when its log-odds reach the slider's threshold: +4 at Lenient, −3 at the default and −8 at Strict.
 
-The default threshold sits at a probability of about 5%, which sounds low. It's set there on purpose. At −3 the model blocks 96.4% of explicit photos and 0.6% of safe ones, measured on 18,242 held-out images. The [model page](/model/#thresholds) has the full table for every threshold.
+The default sits at a probability of about 5%. At −3 the model blocks 96.4% of explicit photos and 0.6% of safe ones, measured on 18,242 held-out images. The [model page](/model/#thresholds) has the full table.
 
-## What it checks
+## What it blocks
 
-The model looks for sexually explicit images: nudity and sex, in photos and in drawings or anime. Swimwear and lingerie mostly pass at the default and get caught toward Strict. It doesn't look for violence or gore.
+Nudity and sex, in photos, drawings and anime. Swimwear and lingerie mostly pass at the default and get caught toward Strict. It doesn't check for violence or gore.
 
-This demo checks one frame of an animated GIF or WebP, the first. The extension checks several frames of every animation and blocks it if any of them is explicit.
+The demo checks only the first frame of an animated GIF or WebP. The extension checks several frames and blocks the animation if any of them is explicit.
 
-## Your images stay on your device
+## Runs in this tab
 
-The page downloads the 11 MB model once, from this site, then runs it on your GPU through WebGL, or on your CPU through WebAssembly if WebGL can't run it. The images you pick are read into the page and never sent anywhere. Once the model has loaded, you can turn off your network and keep checking images.
+The page downloads the 11 MB model once, from this site. It runs on your GPU through WebGL, or on your CPU through WebAssembly if WebGL can't run it. Your images are read into the page and not sent anywhere. Once the model loads, you can go offline and keep checking images.
 
-It's the same model, preprocessing and thresholds as the [NSFW Filter extension](/news/how-on-device-nsfw-image-filtering-works/), so an image gets the same verdict here as it does while you browse.
+The model, preprocessing and thresholds match the [NSFW Filter extension](/news/how-on-device-nsfw-image-filtering-works/). An image gets the same verdict here as it does while you browse.
 
 ## Use it in your own app
 
-The weights are on [Hugging Face](https://huggingface.co/pottekkat/explicit-image-classifier) in TensorFlow.js, ONNX and PyTorch formats. They're free for personal use and research under the PolyForm Noncommercial License 1.0.0. The [model page](/model/#using-it-with-tensorflowjs) shows the code this demo runs, and products and services can get a [commercial license](/licensing/).
+The weights are on [Hugging Face](https://huggingface.co/pottekkat/explicit-image-classifier) in TensorFlow.js, ONNX and PyTorch formats. They're free for personal use and research under the PolyForm Noncommercial License 1.0.0. The [model page](/model/#use-it-with-tensorflowjs) has the code this demo runs. Products and services need a [commercial license](/licensing/).
 
-{{< chrome-cta label="Filter every image you browse" >}}
+{{< chrome-cta >}}

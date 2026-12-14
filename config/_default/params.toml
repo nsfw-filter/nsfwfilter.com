@@ -15,7 +15,7 @@ patreon = "https://www.patreon.com/nsfwfilter"
 email = "contact@nsfwfilter.com"
 
 [metadata]
-description = "NSFW Filter is a free, open source browser extension that blurs or hides explicit images on any website, using AI that runs entirely on your device."
+description = "NSFW Filter is a free, open source browser extension that blurs or hides explicit images on any website. Its 11 MB AI model runs in your browser."
 author = "Navendu Pottekkat"
 image = "images/og-default.jpg" # share image for pages without one of their own
 

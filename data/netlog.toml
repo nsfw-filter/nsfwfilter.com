@@ -1,0 +1,42 @@
+# Real capture, not a mockup: NSFW Filter 3.2.1 loaded unpacked in Chrome for
+# Testing 158 with --log-net-log, one visit to the page below. Requests counted by
+# the initiator Chrome records. Chrome's own update/sync traffic has no initiator
+# and is left out.
+captured = "Dec 14, 2026"
+page = "en.wikipedia.org/wiki/Red_panda"
+version = "3.2.1"
+images = 49
+
+[[hosts]]
+name = "en.wikipedia.org"
+page = 36
+ext = 2
+[[hosts]]
+name = "thumb.wikimedia.org"
+page = 24
+ext = 22
+[[hosts]]
+name = "upload.wikimedia.org"
+page = 2
+ext = 1
+[[hosts]]
+name = "auth.wikimedia.org"
+page = 1
+ext = 0
+
+[[sample]]
+file = "250px-Red_Panda_(24986761703).jpg"
+host = "thumb.wikimedia.org"
+kb = "15.7"
+[[sample]]
+file = "250px-Two_Red_Panda_Cubs_in_the_Tree_01.jpg"
+host = "thumb.wikimedia.org"
+kb = "34.8"
+[[sample]]
+file = "250px-RedPanda_distribution.png"
+host = "thumb.wikimedia.org"
+kb = "76.5"
+[[sample]]
+file = "enwiki-25.svg"
+host = "en.wikipedia.org"
+kb = "115.9"

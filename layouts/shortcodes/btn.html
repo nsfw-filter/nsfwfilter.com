@@ -1,0 +1,2 @@
+{{- /* {{< btn href="/model/" icon="cpu" label="See the model" kind="primary" class="plausible-event-name=X" >}} */ -}}
+{{ partial "btn.html" (dict "href" (.Get "href") "label" (.Get "label") "icon" (.Get "icon") "brand" (.Get "brand") "kind" (.Get "kind") "size" (.Get "size") "class" (.Get "class")) }}

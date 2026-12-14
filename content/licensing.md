@@ -1,21 +1,20 @@
 ---
 title: "License the model"
 seoTitle: "Commercial license for an on-device NSFW image model"
-description: "License NSFW Filter's 11 MB explicit image classifier for a commercial product. It runs in the browser, on device or on your servers. Free for personal use."
+description: "License NSFW Filter's 11 MB NSFW image classifier for a commercial product. Run it in the browser, on device or on your servers. Free for personal use."
+subtitle: "The model behind NSFW Filter is free for personal projects and research. A commercial product needs a license from us."
 type: "page"
 og_image: "images/og/licensing.jpg"
 ---
 
-The model behind NSFW Filter is free for personal projects and research. Putting it in a commercial product needs a license from us. This page covers what each license allows and how to get one.
-
 <div class="cta-row">
-<a class="btn btn-primary plausible-event-name=License+inquiry+click plausible-event-placement=licensing" href="mailto:contact@nsfwfilter.com?subject=Commercial%20license%20for%20explicit-image-classifier">Request a commercial license</a>
-<a class="btn btn-ghost" href="/model/">Model details</a>
+{{< btn href="mailto:contact@nsfwfilter.com?subject=Commercial%20license%20for%20explicit-image-classifier" label="Email us" icon="mail" kind="primary" class="plausible-event-name=License+inquiry+click plausible-event-placement=licensing" >}}
+{{< btn href="/model/" label="See the model" icon="cpu" >}}
 </div>
 
-## What you get
+## The model
 
-explicit-image-classifier is a 5.6M-parameter Vision Transformer that flags sexually explicit photos and drawings. As a TensorFlow.js model it's 11 MB, small enough to run in a browser tab, an extension, a mobile app or on your own servers, with no API to call. The images it checks never have to leave your users' devices.
+explicit-image-classifier is a 5.6M-parameter Vision Transformer. It flags sexually explicit photos and drawings. The TensorFlow.js version is 11 MB. It runs in a browser tab, an extension, a mobile app or on your own servers. There's no API to call, and images can stay on your users' devices.
 
 | Spec | explicit-image-classifier |
 |---|---|
@@ -24,9 +23,9 @@ explicit-image-classifier is a 5.6M-parameter Vision Transformer that flags sexu
 | Input | 384 × 384 RGB image |
 | CPU time per image | 28 ms on 1 thread, 15 ms on 4 |
 
-The full accuracy results, thresholds and code are on [the model page](/model/).
+Full accuracy results, thresholds and code are on [the model page](/model/).
 
-## Which license you need
+## Noncommercial or commercial
 
 | | Noncommercial | Commercial |
 |---|---|---|
@@ -36,9 +35,9 @@ The full accuracy results, thresholds and code are on [the model page](/model/).
 | Products and services | Noncommercial ones only | Yes |
 | Formats | All three | All three |
 
-If you can't tell whether your use is commercial, email us and describe it. We'll tell you.
+If you're unsure whether your use is commercial, email us and describe it.
 
-## How to get a commercial license
+## Get a commercial license
 
 Email [contact@nsfwfilter.com](mailto:contact@nsfwfilter.com?subject=Commercial%20license%20for%20explicit-image-classifier) with:
 
@@ -47,8 +46,8 @@ Email [contact@nsfwfilter.com](mailto:contact@nsfwfilter.com?subject=Commercial%
 3. Roughly how many images or users you expect.
 4. Whether you'll ship the weights to your customers.
 
-We'll reply with terms, and a price based on how you'll use it.
+We'll reply with terms and a price based on your use.
 
-## The extension is different
+## The extension needs no license
 
-NSFW Filter, the browser extension, is free and open source under GPL-3.0. Anyone can install it, at home or at work, without a license from us. This page is only about using the model in your own software.
+NSFW Filter, the browser extension, is free and open source under GPL-3.0. Anyone can install it, at home or at work. This page only covers using the model in your own software.

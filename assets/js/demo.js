@@ -109,7 +109,7 @@ const render = (li) => {
   li.querySelector(".demo-verdict").textContent = blocked ? "Blocked" : "Allowed";
   const reveal = li.querySelector(".demo-reveal");
   reveal.hidden = !blocked;
-  reveal.textContent = shown ? "Blur again" : "Show image";
+  reveal.querySelector(".lbl").textContent = shown ? "Blur again" : "Show image";
 };
 
 const renderAll = () => list.querySelectorAll(".demo-item").forEach(render);

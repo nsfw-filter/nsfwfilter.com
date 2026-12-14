@@ -2,11 +2,11 @@
 <section class="nf">
   <div class="wrap">
     <h1>Page not found</h1>
-    <p>That page doesn't exist, or it moved when we rebuilt the site.</p>
+    <p>That page doesn't exist or has moved.</p>
     <div class="actions">
-      <a class="btn btn-primary" href="/">Go to the homepage</a>
-      <a class="btn btn-ghost" href="/news/">Read the guides</a>
-      <a class="btn btn-ghost" href="/model/">See the model</a>
+      {{ partial "btn.html" (dict "href" "/" "label" "Go home" "icon" "house" "kind" "primary") }}
+      {{ partial "btn.html" (dict "href" "/news/" "label" "All posts" "icon" "newspaper") }}
+      {{ partial "btn.html" (dict "href" "/model/" "label" "See the model" "icon" "cpu") }}
     </div>
   </div>
 </section>

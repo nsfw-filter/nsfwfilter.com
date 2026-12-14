@@ -1,0 +1,8 @@
+{{- /* Every button carries a leading Lucide icon (or a brand mark), so they read as one set.
+       (dict "href" "/x/" "label" "Go" "icon" "cpu" | "brand" "chrome" "kind" "primary|ghost" "size" "lg|sm" "class" "extra") */ -}}
+{{- $px := cond (eq .size "lg") 20 (cond (eq .size "sm") 16 18) -}}
+<a class="btn btn-{{ .kind | default "ghost" }}{{ with .size }} btn-{{ . }}{{ end }}{{ with .class }} {{ . }}{{ end }}" href="{{ .href }}">
+{{- with .brand }}{{ partial "brand-icon.html" (dict "name" . "size" $px) }}{{ end -}}
+{{- with .icon }}{{ partial "icon.html" (dict "name" . "size" $px) }}{{ end -}}
+{{ .label }}</a>
+{{- /**/ -}}

@@ -2,7 +2,7 @@
 title: "NSFW Filter v1 launches on Product Hunt"
 date: 2020-07-30T10:07:21+05:30
 image: "images/news/ph-release-2020/cover.jpg"
-image_alt: "Version 1 launches, beside a screenshot of the NSFW Filter popup over a page of blurred images"
+image_alt: "NSFW Filter v1, beside the extension's popup from 2020"
 type: "regular"
 description: "NSFW Filter v1 is on Product Hunt: a free, open source browser extension that hides NSFW images using a TensorFlow.js model that runs in your browser."
 draft: false
@@ -13,6 +13,6 @@ related_posts: ["v2.3.0", "v3.0.0", "v3.2.0"]
 
 NSFW Filter v1, the first public version, is [on Product Hunt](https://www.producthunt.com/posts/nsfw-filter). It's a free, open source browser extension that hides "not safe for work" images while you browse.
 
-It classifies each image with a TensorFlow.js model inside your browser, so nothing you look at is sent to a server.
+It classifies each image with a TensorFlow.js model inside your browser. Nothing you look at is sent to a server.
 
-Volunteers build and maintain NSFW Filter. If you'd like to help, you can [sponsor it on Patreon](https://www.patreon.com/nsfwfilter), which pays for time spent on bug fixes and new features, or report issues and send code on [GitHub](https://github.com/nsfw-filter/nsfw-filter).
+Volunteers build and maintain NSFW Filter. To help, [sponsor it on Patreon](https://www.patreon.com/nsfwfilter) (it pays for time on bug fixes and features), or report issues and send code on [GitHub](https://github.com/nsfw-filter/nsfw-filter).
