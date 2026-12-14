@@ -80,7 +80,9 @@ ul, ol { margin: 0; padding: 0; }
 .logo b { color: var(--accent); font-weight: 800; }
 
 .nav { display: flex; gap: 26px; margin-left: auto; }
-.nav a { color: var(--muted); font-size: 15.5px; font-weight: 550; }
+.nav a { display: inline-flex; align-items: center; gap: 7px; color: var(--muted); font-size: 15.5px; font-weight: 550; }
+.nav a .i { flex: none; }
+@media (max-width: 520px) { .nav a .i { display: none; } }
 .nav a:hover, .nav a[aria-current] { color: var(--ink); }
 .head-cta { margin-left: 4px; }
 @media (max-width: 720px) {
@@ -398,6 +400,9 @@ ul, ol { margin: 0; padding: 0; }
 .foot-grid ul { list-style: none; display: grid; gap: 9px; }
 .foot-grid a { color: var(--text); display: inline-flex; align-items: center; gap: 9px; }
 .foot-grid a .i { flex: none; color: var(--accent); }
+.foot-grid > div { min-width: 0; }
+.foot-grid a { max-width: 100%; }
+.foot-grid a span { min-width: 0; overflow-wrap: anywhere; }
 .foot-grid a:hover { color: var(--accent); }
 .foot-about p { margin-top: 14px; color: var(--muted); max-width: 320px; line-height: 1.6; }
 .foot-base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
