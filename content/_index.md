@@ -4,7 +4,6 @@ seoTitle: "NSFW Filter: block NSFW images in Chrome with on-device AI"
 description: "Free, open source extension that blurs explicit images on any website. An 11 MB AI model checks each image on your device, so nothing you browse is uploaded."
 
 hero:
-  eyebrow: "Free for Chrome, Edge, Brave and Opera"
   title: "Block NSFW images <em>before you see them</em>"
   lede: "NSFW Filter checks every image on the page with an AI model that runs on your own device, and blurs the explicit ones. Nothing you browse is uploaded, and there's nothing to set up."
   image: "images/hero-popup.png"

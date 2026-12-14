@@ -111,6 +111,8 @@ ul, ol { margin: 0; padding: 0; }
 .hero .lede { margin-top: 22px; font-size: 20px; line-height: 1.55; color: var(--muted); max-width: 540px; }
 .hero-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 32px; }
 .hero-note { margin-top: 14px; font-size: 14.5px; color: var(--muted); }
+.other-browsers .logos { display: inline-flex; gap: 6px; }
+.b-microsoftedge { color: #0078d7; } .b-brave { color: #fb542b; } .b-opera { color: #ff1b2d; } .b-vivaldi { color: #ef3939; }
 .desk-note { display: none; margin-top: 14px; font-size: 14px; color: var(--muted); }
 @media (max-width: 760px) and (pointer: coarse) { .desk-note { display: block; } }
 .proof { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 30px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 15px; color: var(--muted); }
