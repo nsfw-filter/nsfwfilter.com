@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explicit Image Classifier demo</title>
+<meta name="description" content="NSFW image detection that runs in your browser. explicit-image-classifier checks your images with TensorFlow.js, so nothing is uploaded.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234f46e5' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <a class="brand" href="https://nsfwfilter.com" target="_blank" rel="noopener">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:var(--accent)"><path d="M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z"/></svg>
+    <span><b>NSFW</b> Filter</span>
+  </a>
+  <h1>Explicit image classifier</h1>
+  <p class="dek">Check your own images with the model the NSFW Filter extension runs. It runs in this tab, so your images aren't uploaded.</p>
+
+  <section class="demo" id="demo" aria-label="Model demo"
+    data-tf="./tf.js" data-wasm="./"
+    data-model="https://huggingface.co/pottekkat/explicit-image-classifier/resolve/main/tfjs/model.json">
+    <label class="demo-drop" for="demo-file">
+      <input id="demo-file" class="sr-only" type="file" accept="image/*" multiple>
+      <svg class="i" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10l-3.1-3.1a2 2 0 0 0-2.814.014L6 21"/><path d="m14 19.5 3-3 3 3"/><path d="M17 22v-5.5"/><circle cx="9" cy="9" r="2"/></svg>
+      <b>Choose images to check</b>
+      <span>or drop them here, or paste one. They stay on this device.</span>
+    </label>
+    <div class="demo-bar">
+      <label class="demo-strict" for="demo-strict">
+        <span class="demo-strict-head"><b>Filter strictness</b><output id="demo-strict-out" for="demo-strict">55, the default</output></span>
+        <input id="demo-strict" type="range" min="1" max="100" value="55" aria-describedby="demo-strict-note">
+        <span class="demo-strict-ends" aria-hidden="true"><span>Lenient</span><span>Strict</span></span>
+      </label>
+      <p id="demo-strict-note" class="demo-note">Same slider as the extension. It moves the block threshold, so the verdicts below update without checking again.</p>
+    </div>
+    <p class="demo-status" id="demo-status" role="status" aria-live="polite">The model (11 MB) downloads when you pick your first image.</p>
+    <div class="demo-progress" id="demo-progress" hidden><i></i></div>
+    <ul class="demo-list" id="demo-list" aria-label="Checked images"></ul>
+    <button class="btn demo-clear" id="demo-clear" type="button" hidden>Clear images</button>
+  </section>
+
+  <div class="notes">
+    <h2>What the numbers mean</h2>
+    <p>The model gives each image one score, the log-odds that it's explicit. An image is blocked when the score reaches the threshold set by the slider: +4 at Lenient, −3 at the default and −8 at Strict. At the default it blocks 96.4% of explicit photos and 0.6% of safe ones, measured on 18,242 held-out images. <a href="https://nsfwfilter.com/model/#thresholds" target="_blank" rel="noopener">Full results</a>.</p>
+    <h2>What it checks</h2>
+    <p>Nudity and sex, in photos and in drawings or anime. Swimwear and lingerie mostly pass at the default and get caught toward Strict. It doesn't look for violence or gore. Only the first frame of an animation is checked here.</p>
+    <h2>Use it</h2>
+    <p>Weights are in this <a href="https://huggingface.co/pottekkat/explicit-image-classifier" target="_blank" rel="noopener">model repo</a> in TensorFlow.js, ONNX and PyTorch formats, free for personal use and research under the PolyForm Noncommercial License 1.0.0. Products and services can get a <a href="https://nsfwfilter.com/licensing/" target="_blank" rel="noopener">commercial license</a>. To filter every image you browse, install the free <a href="https://nsfwfilter.com" target="_blank" rel="noopener">NSFW Filter extension</a>.</p>
+  </div>
+</main>
+<template id="demo-item">
+  <li class="demo-item is-checking">
+    <div class="demo-thumb"><img alt=""></div>
+    <div class="demo-meta">
+      <span class="demo-verdict">Checking</span>
+      <span class="demo-prob"></span>
+      <span class="demo-detail"></span>
+      <button class="demo-reveal" type="button" hidden>Show image</button>
+    </div>
+  </li>
+</template>
+<script type="module" src="demo.js"></script>
+</body>
+</html>
