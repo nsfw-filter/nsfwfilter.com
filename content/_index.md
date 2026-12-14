@@ -22,7 +22,7 @@ stats:
   - icon: "hard-drive"
     value: "11 MB"
     label: "model, bundled in the extension"
-stats_note: "Measured at the default strictness on 18,242 held-out images, including 7,951 photos. [See the full results](/news/v3.2.0/)."
+stats_note: "Measured at the default strictness on 18,242 held-out images, including 7,951 photos. [See the full results →](/news/v3.2.0/)"
 
 steps:
   - icon: "download"

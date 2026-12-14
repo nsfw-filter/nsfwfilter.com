@@ -23,12 +23,14 @@
 <section class="section-tight" aria-labelledby="accuracy">
   <div class="wrap">
     <h2 id="accuracy" class="sr-only">Accuracy</h2>
+    <div class="stats-card">
     <div class="stats">
       {{- range .Params.stats }}
       <div class="stat"><span class="ic">{{ partial "icon.html" (dict "name" .icon "size" 20) }}</span><b>{{ .value }}</b><span>{{ .label }}</span></div>
       {{- end }}
     </div>
-    <p class="stats-note">{{ .Params.stats_note | markdownify }}</p>
+    <p class="stats-note">{{ partial "icon.html" (dict "name" "gauge" "size" 16) }}<span>{{ .Params.stats_note | markdownify }}</span></p>
+    </div>
   </div>
 </section>
 
