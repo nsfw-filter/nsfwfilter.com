@@ -26,6 +26,7 @@ domain = "nsfwfilter.com"
 [site_verification]
 google = "k6EJof_ws51zkjlCaD8aUSzTkY7aUj3US_9h4krEZCQ"
 bing = ""
+saashub = "eg5m3t46mbpv"
 
 # Organization sameAs in JSON-LD.
 [[social]]
