@@ -168,7 +168,6 @@
     <div class="actions center">{{ partial "btn.html" (dict "href" (printf "%s/reviews" $p.store) "label" "Read the reviews" "icon" "star") }}</div>
     {{- with .Params.press }}
     <div class="press">
-      <p class="press-label">Featured at launch, 2020</p>
       <ul class="press-list">
         {{- range . }}
         <li><a href="{{ .url }}" rel="noopener" style="--brand: {{ .color }}">{{ partial "brand-icon.html" (dict "name" .brand "size" 22) }}<span><strong>{{ .name }}</strong>{{ .note }}</span></a></li>
