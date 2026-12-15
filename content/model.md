@@ -31,7 +31,7 @@ We trained it for [NSFW Filter](https://github.com/nsfw-filter/nsfw-filter), and
 | Input | 384 x 384 RGB |
 | Output | One logit `z`, higher means more likely explicit |
 | Formats | PyTorch (timm) and ONNX at 22 MB in fp32, TensorFlow.js at 11 MB in fp16 |
-| Speed | 28 ms per image on one CPU thread, 15 ms on four (ONNX Runtime 1.32, Apple M5 Pro) |
+| Speed | 29.5 ms per image on one CPU thread, 15.7 ms on four (ONNX Runtime 1.32, Apple M5 Pro) |
 | Version | v4b, December 2026 |
 
 ## What counts as explicit
@@ -141,7 +141,7 @@ Only with a paid license. The PolyForm Noncommercial License 1.0.0 covers person
 
 ### Does it need a GPU?
 
-No. It takes 28 ms per image on one CPU thread and 15 ms on four (ONNX Runtime, Apple M5 Pro). NSFW Filter runs it on the GPU through WebGL and falls back to WebAssembly on the CPU.
+No. It takes 29.5 ms per image on one CPU thread and 15.7 ms on four (ONNX Runtime, Apple M5 Pro). NSFW Filter runs it on the GPU through WebGL and falls back to WebAssembly on the CPU.
 
 ### Does it detect violence, gore or illegal content?
 
