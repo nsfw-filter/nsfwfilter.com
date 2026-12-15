@@ -29,6 +29,6 @@ The model, preprocessing and thresholds match the [NSFW Filter extension](/news/
 
 ## Use it in your own app
 
-The weights are on [Hugging Face](https://huggingface.co/pottekkat/explicit-image-classifier) in TensorFlow.js, ONNX and PyTorch formats. They're free for personal use and research under the PolyForm Noncommercial License 1.0.0. The [model page](/model/#use-it-with-tensorflowjs) has the code this demo runs. Products and services need a [commercial license](/licensing/).
+The weights are on [Hugging Face](https://huggingface.co/pottekkat/explicit-image-classifier) in TensorFlow.js, ONNX and PyTorch formats. They're free for personal use and research under the PolyForm Noncommercial License 1.0.0. The [model page](/model/#use-it-with-tensorflowjs) has the code this demo runs. A [commercial version](/licensing/) is in training.
 
 {{< chrome-cta >}}

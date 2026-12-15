@@ -43,7 +43,7 @@ Every image blocker says it runs locally and keeps your browsing private. When t
 
 NSFW Filter's code is [on GitHub](https://github.com/nsfw-filter/nsfw-filter) under GPL-3.0. Anyone can read what it does with the images it sees: it classifies them in your browser and does nothing else with them. HaramBlur is open source too and also runs on your device. If it suits you better, use it.
 
-The model is a separate piece. [explicit-image-classifier](/model/) is an 11 MB Vision Transformer we trained for the extension. Its weights are on Hugging Face under the PolyForm Noncommercial License, free for personal use and research. That isn't an open source license, because commercial use needs a paid one. This doesn't affect you if you only use the extension. The extension is free, and the model ships inside it.
+The model is a separate piece. [explicit-image-classifier](/model/) is an 11 MB Vision Transformer we trained for the extension. Its weights are on Hugging Face under the PolyForm Noncommercial License, free for personal use and research. That isn't an open source license, because it doesn't allow commercial use. A commercial version is in training. This doesn't affect you if you only use the extension. The extension is free, and the model ships inside it.
 
 ## Accuracy and features
 

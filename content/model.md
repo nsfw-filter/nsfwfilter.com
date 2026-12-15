@@ -2,7 +2,7 @@
 title: "The NSFW Filter model"
 seoTitle: "NSFW filter model: an 11 MB on-device image classifier"
 breadcrumb: "Model"
-subtitle: "explicit-image-classifier is an 11 MB NSFW image classifier that runs in the browser. Free for personal use and research. Commercial use needs a license."
+subtitle: "explicit-image-classifier is an 11 MB NSFW image classifier that runs in the browser. Free for personal use and research. A commercial version is in training."
 description: "The NSFW detection model inside NSFW Filter: 11 MB, for TensorFlow.js, ONNX and PyTorch. Free for personal use and research."
 type: "page"
 toc: true
@@ -125,7 +125,7 @@ The full recipe is on the model card.
 
 The weights are under the [PolyForm Noncommercial License 1.0.0](https://huggingface.co/pottekkat/explicit-image-classifier/blob/main/LICENSE). Personal use, noncommercial research, charities, schools and public bodies use them for free.
 
-Commercial use needs a paid license. See [Licensing](/licensing/), or email [contact@nsfwfilter.com](mailto:contact@nsfwfilter.com) with what you're building and roughly how many images you'll check.
+A commercial version is in training. See [Licensing](/licensing/), or email [contact@nsfwfilter.com](mailto:contact@nsfwfilter.com) with what you're building and roughly how many images you'll check.
 
 The base model, Marqo/nsfw-image-detection-384, is Apache-2.0. NSFW Filter's own code is GPL-3.0.
 
@@ -137,7 +137,7 @@ No. NSFWJS returns five class probabilities (Drawing, Hentai, Neutral, Porn, Sex
 
 ### Can I use explicit-image-classifier in a commercial product?
 
-Only with a paid license. The PolyForm Noncommercial License 1.0.0 covers personal use, noncommercial research, charities, schools and public bodies. For anything else, email contact@nsfwfilter.com with what you're building and roughly how many images you'll check.
+Not this version. The PolyForm Noncommercial License 1.0.0 covers personal use, noncommercial research, charities, schools and public bodies. A commercial version is in training. To hear when it's ready, email contact@nsfwfilter.com with what you're building and roughly how many images you'll check.
 
 ### Does it need a GPU?
 
