@@ -11,18 +11,18 @@ hero:
 
 stats:
   - icon: "shield-check"
-    value: "96.4%"
-    label: "of explicit photos blocked"
+    bench: "explicit_web"
+    label: "of explicit web images blocked"
   - icon: "check"
-    value: "0.6%"
-    label: "of safe photos blocked by mistake"
+    bench: "safe_web"
+    label: "of safe web images blocked by mistake"
   - icon: "sparkles"
-    value: "3.7%"
-    label: "of safe anime and drawings blocked by mistake"
+    bench: "general_drawings"
+    label: "of general drawings blocked by mistake"
   - icon: "hard-drive"
     value: "11 MB"
     label: "model, inside the extension"
-stats_note: "Measured at the default strictness on 18,242 test images (7,951 photos). [Full results](/news/v3.2.0/)"
+stats_note: "On our development set. [How we measured](/model/#accuracy)"
 
 steps:
   - icon: "download"

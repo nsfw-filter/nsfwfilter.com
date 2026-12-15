@@ -47,7 +47,7 @@ The model is a separate piece. [explicit-image-classifier](/model/) is an 11 MB 
 
 ## Accuracy and features
 
-NSFW Filter catches explicit images on any site, including ones no blocklist lists. At the default strictness, v3.2.0 blocks 96.4% of explicit photos and 0.6% of safe ones in a test set of 7,951 random web photos. On drawings from Danbooru, it blocks 97.6% of explicit ones and 3.7% of safe ones. The [v3.2.0 post](/news/v3.2.0/) has the full numbers.
+NSFW Filter catches explicit images on any site, including ones no blocklist lists. On our [benchmark](/model/#accuracy), the default strictness blocked {{< bench "explicit_web" >}} of explicit web images and {{< bench "safe_web" >}} of safe ones. On drawings it blocked {{< bench "explicit_drawings" >}} of explicit ones and {{< bench "general_drawings" >}} of general ones. {{< bench "caveat" >}}
 
 The default blocks nudity and sex. Lingerie and swimwear mostly get through. To catch those too, move **Filter strictness** toward Strict.
 

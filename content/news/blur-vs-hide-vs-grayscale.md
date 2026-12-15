@@ -38,16 +38,16 @@ To show a safe image that got an effect, right-click it and pick **Unhide this (
 
 The effect sets what a blocked image looks like. **Filter strictness** sets which images are blocked.
 
-It's a slider from Lenient to Strict, numbered 1 to 100, and the default is 55. At 55 it blocks nudity and sex and lets most lingerie and swimwear through. On our test images, the default blocked:
+It's a slider from Lenient to Strict, numbered 1 to 100, and the default is 55. At 55 it blocks nudity and sex and lets most lingerie and swimwear through. On our [benchmark](/model/#accuracy), the default blocked:
 
 | At 55 | Blocked |
 |---|---|
-| Explicit photos | 96.4% |
-| Safe photos | 0.6% |
-| Explicit drawings | 97.6% |
-| Safe drawings | 3.7% |
+| Explicit web images | {{< bench "explicit_web" >}} |
+| Safe web images | {{< bench "safe_web" >}} |
+| Explicit drawings | {{< bench "explicit_drawings" >}} |
+| General drawings | {{< bench "general_drawings" >}} |
 
-The photos are 7,951 random web images. The drawings come from Danbooru. The [v3.2.0 post](/news/v3.2.0/) has the rest.
+{{< bench "caveat" >}}
 
 Moving toward Strict catches more borderline images, like lingerie and swimwear. It also blocks more safe ones by mistake: a beach photo, a fitness post, an art reference. Moving toward Lenient does the opposite. Start at 55 and adjust if you see too much or too little.
 

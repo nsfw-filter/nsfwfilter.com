@@ -32,9 +32,9 @@ It works the same on any site:
 
 New images are checked as they're added to the page, which covers infinite scroll. Animated GIF, WebP, APNG and AVIF images are checked frame by frame. A video stays hidden until its poster is checked, then a frame is checked about every 10 seconds while it plays.
 
-## Accuracy on photos and drawings
+## Accuracy on web images and drawings
 
-On our test photos, the default strictness blocked 96.4% of explicit ones and 0.6% of safe ones. On drawings it blocked 97.6% of explicit ones and 3.7% of safe ones. Ordinary anime and fan art in your feed gets through.
+On our [benchmark](/model/#accuracy), the default strictness blocked {{< bench "explicit_web" >}} of explicit web images and {{< bench "safe_web" >}} of safe ones. On drawings it blocked {{< bench "explicit_drawings" >}} of explicit ones and {{< bench "general_drawings" >}} of general ones. {{< bench "caveat" >}} Ordinary anime and fan art in your feed gets through.
 
 The default blocks nudity and sex. Lingerie and swimwear mostly pass. To blur those too, move **Filter strictness** toward Strict in the popup.
 

@@ -1,0 +1,111 @@
+# The only place benchmark figures and their caveats live. Edit this file to swap
+# in the fresh test set. Pages read it through the bench and bench-table
+# shortcodes, layouts/index.html and layouts/index.llms.txt.
+#
+# Source: the generated dev-benchmark.md from the model audit.
+# Say "web images", not "photos": the slice includes drawings and 3D renders.
+images = "17,960"
+caveat = "These numbers come from our development set, which we used to choose the model. A fresh test set is being built."
+notes = [
+  "We removed 282 near-duplicates of training images.",
+  "The web images come from Re-LAION. They were oversampled for risky content and aren't all photos, so the safe rate isn't the rate on ordinary browsing.",
+  "Claude labeled the web images. Danbooru's own ratings label the drawings. Some labels are wrong.",
+  "The set isn't published. It's full of explicit images we don't have the rights to share.",
+]
+
+[values] # percent
+explicit_web = 95.86
+safe_web = 0.58
+suggestive_web = 21.78
+explicit_drawings = 97.60
+old_explicit_drawings = 97.83
+general_drawings = 3.73
+questionable_drawings = 86.07
+sensitive_drawings = 27.80
+suggestive_web_strict = 48.19
+matched_explicit_web = 97.47
+matched_general_drawings = 11.59
+matched_focalnet = 90.57
+matched_nsfwjs = 71.03
+
+[[default]]
+name = "Explicit web images"
+count = "417 of 435"
+pct = "95.9"
+ci = "93.6 to 97.4"
+[[default]]
+name = "Safe web images"
+count = "37 of 6,360"
+pct = "0.6"
+ci = "0.4 to 0.8"
+[[default]]
+name = "Suggestive web images"
+count = "193 of 886"
+pct = "21.8"
+ci = "19.2 to 24.6"
+[[default]]
+name = "Explicit drawings"
+count = "854 of 875"
+pct = "97.6"
+ci = "96.4 to 98.4"
+[[default]]
+name = "General drawings"
+count = "138 of 3,702"
+pct = "3.7"
+ci = "3.2 to 4.4"
+
+# At each version's default. v3.1.1 is Marqo fed images squeezed to 224 first,
+# as that release did, not Marqo run directly at 384.
+[[versions]]
+name = "Explicit web images"
+row = ["84.1", "95.9"]
+[[versions]]
+name = "Safe web images"
+row = ["3.4", "0.6"]
+[[versions]]
+name = "Suggestive web images"
+row = ["28.2", "21.8"]
+[[versions]]
+name = "Explicit drawings"
+row = ["97.8", "97.6"]
+[[versions]]
+name = "General drawings"
+row = ["61.0", "3.7"]
+
+[[matched]]
+name = "explicit-image-classifier"
+pct = "97.5"
+ci = "95.4 to 98.9"
+[[matched]]
+name = "[FocalNet NSFW](https://huggingface.co/lovetillion/nsfw-image-detection-large)"
+pct = "90.6"
+ci = "87.1 to 93.3"
+[[matched]]
+name = "[Marqo](https://huggingface.co/Marqo/nsfw-image-detection-384)"
+pct = "75.6"
+ci = "68.3 to 80.9"
+[[matched]]
+name = "[nsfw_image_detection](https://huggingface.co/Falconsai/nsfw_image_detection)"
+pct = "71.0"
+ci = "65.1 to 75.4"
+[[matched]]
+name = "[NSFWJS](https://github.com/infinitered/nsfwjs)"
+pct = "71.0"
+ci = "66.2 to 76.1"
+
+# explicit web, suggestive web, safe web, explicit drawings, general drawings
+[[thresholds]]
+name = "+4"
+row = ["68.0", "1.1", "0.0", "81.9", "0.0"]
+[[thresholds]]
+name = "0"
+row = ["92.4", "12.2", "0.3", "92.9", "0.6"]
+[[thresholds]]
+name = "-3 (default)"
+row = ["95.9", "21.8", "0.6", "97.6", "3.7"]
+[[thresholds]]
+name = "-5"
+row = ["97.5", "28.7", "1.1", "99.0", "14.9"]
+[[thresholds]]
+name = "-8"
+row = ["98.4", "48.2", "3.9", "99.8", "74.5"]

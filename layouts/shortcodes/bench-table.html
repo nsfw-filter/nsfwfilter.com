@@ -1,0 +1,27 @@
+{{- /* Call with percent delimiters: this outputs Markdown. */ -}}
+{{- $b := site.Data.benchmark -}}
+{{- $t := .Get 0 -}}
+{{- if eq $t "default" -}}
+| Images | Blocked | Percent | 95% interval |
+|---|---|---|---|
+{{ range $b.default }}| {{ .name }} | {{ .count }} | {{ .pct }} | {{ .ci }} |
+{{ end }}
+{{- else if eq $t "versions" -}}
+| Images | v3.1.1 | v3.2.0 |
+|---|---|---|
+{{ range $b.versions }}| {{ .name }} | {{ delimit .row " | " }} |
+{{ end }}
+{{- else if eq $t "matched" -}}
+| Model | Explicit web images blocked (%) | 95% interval |
+|---|---|---|
+{{ range $b.matched }}| {{ .name | safeHTML }} | {{ .pct }} | {{ .ci }} |
+{{ end }}
+{{- else if eq $t "thresholds" -}}
+| Threshold | Explicit web | Suggestive web | Safe web | Explicit drawings | General drawings |
+|---|---|---|---|---|---|
+{{ range $b.thresholds }}| {{ .name | safeHTML }} | {{ delimit .row " | " }} |
+{{ end }}
+{{- else if eq $t "notes" -}}
+{{ range $b.notes }}- {{ . | safeHTML }}
+{{ end }}
+{{- else }}{{ errorf "bench-table: unknown table %q" $t }}{{ end -}}

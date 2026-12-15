@@ -18,12 +18,12 @@ explicit-image-classifier is a 5.6M-parameter Vision Transformer. It flags sexua
 
 | Spec | explicit-image-classifier |
 |---|---|
-| Explicit photos caught at 1% false positives | 97.8% (NSFWJS: 72.3%) |
+| Explicit web images blocked at about 1% false positives | {{< bench "matched_explicit_web" >}} (NSFWJS: {{< bench "matched_nsfwjs" >}}) on our [benchmark](/model/#accuracy) |
 | Formats | TensorFlow.js (11 MB, fp16), ONNX and PyTorch (22 MB, fp32) |
 | Input | 384 × 384 RGB image |
 | CPU time per image | 28 ms on 1 thread, 15 ms on 4 |
 
-Full accuracy results, thresholds and code are on [the model page](/model/).
+{{< bench "caveat" >}} Full accuracy results, thresholds and code are on [the model page](/model/).
 
 ## Noncommercial or commercial
 

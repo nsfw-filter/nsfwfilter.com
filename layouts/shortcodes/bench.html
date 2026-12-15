@@ -1,0 +1,2 @@
+{{- $k := .Get 0 -}}
+{{- if in (slice "caveat" "images") $k }}{{ index site.Data.benchmark $k }}{{ else }}{{ partial "bench.html" $k }}{{ end -}}

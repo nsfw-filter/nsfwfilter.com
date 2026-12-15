@@ -27,7 +27,7 @@
     <div class="stats-card">
     <div class="stats">
       {{- range .Params.stats }}
-      <div class="stat"><span class="ic">{{ partial "icon.html" (dict "name" .icon "size" 20) }}</span><b>{{ .value }}</b><span>{{ .label }}</span></div>
+      <div class="stat"><span class="ic">{{ partial "icon.html" (dict "name" .icon "size" 20) }}</span><b>{{ with .bench }}{{ partial "bench.html" . }}{{ else }}{{ .value }}{{ end }}</b><span>{{ .label }}</span></div>
       {{- end }}
     </div>
     <p class="stats-note">{{ partial "icon.html" (dict "name" "gauge" "size" 16) }}<span>{{ .Params.stats_note | markdownify }}</span></p>
@@ -131,8 +131,8 @@
   <div class="wrap split">
     <div class="panel" aria-label="Model summary">
       <div class="panel-title">{{ partial "icon.html" (dict "name" "cpu" "size" 16) }}pottekkat/explicit-image-classifier</div>
-      <div class="row"><span class="k">Explicit photos caught at 1% false positives</span><span class="v up">97.8%</span></div>
-      <div class="row"><span class="k">NSFWJS at the same setting</span><span class="v">72.3%</span></div>
+      <div class="row"><span class="k">Explicit web images blocked at about 1% false positives</span><span class="v up">{{ partial "bench.html" "matched_explicit_web" }}</span></div>
+      <div class="row"><span class="k">NSFWJS at the same setting</span><span class="v">{{ partial "bench.html" "matched_nsfwjs" }}</span></div>
       <div class="row"><span class="k">Size (TensorFlow.js, fp16)</span><span class="v">11 MB</span></div>
       <div class="row"><span class="k">Parameters</span><span class="v">5.6M</span></div>
       <div class="row"><span class="k">CPU time per image, 1 thread</span><span class="v">28 ms</span></div>

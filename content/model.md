@@ -11,7 +11,7 @@ og_image: "images/model/cover.jpg"
 outputs: ["HTML", "markdown"]
 ---
 
-explicit-image-classifier is the NSFW detection model inside NSFW Filter. It flags sexually explicit photos and drawings. At a 1% false positive rate it catches 97.8% of explicit photos. NSFWJS catches 72.3%.
+explicit-image-classifier is the NSFW detection model inside NSFW Filter. It flags sexually explicit photos and drawings. On our [benchmark](#accuracy), it blocks {{< bench "explicit_web" >}} of explicit web images and {{< bench "safe_web" >}} of safe ones at the default threshold. {{< bench "caveat" >}}
 
 We trained it for [NSFW Filter](https://github.com/nsfw-filter/nsfw-filter), and it's the extension's only model since [v3.2.0](/news/v3.2.0/). The weights are on [Hugging Face](https://huggingface.co/pottekkat/explicit-image-classifier). You can [try it on your own images](/demo/) in your browser.
 
@@ -42,57 +42,27 @@ Lingerie, bikinis, cleavage, covered nudity and non-explicit ecchi are suggestiv
 
 ## Accuracy
 
-We tested it and seven other open NSFW models on the same 18,242 images:
+These results come from a benchmark of {{< bench "images" >}} images. At the default threshold, the model blocked:
 
-- 7,951 random web photos from Re-LAION, labeled explicit, suggestive or safe by Claude using the definitions above
-- 10,291 Danbooru drawings, split by the site's own rating: "explicit" for explicit drawings and "general" for safe ones
+{{% bench-table "default" %}}
 
-None of these images were in the training data.
+{{% bench-table "notes" %}}
 
-Each model has a different default cutoff. To compare them, we set each one to block exactly 1% of safe photos. Percent blocked at that point:
+### Other models
 
-| Model | Size (fp32) | Explicit photos | Explicit drawings | Safe drawings |
-|---|---|---|---|---|
-| explicit-image-classifier | 22 MB | 97.8 | 99.0 | 11.8 |
-| [FocalNet NSFW](https://huggingface.co/lovetillion/nsfw-image-detection-large) | 349 MB | 90.9 | 89.5 | 0.6 |
-| [nsfw-detection-2-nano](https://huggingface.co/viddexa/nsfw-detection-2-nano) | 16 MB | 77.8 | 90.0 | 7.8 |
-| [image-safety-classifier-m](https://huggingface.co/OwenElliott/image-safety-classifier-m) | 45 MB | 77.6 | 88.5 | 6.5 |
-| [image-safety-classifier-s](https://huggingface.co/OwenElliott/image-safety-classifier-s) | 23 MB | 73.5 | 86.5 | 5.9 |
-| [NSFWJS](https://github.com/infinitered/nsfwjs) (MobileNetV2) | 17 MB | 72.3 | 53.5 | 0.1 |
-| [nsfw_image_detection](https://huggingface.co/Falconsai/nsfw_image_detection) | 343 MB | 71.9 | 86.3 | 4.6 |
-| [vit-base-nsfw-detector](https://huggingface.co/AdamCodd/vit-base-nsfw-detector) | 344 MB | 52.3 | 42.7 | 0.0 |
+Each model has a different default cutoff. To compare them, we adjusted each threshold on the same benchmark to block about 1% of safe web images:
 
-It catches the most explicit photos and drawings. It also blocks the most safe drawings: 11.8% at this cutoff.
+{{% bench-table "matched" %}}
 
-At each model's own default the numbers shift. Ours blocks at `z` of -3 or higher. Percent blocked:
-
-| Model | Explicit photos | Explicit drawings | Safe photos | Safe drawings |
-|---|---|---|---|---|
-| explicit-image-classifier | 96.4 | 97.6 | 0.6 | 3.7 |
-| FocalNet NSFW | 92.7 | 91.4 | 1.6 | 1.0 |
-| NSFWJS | 88.1 | 77.1 | 5.2 | 1.3 |
-
-The other models' defaults are on the [Hugging Face model card](https://huggingface.co/pottekkat/explicit-image-classifier).
-
-Caveats:
-
-- The set has 505 explicit photos, 6,518 safe photos, 876 explicit drawings and 3,706 safe drawings. With 505 explicit photos, 96.4% is give or take 1.6 points.
-- We used the same set to pick this checkpoint and confirm the default threshold. This model's numbers may be slightly optimistic.
-- FocalNet NSFW was part of the teacher during training, so that comparison isn't fully independent.
-- Claude labeled the photos, not people, so some labels are wrong.
-- The set isn't published. It's full of explicit images we don't have the rights to share.
+At that setting, explicit-image-classifier also blocked {{< bench "matched_general_drawings" >}} of general drawings. FocalNet NSFW was part of the teacher during training, so that comparison isn't independent.
 
 ## Thresholds
 
 Block an image when `z` is at or above your threshold. NSFW Filter's default is -3 (a probability of about 0.05). Its strictness slider runs from +4 to -8. Percent blocked at each threshold:
 
-| Threshold | Explicit photos | Suggestive photos | Safe photos | Explicit drawings | Safe drawings |
-|---|---|---|---|---|---|
-| +4 | 69.5 | 1.2 | 0.0 | 82.0 | 0.0 |
-| 0 | 93.5 | 12.8 | 0.2 | 92.9 | 0.6 |
-| -3 (default) | 96.4 | 22.7 | 0.6 | 97.6 | 3.7 |
-| -5 | 97.8 | 29.8 | 1.1 | 99.0 | 14.9 |
-| -8 | 98.6 | 49.1 | 3.9 | 99.8 | 74.4 |
+{{% bench-table "thresholds" %}}
+
+These come from the same [benchmark](#accuracy).
 
 ## Use it with TensorFlow.js
 
@@ -132,7 +102,7 @@ Don't use it for:
 - violence, gore or anything else that isn't sexual.
 - banning accounts or removing content without a person reviewing it.
 
-It sees the whole image shrunk to 384 x 384. A small explicit area in a large image can be missed. It's also stricter on borderline drawings than on suggestive photos. At the default it blocks 85.9% of Danbooru drawings rated "questionable" and 27.8% of those rated "sensitive". It blocks 22.7% of suggestive photos.
+It sees the whole image shrunk to 384 x 384. A small explicit area in a large image can be missed. It's also stricter on borderline drawings than on suggestive web images. At the default it blocks {{< bench "questionable_drawings" >}} of Danbooru drawings rated "questionable" and {{< bench "sensitive_drawings" >}} of those rated "sensitive". It blocks {{< bench "suggestive_web" >}} of suggestive web images.
 
 ## How it was trained
 
@@ -142,7 +112,7 @@ The training set had 678,716 images:
 
 | Source | Images |
 |---|---|
-| Re-LAION web photos | 358,959 |
+| Re-LAION web images | 358,959 |
 | Danbooru drawings | 116,984 |
 | COCO | 104,275 |
 | CC3M | 57,625 |

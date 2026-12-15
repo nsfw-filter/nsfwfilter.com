@@ -1,0 +1,4 @@
+{{- /* One accuracy figure from data/benchmark.toml, to one decimal. */ -}}
+{{- $v := index site.Data.benchmark.values . -}}
+{{- if eq $v nil }}{{ errorf "data/benchmark.toml has no value %q" . }}{{ end -}}
+{{- return (printf "%.1f%%" (float $v)) -}}
