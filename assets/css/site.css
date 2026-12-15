@@ -451,6 +451,7 @@ ul, ol { margin: 0; padding: 0; }
 
 /* Demo */
 .demo { max-width: var(--measure); margin: 36px auto 0; display: grid; gap: 20px; }
+.demo [hidden] { display: none; }
 .demo-drop { display: grid; justify-items: center; gap: 8px; padding: 40px 24px; border: 2px dashed var(--line); border-radius: var(--radius); background: var(--surface); text-align: center; cursor: pointer; transition: border-color .15s, background .15s; }
 .demo-drop .i { color: var(--accent); }
 .demo-drop b { font-size: 19px; color: var(--ink); }

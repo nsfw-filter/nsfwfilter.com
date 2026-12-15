@@ -1,54 +1,177 @@
 <!doctype html>
+<!-- push.py fills the {{...}} slots: icons from the site, figures from data/benchmark.toml. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Explicit Image Classifier demo</title>
-<meta name="description" content="NSFW image detection that runs in your browser. explicit-image-classifier checks your images with TensorFlow.js, so nothing is uploaded.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234f46e5' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z'/%3E%3C/svg%3E">
+<meta name="description" content="Try an 11 MB NSFW image detection model on your own images. It runs in your browser, and your images aren't uploaded.">
+<link rel="icon" href="favicon.svg">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="logo" href="https://nsfwfilter.com" target="_blank" rel="noopener" aria-label="NSFW Filter website">{{icon:funnel:24}}<span><b>NSFW</b> Filter</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="https://nsfwfilter.com/model/" target="_blank" rel="noopener">{{icon:cpu:17}}Model</a>
+      <a class="hide-sm" href="https://github.com/nsfw-filter/nsfw-filter" target="_blank" rel="noopener">{{brand:github:16}}GitHub</a>
+    </nav>
+    <a class="btn btn-primary btn-sm head-cta" href="https://chromewebstore.google.com/detail/nsfw-filter/kmgagnlkckiamnenbpigfaljmanlbbhh" target="_blank" rel="noopener">{{brand:chrome:17}}<span>Add<span class="long"> to Chrome</span></span></a>
+  </div>
+</header>
 <main>
-  <a class="brand" href="https://nsfwfilter.com" target="_blank" rel="noopener">
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:var(--accent)"><path d="M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z"/></svg>
-    <span><b>NSFW</b> Filter</span>
-  </a>
-  <h1>Explicit image classifier</h1>
-  <p class="dek">Check your own images with the model the NSFW Filter extension runs. It runs in this tab, so your images aren't uploaded.</p>
+  <section class="space-hero">
+    <div class="wrap space-grid">
+      <div class="space-intro">
+        <h1>Check images for explicit content</h1>
+        <p class="lede">Our 11 MB model, explicit-image-classifier, runs inside NSFW Filter. Here it runs in this tab, and your images aren't uploaded.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="https://huggingface.co/pottekkat/explicit-image-classifier" target="_blank" rel="noopener">{{icon:download:18}}Get the weights</a>
+          <a class="btn btn-ghost" href="#code">{{icon:code:18}}See the code</a>
+        </div>
+        <p class="hero-note">Free for personal use and research. A commercial version is in training.</p>
+      </div>
 
-  <section class="demo" id="demo" aria-label="Model demo"
-    data-tf="./tf.js" data-wasm="./"
-    data-model="https://huggingface.co/pottekkat/explicit-image-classifier/resolve/main/tfjs/model.json">
-    <label class="demo-drop" for="demo-file">
-      <input id="demo-file" class="sr-only" type="file" accept="image/*" multiple>
-      <svg class="i" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10l-3.1-3.1a2 2 0 0 0-2.814.014L6 21"/><path d="m14 19.5 3-3 3 3"/><path d="M17 22v-5.5"/><circle cx="9" cy="9" r="2"/></svg>
-      <b>Choose images to check</b>
-      <span>or drop them here, or paste one. They stay on this device.</span>
-    </label>
-    <div class="demo-bar">
-      <label class="demo-strict" for="demo-strict">
-        <span class="demo-strict-head"><b>Filter strictness</b><output id="demo-strict-out" for="demo-strict">55, the default</output></span>
-        <input id="demo-strict" type="range" min="1" max="100" value="55" aria-describedby="demo-strict-note">
-        <span class="demo-strict-ends" aria-hidden="true"><span>Lenient</span><span>Strict</span></span>
-      </label>
-      <p id="demo-strict-note" class="demo-note">Same slider as the extension. It moves the block threshold, so the verdicts below update without checking again.</p>
+      <section class="demo" id="demo" aria-label="Model demo" data-preload
+        data-tf="./tf.js" data-wasm="./"
+        data-model="https://huggingface.co/pottekkat/explicit-image-classifier/resolve/main/tfjs/model.json">
+        <label class="demo-drop" for="demo-file">
+          <input id="demo-file" class="sr-only" type="file" accept="image/*" multiple>
+          {{icon:image-up:28}}
+          <b>Choose images to check</b>
+          <span>Or drop or paste them here.</span>
+        </label>
+        <div class="samples">
+          <p id="samples-label">Or pick a safe sample</p>
+          <div class="samples-row" role="group" aria-labelledby="samples-label">
+            <button type="button" data-demo-sample><img src="samples/cat.jpg" alt="Tabby cat"></button>
+            <button type="button" data-demo-sample><img src="samples/wave.jpg" alt="Woodblock print of a wave"></button>
+            <button type="button" data-demo-sample><img src="samples/painting.jpg" alt="Girl with a Pearl Earring"></button>
+            <button type="button" data-demo-sample><img src="samples/ramen.jpg" alt="Bowl of ramen"></button>
+            <button type="button" data-demo-sample><img src="samples/lake.jpg" alt="Mountain lake"></button>
+            <button type="button" data-demo-sample><img src="samples/peaches.jpg" alt="Bowl of peaches"></button>
+          </div>
+        </div>
+        <p class="demo-status" id="demo-status" role="status" aria-live="polite">The model is an 11 MB download.</p>
+        <div class="demo-progress" id="demo-progress" hidden><i></i></div>
+        <ul class="demo-list" id="demo-list" aria-label="Checked images"></ul>
+        <button class="btn btn-ghost btn-sm demo-clear" id="demo-clear" type="button" hidden>{{icon:trash-2:16}}Clear images</button>
+        <div class="demo-bar">
+          <label class="demo-strict" for="demo-strict">
+            <span class="demo-strict-head"><b>Filter strictness</b><output id="demo-strict-out" for="demo-strict">55, the default</output></span>
+            <input id="demo-strict" type="range" min="1" max="100" value="55" aria-describedby="demo-strict-note">
+            <span class="demo-strict-ends" aria-hidden="true"><span>Lenient</span><span>Strict</span></span>
+          </label>
+          <p id="demo-strict-note" class="demo-note">Same slider as the extension. Moving it updates the verdicts without checking again.</p>
+        </div>
+      </section>
     </div>
-    <p class="demo-status" id="demo-status" role="status" aria-live="polite">The model (11 MB) downloads when you pick your first image.</p>
-    <div class="demo-progress" id="demo-progress" hidden><i></i></div>
-    <ul class="demo-list" id="demo-list" aria-label="Checked images"></ul>
-    <button class="btn demo-clear" id="demo-clear" type="button" hidden>Clear images</button>
   </section>
 
-  <div class="notes">
-    <h2>What the numbers mean</h2>
-    <p>The model gives each image one score, the log-odds that it's explicit. An image is blocked when the score reaches the threshold set by the slider: +4 at Lenient, −3 at the default and −8 at Strict. At the default it blocks 96.4% of explicit photos and 0.6% of safe ones, measured on 18,242 held-out images. <a href="https://nsfwfilter.com/model/#thresholds" target="_blank" rel="noopener">Full results</a>.</p>
-    <h2>What it checks</h2>
-    <p>Nudity and sex, in photos and in drawings or anime. Swimwear and lingerie mostly pass at the default and get caught toward Strict. It doesn't look for violence or gore. Only the first frame of an animation is checked here.</p>
-    <h2>Use it</h2>
-    <p>Weights are in this <a href="https://huggingface.co/pottekkat/explicit-image-classifier" target="_blank" rel="noopener">model repo</a> in TensorFlow.js, ONNX and PyTorch formats, free for personal use and research under the PolyForm Noncommercial License 1.0.0. Products and services can get a <a href="https://nsfwfilter.com/licensing/" target="_blank" rel="noopener">commercial license</a>. To filter every image you browse, install the free <a href="https://nsfwfilter.com" target="_blank" rel="noopener">NSFW Filter extension</a>.</p>
-  </div>
+  <section class="section-tight alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Accuracy at the default strictness</h2>
+        <p>The share of each image type that the model blocks on our development benchmark.</p>
+      </div>
+      <div class="stats-card">
+        <div class="stats">
+          <div class="stat"><span class="ic">{{icon:globe:20}}</span><b>{{bench:explicit_web}}</b><span>of explicit web images</span></div>
+          <div class="stat"><span class="ic">{{icon:images:20}}</span><b>{{bench:explicit_drawings}}</b><span>of explicit drawings</span></div>
+          <div class="stat"><span class="ic">{{icon:shield-check:20}}</span><b>{{bench:safe_web}}</b><span>of safe web images</span></div>
+          <div class="stat"><span class="ic">{{icon:book-open:20}}</span><b>{{bench:general_drawings}}</b><span>of general-rated drawings</span></div>
+        </div>
+        <div class="stats-note">{{icon:info:16}}<p>These numbers come from our development set of {{bench:images}} images, which we used to choose the model and its default threshold. We removed 282 near-duplicates of training images. The web images were oversampled for risky content and aren't all photos, so the safe rate isn't the rate on ordinary browsing. Claude labeled the web images. Danbooru's ratings label the drawings. A fresh test set is being built.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Compared with other models</h2>
+        <p>We set every model to block about 1% of safe web images in the same benchmark. The table shows how many explicit web images each then blocked.</p>
+      </div>
+      <div class="prose space-wide">
+        <div class="table-wrap"><table>
+          <thead><tr><th>Model</th><th>Size (fp32)</th><th>Explicit web images blocked</th><th>95% interval (%)</th></tr></thead>
+          <tbody>
+{{bench:matched_rows}}
+          </tbody>
+        </table></div>
+        <p>At that setting our model also blocks {{bench:matched_general_drawings}} of general-rated drawings. FocalNet NSFW, nsfw_image_detection and NSFWJS block fewer. FocalNet NSFW was part of the teacher that trained our model, so that comparison isn't independent.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight alt" id="code">
+    <div class="wrap space-code">
+      <div>
+        <h2>TensorFlow.js code</h2>
+        <p>This loads the weights the demo uses. The model card has PyTorch and ONNX Runtime examples.</p>
+        <div class="code-box">
+          <button class="btn btn-sm" id="copy" type="button">{{icon:code:16}}<span>Copy code</span></button>
+          <pre tabindex="0"><code>import * as tf from "@tensorflow/tfjs";
+
+const url = "https://huggingface.co/pottekkat/" +
+  "explicit-image-classifier/resolve/main/tfjs/model.json";
+const model = await tf.loadGraphModel(url);
+
+// Draw at full size. A scaled &lt;img&gt; is read at its displayed size.
+const canvas = document.createElement("canvas");
+canvas.width = img.naturalWidth;
+canvas.height = img.naturalHeight;
+canvas.getContext("2d").drawImage(img, 0, 0);
+
+const z = tf.tidy(() =&gt; {
+  const pixels = tf.browser.fromPixels(canvas);
+  const x = tf.image.resizeBilinear(pixels, [384, 384], false, true)
+    .div(255).sub(0.5).div(0.5).expandDims(0);
+  return model.predict(x).dataSync()[0];
+});
+const blocked = z &gt;= -3; // the default strictness</code></pre>
+        </div>
+      </div>
+      <div>
+        <h2>Size and speed</h2>
+        <div class="panel">
+          <div class="row"><span class="k">TensorFlow.js</span><span class="v">11 MB, fp16</span></div>
+          <div class="row"><span class="k">ONNX and PyTorch</span><span class="v">22 MB, fp32</span></div>
+          <div class="row"><span class="k">Architecture</span><span class="v">ViT-Tiny/16</span></div>
+          <div class="row"><span class="k">Parameters</span><span class="v">5.6M</span></div>
+          <div class="row"><span class="k">Input</span><span class="v">384 x 384 RGB</span></div>
+          <div class="row"><span class="k">One CPU thread</span><span class="v">29.5 ms per image</span></div>
+          <div class="row"><span class="k">Four CPU threads</span><span class="v">15.7 ms per image</span></div>
+        </div>
+        <p class="space-fine">CPU times are the median of three ONNX Runtime 1.32 runs on an Apple M5 Pro.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="wrap space-two">
+      <div>
+        <h2>Blocked and allowed images</h2>
+        <p>The model blocks nudity and sex in photos, drawings and anime. Swimwear and lingerie mostly pass at the default. More of them get blocked toward Strict.</p>
+        <p>It doesn't check for violence or gore. This demo checks only the first frame of an animation.</p>
+      </div>
+      <div>
+        <h2>License</h2>
+        <p>The weights are free for personal use and research under the <a href="https://polyformproject.org/licenses/noncommercial/1.0.0" target="_blank" rel="noopener">PolyForm Noncommercial License 1.0.0</a>. We don't license this version for commercial use. A commercial version is in training.</p>
+        <div class="actions">
+          <a class="btn btn-ghost" href="mailto:contact@nsfwfilter.com">{{icon:mail:18}}Email us</a>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
+<footer class="space-foot">
+  <div class="wrap">
+    <span>Block NSFW images using AI</span>
+    <a href="https://nsfwfilter.com" target="_blank" rel="noopener">nsfwfilter.com</a>
+  </div>
+</footer>
 <template id="demo-item">
   <li class="demo-item is-checking">
     <div class="demo-thumb"><img alt=""></div>
@@ -56,10 +179,26 @@
       <span class="demo-verdict">Checking</span>
       <span class="demo-prob"></span>
       <span class="demo-detail"></span>
-      <button class="demo-reveal" type="button" hidden>Show image</button>
+      <button class="demo-reveal" type="button" hidden><span class="ic-show">{{icon:eye:16}}</span><span class="ic-blur">{{icon:droplet:16}}</span><span class="lbl">Show image</span></button>
     </div>
   </li>
 </template>
 <script type="module" src="demo.js"></script>
+<script type="module">
+const copy = document.getElementById("copy");
+copy.addEventListener("click", async () => {
+  const code = document.querySelector(".code-box code");
+  const label = copy.querySelector("span");
+  try {
+    await navigator.clipboard.writeText(code.textContent);
+    label.textContent = "Copied";
+  } catch {
+    // Hugging Face's frame can refuse clipboard access, so select the code instead.
+    getSelection().selectAllChildren(code);
+    label.textContent = "Code selected";
+  }
+  setTimeout(() => { label.textContent = "Copy code"; }, 2500);
+});
+</script>
 </body>
 </html>
