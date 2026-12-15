@@ -1,7 +1,7 @@
 ---
 title: "About NSFW Filter"
 seoTitle: "About NSFW Filter: history and funding"
-description: "NSFW Filter is a free browser extension, first released in 2020, that blocks explicit images on your device. Patreon sponsors and model licenses pay for it."
+description: "NSFW Filter is a free browser extension, first released in 2020, that blocks explicit images on your device. Patreon sponsors pay for it."
 subtitle: "A free browser extension that blocks explicit images on your device."
 type: "page"
 og_image: "images/og/about.jpg"
@@ -32,7 +32,7 @@ It has 4,000+ users and 1,800+ stars on GitHub.
 
 ## Funding
 
-The extension is free, with no ads or paid tier. Its code is GPL-3.0. Sponsors on [Patreon](https://www.patreon.com/nsfwfilter) and companies that [license the model](/licensing/) pay for the work. Model licenses don't change the extension. It stays free and runs on your device.
+The extension is free, with no ads or paid tier. Its code is GPL-3.0. Sponsors on [Patreon](https://www.patreon.com/nsfwfilter) pay for the work. A [commercial version](/licensing/) of the model is in training, and licenses for it will help fund the extension. They won't change the extension. It stays free and runs on your device.
 
 ## Contact
 
