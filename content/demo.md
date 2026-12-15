@@ -13,7 +13,7 @@ og_image: "images/og/demo.jpg"
 
 The model gives each image one score: the log-odds that it's explicit. The explicit probability is the same score as a percentage. An image is blocked when its log-odds reach the slider's threshold: +4 at Lenient, −3 at the default and −8 at Strict.
 
-The default sits at a probability of about 5%. At −3 the model blocks 96.4% of explicit photos and 0.6% of safe ones, measured on 18,242 held-out images. The [model page](/model/#thresholds) has the full table.
+The default sits at a probability of about 5%. At −3 the model blocks 96.4% of explicit photos and 0.6% of safe ones, measured on 18,242 test images. The [model page](/model/#thresholds) has the full table.
 
 ## What it blocks
 

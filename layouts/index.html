@@ -13,7 +13,7 @@
         {{ partial "other-browsers.html" (dict "size" "lg") }}
       </div>
       <p class="desk-note">Works in desktop browsers. Open this page on a computer to install it.</p>
-      <a class="proof" href="{{ $p.store }}/reviews"><span class="stars" aria-hidden="true">{{ range seq 5 }}<span{{ if gt . (int (math.Round (float $p.rating))) }} class="off"{{ end }}>{{ partial "icon.html" (dict "name" "star" "size" 16 "fill" true "stroke" 0) }}</span>{{ end }}</span><span><strong>{{ $p.rating }}</strong> rating from {{ $p.ratingCount }} reviews, {{ $p.users }} users</span></a>
+      <a class="proof" href="{{ $p.store }}/reviews" target="_blank" rel="noopener"><span class="stars" aria-hidden="true">{{ range seq 5 }}<span{{ if gt . (int (math.Round (float $p.rating))) }} class="off"{{ end }}>{{ partial "icon.html" (dict "name" "star" "size" 16 "fill" true "stroke" 0) }}</span>{{ end }}</span><span><strong>{{ $p.rating }}</strong> rating from {{ $p.ratingCount }} reviews, {{ $p.users }} users</span></a>
     </div>
     <div class="hero-shot">
       {{ partial "picture.html" (dict "src" $h.image "alt" $h.image_alt "widths" (slice 640 900 1280 1800) "sizes" "(max-width: 900px) calc(100vw - 32px), 600px" "eager" true) }}
@@ -140,7 +140,7 @@
     </div>
     <div class="body">
       <h2>Use the model in your app</h2>
-      <p>The extension's model is on Hugging Face in TF.js, ONNX and PyTorch formats.</p>
+      <p>The <a href="/model/">NSFW Filter model</a> is on Hugging Face in TF.js, ONNX and PyTorch formats.</p>
       <p>Free for personal use and research. Commercial use needs a paid license.</p>
       <div class="actions">
         {{ partial "btn.html" (dict "href" "/demo/" "label" "Try the demo" "icon" "image-up" "kind" "primary") }}
@@ -170,7 +170,7 @@
     <div class="press">
       <ul class="press-list">
         {{- range . }}
-        <li><a href="{{ .url }}" rel="noopener" style="--brand: {{ .color }}">{{ partial "brand-icon.html" (dict "name" .brand "size" 22) }}<span><strong>{{ .name }}</strong>{{ .note }}</span></a></li>
+        <li><a href="{{ .url }}" target="_blank" rel="noopener" style="--brand: {{ .color }}">{{ partial "brand-icon.html" (dict "name" .brand "size" 22) }}<span><strong>{{ .name }}</strong>{{ .note }}</span></a></li>
         {{- end }}
       </ul>
     </div>

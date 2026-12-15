@@ -38,7 +38,7 @@ To show a safe image that got an effect, right-click it and pick **Unhide this (
 
 The effect sets what a blocked image looks like. **Filter strictness** sets which images are blocked.
 
-It's a slider from Lenient to Strict, numbered 1 to 100, and the default is 55. At 55 it blocks nudity and sex and lets most lingerie and swimwear through. On test images the model had never seen, the default blocked:
+It's a slider from Lenient to Strict, numbered 1 to 100, and the default is 55. At 55 it blocks nudity and sex and lets most lingerie and swimwear through. On our test images, the default blocked:
 
 | At 55 | Blocked |
 |---|---|

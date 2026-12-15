@@ -55,7 +55,7 @@ The model is [explicit-image-classifier](/model/), an 11 MB Vision Transformer w
 
 A Vision Transformer cuts an image into 16 x 16 pixel patches and looks at how the patches relate to each other. Ours takes a 384 x 384 input.
 
-Resizing affects accuracy. The offscreen document draws the image to a canvas at its own size (at most 2048 pixels on the long side), then resizes it once to 384 x 384, the same way the training images were resized. Versions before 3.2.0 squeezed images to 224 x 224 first, and that alone made the model miss some explicit images.
+Resizing affects accuracy. The offscreen document draws the image to a canvas at its own size (at most 2048 pixels on the long side), then resizes it once to 384 x 384, the same way the training images were resized. Versions before 3.2.0 squeezed images to 224 x 224 first.
 
 The model outputs one score: the log-odds that the image is explicit. The **Filter strictness** slider sets the cutoff. At the default of 55, an image is blocked when its score is -3 or higher. Toward Strict the cutoff drops (to -8 at 100), and more borderline images like lingerie and swimwear are caught. Toward Lenient it rises (to +4 at 1).
 
@@ -97,7 +97,7 @@ No. The model ships inside the extension and runs in your browser. No image, add
 
 ### What model does NSFW Filter use?
 
-Since v3.2.0, one model: our own explicit-image-classifier. It's an 11 MB Vision Transformer (ViT-Tiny, 5.6 million parameters) fine-tuned from Marqo's nsfw-image-detection-384 on about 680,000 photos and drawings. There's no model picker.
+Since v3.2.0, one model: our own [explicit-image-classifier](/model/). It's an 11 MB Vision Transformer (ViT-Tiny, 5.6 million parameters) fine-tuned from Marqo's nsfw-image-detection-384 on about 680,000 photos and drawings. There's no model picker.
 
 ### Does NSFW Filter slow down my browser?
 

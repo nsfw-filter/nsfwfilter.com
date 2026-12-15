@@ -5,8 +5,8 @@
     <nav class="nav" aria-label="Main">
       <a href="/model/"{{ if eq $here "/model/" }} aria-current="page"{{ end }}>{{ partial "icon.html" (dict "name" "cpu" "size" 17) }}Model</a>
       <a href="/news/"{{ if hasPrefix $here "/news/" }} aria-current="page"{{ end }}>{{ partial "icon.html" (dict "name" "newspaper" "size" 17) }}News</a>
-      <a class="hide-sm" href="{{ site.Params.product.github }}">{{ partial "brand-icon.html" (dict "name" "github" "size" 16) }}GitHub</a>
+      <a class="hide-sm" href="{{ site.Params.product.github }}" target="_blank" rel="noopener">{{ partial "brand-icon.html" (dict "name" "github" "size" 16) }}GitHub</a>
     </nav>
-    <a class="btn btn-primary btn-sm head-cta plausible-event-name=Store+click plausible-event-placement=header" href="{{ site.Params.product.store }}">{{ partial "brand-icon.html" (dict "name" "chrome" "size" 17) }}<span>Add<span class="long"> to Chrome</span></span></a>
+    <a class="btn btn-primary btn-sm head-cta plausible-event-name=Store+click plausible-event-placement=header" href="{{ site.Params.product.store }}" target="_blank" rel="noopener">{{ partial "brand-icon.html" (dict "name" "chrome" "size" 17) }}<span>Add<span class="long"> to Chrome</span></span></a>
   </div>
 </header>

@@ -417,6 +417,8 @@ ul, ol { margin: 0; padding: 0; }
 @media (max-width: 820px) { .foot-grid { grid-template-columns: 1fr 1fr; } .foot-about { grid-column: 1 / -1; } }
 .foot-badge { display: inline-block; margin-top: 16px; }
 .foot-badge img { display: block; }
+.foot-base a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.foot-base a:hover { color: var(--accent); }
 .home .site-foot, .flush-foot .site-foot { margin-top: 0; }
 
 /* 404 */

@@ -39,7 +39,7 @@ The model runs on the GPU through WebGL, or on the CPU through WebAssembly when 
 
 ## Accuracy
 
-We tested it on 18,242 images it had never seen. At the default strictness it blocked 96.4% of explicit photos and 0.6% of safe ones. On drawings and anime, it blocked 97.6% of explicit ones and 3.7% of safe ones. The [v3.2.0 post](/news/v3.2.0/) compares it with the model it replaced.
+We tested it on 18,242 test images. At the default strictness it blocked 96.4% of explicit photos and 0.6% of safe ones. On drawings and anime, it blocked 97.6% of explicit ones and 3.7% of safe ones. The [v3.2.0 post](/news/v3.2.0/) compares it with the model it replaced.
 
 Some explicit images will get through, and some safe ones will be blurred. To show a safe image that was blurred, right-click it and pick **Unhide this (NSFW Filter)**.
 

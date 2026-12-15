@@ -34,7 +34,7 @@ New images are checked as they're added to the page, which covers infinite scrol
 
 ## Accuracy on photos and drawings
 
-On photos it had never seen, the default strictness blocked 96.4% of explicit ones and 0.6% of safe ones. On drawings it blocked 97.6% of explicit ones and 3.7% of safe ones. Ordinary anime and fan art in your feed gets through.
+On our test photos, the default strictness blocked 96.4% of explicit ones and 0.6% of safe ones. On drawings it blocked 97.6% of explicit ones and 3.7% of safe ones. Ordinary anime and fan art in your feed gets through.
 
 The default blocks nudity and sex. Lingerie and swimwear mostly pass. To blur those too, move **Filter strictness** toward Strict in the popup.
 

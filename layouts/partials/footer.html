@@ -4,12 +4,12 @@
       <div class="foot-about">
         <a class="logo" href="/">{{ partial "icon.html" (dict "name" "funnel" "size" 22 "stroke" 2.2) }}<span><b>NSFW</b> Filter</span></a>
         <p>Block NSFW images using AI.</p>
-        <a class="foot-badge" href="https://fazier.com" rel="noopener"><img src="/images/fazier-badge.svg" width="182" height="43" alt="Featured on Fazier" loading="lazy"></a>
+        <a class="foot-badge" href="https://fazier.com" target="_blank" rel="noopener"><img src="/images/fazier-badge.svg" width="182" height="43" alt="Featured on Fazier" loading="lazy"></a>
       </div>
       <div>
         <h2>Product</h2>
         <ul>
-          <li><a class="plausible-event-name=Store+click plausible-event-placement=footer" href="{{ site.Params.product.store }}">{{ partial "brand-icon.html" (dict "name" "chrome" "size" 16) }}<span>Add to Chrome</span></a></li>
+          <li><a class="plausible-event-name=Store+click plausible-event-placement=footer" href="{{ site.Params.product.store }}" target="_blank" rel="noopener">{{ partial "brand-icon.html" (dict "name" "chrome" "size" 16) }}<span>Add to Chrome</span></a></li>
           <li><a href="/news/nsfw-image-filter-edge-brave-opera/">{{ partial "icon.html" (dict "name" "app-window" "size" 16) }}<span>Other browsers</span></a></li>
           <li><a href="/news/how-on-device-nsfw-image-filtering-works/">{{ partial "icon.html" (dict "name" "book-open-text" "size" 16) }}<span>How it works</span></a></li>
           <li><a href="/privacy/">{{ partial "icon.html" (dict "name" "lock" "size" 16) }}<span>Privacy</span></a></li>
@@ -21,8 +21,8 @@
           <li><a href="/model/">{{ partial "icon.html" (dict "name" "cpu" "size" 16) }}<span>Model</span></a></li>
           <li><a href="/demo/">{{ partial "icon.html" (dict "name" "image-up" "size" 16) }}<span>Demo</span></a></li>
           <li><a href="/licensing/">{{ partial "icon.html" (dict "name" "badge-check" "size" 16) }}<span>Licensing</span></a></li>
-          <li><a href="{{ site.Params.product.huggingface }}">{{ partial "brand-icon.html" (dict "name" "huggingface" "size" 16) }}<span>Hugging Face</span></a></li>
-          <li><a href="{{ site.Params.product.github }}">{{ partial "brand-icon.html" (dict "name" "github" "size" 16) }}<span>Source code</span></a></li>
+          <li><a href="{{ site.Params.product.huggingface }}" target="_blank" rel="noopener">{{ partial "brand-icon.html" (dict "name" "huggingface" "size" 16) }}<span>Hugging Face</span></a></li>
+          <li><a href="{{ site.Params.product.github }}" target="_blank" rel="noopener">{{ partial "brand-icon.html" (dict "name" "github" "size" 16) }}<span>Source code</span></a></li>
         </ul>
       </div>
       <div>
@@ -31,15 +31,15 @@
           <li><a href="/about/">{{ partial "icon.html" (dict "name" "info" "size" 16) }}<span>About</span></a></li>
           <li><a href="/news/">{{ partial "icon.html" (dict "name" "newspaper" "size" 16) }}<span>News</span></a></li>
           <li><a href="/news/index.xml">{{ partial "icon.html" (dict "name" "rss" "size" 16) }}<span>RSS feed</span></a></li>
-          <li><a href="{{ site.Params.product.github }}/issues">{{ partial "icon.html" (dict "name" "bug" "size" 16) }}<span>Report an issue</span></a></li>
-          <li><a href="https://www.patreon.com/nsfwfilter">{{ partial "brand-icon.html" (dict "name" "patreon" "size" 16) }}<span>Sponsor on Patreon</span></a></li>
+          <li><a href="{{ site.Params.product.github }}/issues" target="_blank" rel="noopener">{{ partial "icon.html" (dict "name" "bug" "size" 16) }}<span>Report an issue</span></a></li>
+          <li><a href="https://www.patreon.com/nsfwfilter" target="_blank" rel="noopener">{{ partial "brand-icon.html" (dict "name" "patreon" "size" 16) }}<span>Sponsor on Patreon</span></a></li>
           <li><a href="mailto:contact@nsfwfilter.com">{{ partial "icon.html" (dict "name" "mail" "size" 16) }}<span>contact@<wbr>nsfwfilter.com</span></a></li>
         </ul>
       </div>
     </div>
     <div class="foot-base">
       <span>© 2020–{{ now.Year }} NSFW Filter</span>
-      <span>Extension code: GPL-3.0. Model weights: PolyForm Noncommercial 1.0.0.</span>
+      <span>Extension: <a href="{{ site.Params.product.github }}/blob/master/LICENSE" target="_blank" rel="noopener">GPL-3.0</a>. Model: <a href="https://polyformproject.org/licenses/noncommercial/1.0.0" target="_blank" rel="noopener">PolyForm Noncommercial 1.0.0</a> or a <a href="/licensing/">commercial license</a>.</span>
     </div>
   </div>
 </footer>

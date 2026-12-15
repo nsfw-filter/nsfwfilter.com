@@ -1,0 +1,4 @@
+{{- /* True for http(s) links to another host. Root-relative paths, fragments and
+       mailto: have no host. */ -}}
+{{- $u := urls.Parse . -}}
+{{- return (and (ne $u.Host "") (not (in (slice "nsfwfilter.com" "www.nsfwfilter.com") $u.Host))) -}}

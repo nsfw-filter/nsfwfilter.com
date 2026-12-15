@@ -1,8 +1,9 @@
 ---
-title: "explicit-image-classifier"
-seoTitle: "Explicit image classifier: an 11 MB on-device NSFW model"
-subtitle: "An 11 MB NSFW image classifier that runs in the browser. Free for personal use and research. Commercial use needs a license."
-description: "An 11 MB NSFW detection model for TensorFlow.js, ONNX and PyTorch. It catches 97.8% of explicit photos at a 1% false positive rate. NSFWJS: 72.3%."
+title: "The NSFW Filter model"
+seoTitle: "NSFW filter model: an 11 MB on-device image classifier"
+breadcrumb: "Model"
+subtitle: "explicit-image-classifier is an 11 MB NSFW image classifier that runs in the browser. Free for personal use and research. Commercial use needs a license."
+description: "The NSFW detection model inside NSFW Filter: 11 MB, for TensorFlow.js, ONNX and PyTorch. Free for personal use and research."
 type: "page"
 toc: true
 draft: false
@@ -10,7 +11,7 @@ og_image: "images/model/cover.jpg"
 outputs: ["HTML", "markdown"]
 ---
 
-explicit-image-classifier flags sexually explicit photos and drawings. At a 1% false positive rate it catches 97.8% of explicit photos. NSFWJS catches 72.3%.
+explicit-image-classifier is the NSFW detection model inside NSFW Filter. It flags sexually explicit photos and drawings. At a 1% false positive rate it catches 97.8% of explicit photos. NSFWJS catches 72.3%.
 
 We trained it for [NSFW Filter](https://github.com/nsfw-filter/nsfw-filter), and it's the extension's only model since [v3.2.0](/news/v3.2.0/). The weights are on [Hugging Face](https://huggingface.co/pottekkat/explicit-image-classifier). You can [try it on your own images](/demo/) in your browser.
 
@@ -127,7 +128,7 @@ Use it where images shouldn't leave the device or there's no GPU: a browser exte
 
 Don't use it for:
 
-- child sexual abuse material. Use a hash-matching service such as PhotoDNA.
+- illegal content. Use a dedicated hash-matching service such as PhotoDNA.
 - violence, gore or anything else that isn't sexual.
 - banning accounts or removing content without a person reviewing it.
 
@@ -135,7 +136,7 @@ It sees the whole image shrunk to 384 x 384. A small explicit area in a large im
 
 ## How it was trained
 
-We started from Marqo's weights and replaced the two-class head with a single logit. Then we distilled it from a larger teacher: a probe on [SigLIP 2](https://huggingface.co/google/siglip2-so400m-patch14-384) embeddings combined with FocalNet NSFW.
+We started from Marqo's weights and replaced the two-class head with a single logit. Then we distilled it from a larger teacher: a probe on [SigLIP 2](https://huggingface.co/google/siglip2-so400m-patch16-256) embeddings combined with FocalNet NSFW.
 
 The training set had 678,716 images:
 
@@ -172,9 +173,9 @@ Only with a paid license. The PolyForm Noncommercial License 1.0.0 covers person
 
 No. It takes 28 ms per image on one CPU thread and 15 ms on four (ONNX Runtime, Apple M5 Pro). NSFW Filter runs it on the GPU through WebGL and falls back to WebAssembly on the CPU.
 
-### Does it detect violence, gore or CSAM?
+### Does it detect violence, gore or illegal content?
 
-No. It only detects sexually explicit content. For child sexual abuse material, use a hash-matching service such as PhotoDNA. For violence or gore, use a separate model.
+No. It only detects sexually explicit content. It's not built for detecting illegal content. Use a dedicated hash-matching service such as PhotoDNA. For violence or gore, use a separate model.
 
 ## Try it
 

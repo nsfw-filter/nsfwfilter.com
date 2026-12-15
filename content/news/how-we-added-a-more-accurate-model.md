@@ -9,7 +9,7 @@ draft: false
 related_posts: ["v3.2.0", "how-on-device-nsfw-image-filtering-works", "v3.0.0"]
 ---
 
-> **Update, December 2026:** The extension no longer ships this model as is, and the **Trained model** dropdown mentioned at the end is gone. Since v3.2.0 it ships one model, which we fine-tuned from this same Marqo ViT on about 680,000 photos and drawings. See [v3.2.0](/news/v3.2.0/) and [the model page](/model/). The conversion steps below still apply.
+> **Update, December 2026:** The extension no longer ships this model as is, and the **Trained model** dropdown mentioned at the end is gone. Since v3.2.0 it ships one model, which we fine-tuned from this same Marqo ViT on about 680,000 photos and drawings. See [v3.2.0](/news/v3.2.0/) and [the current NSFW Filter model](/model/). The conversion steps below still apply.
 
 For v3.0.0 we replaced NSFW Filter's default model, the nsfwjs MobileNetV2, with Marqo's nsfw-image-detection-384, a ViT-Tiny. We picked it with a small benchmark, then converted it from PyTorch to TensorFlow.js so it could run inside the extension.
 

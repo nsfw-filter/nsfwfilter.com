@@ -30,7 +30,7 @@ Full accuracy results, thresholds and code are on [the model page](/model/).
 | | Noncommercial | Commercial |
 |---|---|---|
 | Who it's for | Personal use, research, charities, schools and public bodies | Companies and paid products |
-| Terms | [PolyForm Noncommercial 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0/) | A written agreement |
+| Terms | [PolyForm Noncommercial 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0) | A written agreement |
 | Cost | Free | Ask us |
 | Products and services | Noncommercial ones only | Yes |
 | Formats | All three | All three |
