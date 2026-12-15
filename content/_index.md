@@ -55,6 +55,23 @@ features:
     title: "Open source"
     text: "GPL-3.0 on GitHub, with 1,800+ stars."
 
+press:
+  - brand: "ycombinator"
+    color: "#f26522"
+    name: "Hacker News"
+    note: "Front page, 150 points"
+    url: "https://news.ycombinator.com/item?id=24251131"
+  - brand: "producthunt"
+    color: "#da552f"
+    name: "Product Hunt"
+    note: "#12 product of the day"
+    url: "https://www.producthunt.com/products/nsfw-filter/launches/nsfw-filter"
+  - brand: "hackernoon"
+    color: "#00a039"
+    name: "Hackernoon"
+    note: "Launch story"
+    url: "https://hackernoon.com/nsfw-filter-introduction-building-a-safer-internet-using-ai-jq1e3u2f"
+
 testimonials:
   - quote: "Best extension on the store"
     name: "Lyle"
