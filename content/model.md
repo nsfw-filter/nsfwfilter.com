@@ -148,7 +148,7 @@ The training set had 678,716 images:
 | RedCaps | 37,583 |
 | Fashion photos | 3,290 |
 
-We deleted every image Claude flagged as possibly showing a minor, without viewing it. The full recipe is on the model card.
+The full recipe is on the model card.
 
 ## License
 
