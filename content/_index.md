@@ -5,7 +5,7 @@ description: "Free, open source browser extension that blocks NSFW images on any
 
 hero:
   title: "Block NSFW images <em>using AI</em>"
-  lede: "Blocks explicit images on any website. The AI model runs in your browser."
+  lede: "Blurs explicit images before they appear. Every image is checked on your own computer."
   image: "images/hero-popup.png"
   image_alt: "The NSFW Filter popup open over a page of blurred images, showing 4,217 images blocked, the Blur effect selected and the strictness slider"
 
