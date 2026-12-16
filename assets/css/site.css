@@ -76,7 +76,7 @@ ul, ol { margin: 0; padding: 0; }
 .head-in { display: flex; align-items: center; gap: 28px; height: 68px; }
 .logo { display: inline-flex; align-items: center; gap: 9px; color: var(--ink); font-size: 21px; font-weight: 600; letter-spacing: -.02em; }
 .logo:hover { color: var(--ink); }
-.logo svg { box-sizing: content-box; padding: 6px; border-radius: 7px; background: #1f5866; color: #fff; } /* same petrol tile as the favicon and store icon */
+.logo svg.i, .foot-grid .logo svg.i { box-sizing: content-box; padding: 6px; border-radius: 8px; background: var(--accent-soft); border: 1px solid #bfdde4; color: var(--accent-ink); } /* border keeps the tile visible on the grey footer */
 .logo b { color: var(--accent); font-weight: 800; }
 
 .nav { display: flex; gap: 26px; margin-left: auto; }
@@ -114,9 +114,8 @@ ul, ol { margin: 0; padding: 0; }
 .hero .lede { margin-top: 22px; font-size: 20px; line-height: 1.55; color: var(--muted); max-width: 540px; }
 .hero-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 32px; }
 .hero-note { margin-top: 14px; font-size: 14.5px; color: var(--muted); }
-.other-browsers .logos { display: inline-flex; gap: 6px; }
+.other-browsers .logos { display: inline-flex; gap: 8px; color: var(--ink); } /* monochrome, like the Chrome mark on the primary button */
 .band .other-browsers .logos span { color: #fff; }
-.b-microsoftedge { color: #0078d7; } .b-brave { color: #fb542b; } .b-opera { color: #ff1b2d; } .b-vivaldi { color: #ef3939; }
 .desk-note { display: none; margin-top: 14px; font-size: 14px; color: var(--muted); }
 @media (max-width: 760px) and (pointer: coarse) { .desk-note { display: block; } }
 .proof { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 28px; font-size: 15px; color: var(--muted); text-decoration: none; }
@@ -384,7 +383,7 @@ ul, ol { margin: 0; padding: 0; }
 .cta-box { display: flex; align-items: center; gap: 22px; padding: 22px 24px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); }
 .prose > .cta-box { margin: 40px 0; }
 @media (max-width: 600px) { .prose > .cta-box { margin: 32px 0; } }
-.cta-box .mark { display: grid; place-items: center; flex-shrink: 0; width: 52px; height: 52px; border-radius: 14px; background: #1f5866; color: #fff; }
+.cta-box .mark { display: grid; place-items: center; flex-shrink: 0; width: 52px; height: 52px; border-radius: 14px; background: var(--accent-soft); border: 1px solid #bfdde4; color: var(--accent-ink); }
 .cta-box .txt { flex: 1; min-width: 0; line-height: 1.4; }
 .cta-box .txt b { display: block; color: var(--ink); font-size: 17px; }
 .cta-box .txt span { font-size: 15px; color: var(--muted); }
