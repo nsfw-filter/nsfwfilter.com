@@ -417,6 +417,7 @@ ul, ol { margin: 0; padding: 0; }
 @media (max-width: 820px) { .foot-grid { grid-template-columns: 1fr 1fr; } .foot-about { grid-column: 1 / -1; } }
 .foot-base a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .foot-base a:hover { color: var(--accent); }
+.foot-legal { display: flex; flex-wrap: wrap; gap: 6px 18px; flex-basis: 100%; }
 .home .site-foot, .flush-foot .site-foot { margin-top: 0; }
 
 /* 404 */

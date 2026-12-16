@@ -25,7 +25,7 @@ The extension works in Chrome, Edge, Brave, Opera and Vivaldi. Nothing a user br
 {{- end }}
 - [Model weights]({{ site.Params.product.huggingface }}): TensorFlow.js, ONNX and PyTorch files on Hugging Face.
 {{- with site.GetPage "/licensing" }}
-- [Licensing]({{ .Permalink }}): What the noncommercial license covers, and how to hear about the commercial version in training.
+- [Licensing]({{ .Permalink }}): What the noncommercial license covers, and the price, terms and trial for the commercial version in training.
 {{- end }}
 
 ## Guides
