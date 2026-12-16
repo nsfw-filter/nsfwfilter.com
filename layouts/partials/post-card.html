@@ -4,7 +4,7 @@
   <div>
     {{ partial "post-meta.html" $p }}
     {{- /* html/template escapes a computed tag name, so branch on the level. */}}
-    {{- if eq .heading "h2" }}<h2 class="card-title">{{ $p.Title }}</h2>{{ else }}<h3 class="card-title">{{ $p.Title }}</h3>{{ end }}
+    {{- if eq .heading "h2" }}<h2 class="card-title"><span>{{ $p.Title }}</span></h2>{{ else }}<h3 class="card-title"><span>{{ $p.Title }}</span></h3>{{ end }}
     <p>{{ $p.Params.description | default ($p.Summary | plainify) }}</p>
   </div>
 </a>
