@@ -8,7 +8,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 SITE = HERE.parent.parent
-REPO = "pottekkat/explicit-image-classifier"
+REPO = "nsfw-filter/explicit-image-classifier"
 BENCH = tomllib.loads((SITE / "data/benchmark.toml").read_text())
 # fp32 weights, for the models in BENCH["matched"].
 SIZES = {"explicit-image-classifier": "22 MB", "FocalNet NSFW": "349 MB", "Marqo": "22 MB",

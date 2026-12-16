@@ -7,10 +7,10 @@ sdk: static
 pinned: false
 license: other
 license_name: polyform-noncommercial-1.0.0
-license_link: https://huggingface.co/pottekkat/explicit-image-classifier/blob/main/LICENSE
+license_link: https://huggingface.co/nsfw-filter/explicit-image-classifier/blob/main/LICENSE
 short_description: 11 MB NSFW image detector that runs in your browser
 models:
-  - pottekkat/explicit-image-classifier
+  - nsfw-filter/explicit-image-classifier
 tags:
   - nsfw
   - nsfw-detection
@@ -21,7 +21,7 @@ tags:
 
 # Explicit Image Classifier demo
 
-Check your own images with [explicit-image-classifier](https://huggingface.co/pottekkat/explicit-image-classifier), the 11 MB model inside the [NSFW Filter](https://nsfwfilter.com) browser extension. It runs in your browser with TensorFlow.js, on WebGL or WebAssembly. Your images aren't uploaded.
+Check your own images with [explicit-image-classifier](https://huggingface.co/nsfw-filter/explicit-image-classifier), the 11 MB model inside the [NSFW Filter](https://nsfwfilter.com) browser extension. It runs in your browser with TensorFlow.js, on WebGL or WebAssembly. Your images aren't uploaded.
 
 The demo uses the extension's preprocessing and strictness thresholds.
 

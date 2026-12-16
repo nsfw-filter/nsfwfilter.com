@@ -13,10 +13,10 @@ outputs: ["HTML", "markdown"]
 
 explicit-image-classifier is the NSFW detection model inside NSFW Filter. It flags sexually explicit photos and drawings. On our [benchmark](#accuracy), it blocks {{< bench "explicit_web" >}} of explicit web images and {{< bench "safe_web" >}} of safe ones at the default threshold. {{< bench "caveat" >}}
 
-We trained it for [NSFW Filter](https://github.com/nsfw-filter/nsfw-filter), and it's the extension's only model since [v3.2.0](/news/v3.2.0/). The weights are on [Hugging Face](https://huggingface.co/pottekkat/explicit-image-classifier). You can [try it on your own images](/demo/) in your browser.
+We trained it for [NSFW Filter](https://github.com/nsfw-filter/nsfw-filter), and it's the extension's only model since [v3.2.0](/news/v3.2.0/). The weights are on [Hugging Face](https://huggingface.co/nsfw-filter/explicit-image-classifier). You can [try it on your own images](/demo/) in your browser.
 
 <div class="cta-row">
-{{< btn href="https://huggingface.co/pottekkat/explicit-image-classifier" label="Get the weights" icon="download" kind="primary" class="plausible-event-name=Model+download+click plausible-event-placement=model" >}}
+{{< btn href="https://huggingface.co/nsfw-filter/explicit-image-classifier" label="Get the weights" icon="download" kind="primary" class="plausible-event-name=Model+download+click plausible-event-placement=model" >}}
 {{< btn href="/demo/" label="Try the demo" icon="image-up" >}}
 {{< btn href="/licensing/" label="Licensing" icon="badge-check" class="plausible-event-name=License+page+click plausible-event-placement=model" >}}
 </div>
@@ -72,7 +72,7 @@ The `tfjs/` folder on Hugging Face has the fp16 graph model NSFW Filter ships. I
 import * as tf from "@tensorflow/tfjs";
 
 const model = await tf.loadGraphModel(
-  "https://huggingface.co/pottekkat/explicit-image-classifier/resolve/main/tfjs/model.json"
+  "https://huggingface.co/nsfw-filter/explicit-image-classifier/resolve/main/tfjs/model.json"
 );
 const z = tf.tidy(() => {
   const pixels = tf.browser.fromPixels(img);
@@ -123,7 +123,7 @@ The full recipe is on the model card.
 
 ## License
 
-The weights are under the [PolyForm Noncommercial License 1.0.0](https://huggingface.co/pottekkat/explicit-image-classifier/blob/main/LICENSE). Personal use, noncommercial research, charities, schools and public bodies use them for free.
+The weights are under the [PolyForm Noncommercial License 1.0.0](https://huggingface.co/nsfw-filter/explicit-image-classifier/blob/main/LICENSE). Personal use, noncommercial research, charities, schools and public bodies use them for free.
 
 A commercial version is in training. See [Licensing](/licensing/), or email [contact@nsfwfilter.com](mailto:contact@nsfwfilter.com) with what you're building and roughly how many images you'll check.
 

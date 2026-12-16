@@ -27,7 +27,7 @@
         <h1>Check images for explicit content</h1>
         <p class="lede">Our 11 MB model, explicit-image-classifier, runs inside NSFW Filter. Here it runs in this tab, and your images aren't uploaded.</p>
         <div class="hero-cta">
-          <a class="btn btn-primary" href="https://huggingface.co/pottekkat/explicit-image-classifier" target="_blank" rel="noopener">{{icon:download:18}}Get the weights</a>
+          <a class="btn btn-primary" href="https://huggingface.co/nsfw-filter/explicit-image-classifier" target="_blank" rel="noopener">{{icon:download:18}}Get the weights</a>
           <a class="btn btn-ghost" href="#code">{{icon:code:18}}See the code</a>
         </div>
         <p class="hero-note">Free for personal use and research. A commercial version is in training.</p>
@@ -35,7 +35,7 @@
 
       <section class="demo" id="demo" aria-label="Model demo" data-preload
         data-tf="./tf.js" data-wasm="./"
-        data-model="https://huggingface.co/pottekkat/explicit-image-classifier/resolve/main/tfjs/model.json">
+        data-model="https://huggingface.co/nsfw-filter/explicit-image-classifier/resolve/main/tfjs/model.json">
         <label class="demo-drop" for="demo-file">
           <input id="demo-file" class="sr-only" type="file" accept="image/*" multiple>
           {{icon:image-up:28}}
@@ -114,7 +114,7 @@
           <button class="btn btn-sm" id="copy" type="button">{{icon:code:16}}<span>Copy code</span></button>
           <pre tabindex="0"><code>import * as tf from "@tensorflow/tfjs";
 
-const url = "https://huggingface.co/pottekkat/" +
+const url = "https://huggingface.co/nsfw-filter/" +
   "explicit-image-classifier/resolve/main/tfjs/model.json";
 const model = await tf.loadGraphModel(url);
 

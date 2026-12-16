@@ -10,7 +10,7 @@ ratingCount = 66
 users = "4,000+"
 stars = "1,800+"
 github = "https://github.com/nsfw-filter/nsfw-filter"
-huggingface = "https://huggingface.co/pottekkat/explicit-image-classifier"
+huggingface = "https://huggingface.co/nsfw-filter/explicit-image-classifier"
 patreon = "https://www.patreon.com/nsfwfilter"
 email = "contact@nsfwfilter.com"
 
@@ -34,6 +34,6 @@ link = "https://github.com/nsfw-filter/nsfw-filter"
 [[social]]
 link = "https://chromewebstore.google.com/detail/nsfw-filter/kmgagnlkckiamnenbpigfaljmanlbbhh"
 [[social]]
-link = "https://huggingface.co/pottekkat/explicit-image-classifier"
+link = "https://huggingface.co/nsfw-filter/explicit-image-classifier"
 [[social]]
 link = "https://www.patreon.com/nsfwfilter"
