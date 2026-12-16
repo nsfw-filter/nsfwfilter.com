@@ -2,7 +2,7 @@
        {{< chrome-cta >}} or {{< chrome-cta label="Get NSFW Filter" >}} */ -}}
 {{- $label := .Get "label" | default "Add to Chrome" -}}
 <div class="cta-box">
-  <span class="mark">{{ partial "icon.html" (dict "name" "funnel" "size" 26 "stroke" 2.2) }}</span>
+  <span class="mark">{{ partial "icon.html" (dict "name" "funnel" "size" 30 "stroke" 2.2) }}</span>
   <span class="txt"><b>NSFW Filter</b><span>Free and open source. Checks images in your browser. {{ site.Params.product.users }} users.</span></span>
   <a class="btn btn-primary plausible-event-name=Store+click plausible-event-placement=article" href="{{ site.Params.product.store }}" target="_blank" rel="noopener">{{ partial "brand-icon.html" (dict "name" "chrome" "size" 18) }}{{ $label }}</a>
 </div>

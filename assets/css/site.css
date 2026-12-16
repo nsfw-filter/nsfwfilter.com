@@ -76,7 +76,7 @@ ul, ol { margin: 0; padding: 0; }
 .head-in { display: flex; align-items: center; gap: 28px; height: 68px; }
 .logo { display: inline-flex; align-items: center; gap: 9px; color: var(--ink); font-size: 21px; font-weight: 600; letter-spacing: -.02em; }
 .logo:hover { color: var(--ink); }
-.logo svg { color: var(--accent); }
+.logo svg { box-sizing: content-box; padding: 6px; border-radius: 7px; background: #1f5866; color: #fff; } /* same petrol tile as the favicon and store icon */
 .logo b { color: var(--accent); font-weight: 800; }
 
 .nav { display: flex; gap: 26px; margin-left: auto; }
@@ -384,7 +384,7 @@ ul, ol { margin: 0; padding: 0; }
 .cta-box { display: flex; align-items: center; gap: 22px; padding: 22px 24px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); }
 .prose > .cta-box { margin: 40px 0; }
 @media (max-width: 600px) { .prose > .cta-box { margin: 32px 0; } }
-.cta-box .mark { display: grid; place-items: center; flex-shrink: 0; width: 52px; height: 52px; border-radius: 14px; background: var(--bg); border: 1px solid var(--line); color: var(--accent); }
+.cta-box .mark { display: grid; place-items: center; flex-shrink: 0; width: 52px; height: 52px; border-radius: 14px; background: #1f5866; color: #fff; }
 .cta-box .txt { flex: 1; min-width: 0; line-height: 1.4; }
 .cta-box .txt b { display: block; color: var(--ink); font-size: 17px; }
 .cta-box .txt span { font-size: 15px; color: var(--muted); }
@@ -432,7 +432,6 @@ ul, ol { margin: 0; padding: 0; }
 /* Effect preview: radios + :has(), no script. Tiles are gradients with a
    figure shape, so nothing in them is an actual photo. */
 .fx { display: grid; gap: 24px; justify-items: center; }
-.fx-note { margin-top: -8px; font-size: 13.5px; color: var(--muted); }
 .fx-pick { display: inline-flex; gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); margin: 0; }
 .fx-pick label { cursor: pointer; }
 .fx-pick input { position: absolute; opacity: 0; pointer-events: none; }

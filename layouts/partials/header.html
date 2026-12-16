@@ -1,7 +1,7 @@
 {{- $here := .RelPermalink -}}
 <header class="site-head">
   <div class="wrap head-in">
-    <a class="logo" href="/" aria-label="NSFW Filter home">{{ partial "icon.html" (dict "name" "funnel" "size" 24 "stroke" 2.2) }}<span><b>NSFW</b> Filter</span></a>
+    <a class="logo" href="/" aria-label="NSFW Filter home">{{ partial "icon.html" (dict "name" "funnel" "size" 20 "stroke" 2.3) }}<span><b>NSFW</b> Filter</span></a>
     <nav class="nav" aria-label="Main">
       <a href="/model/"{{ if eq $here "/model/" }} aria-current="page"{{ end }}>{{ partial "icon.html" (dict "name" "cpu" "size" 17) }}Model</a>
       <a href="/news/"{{ if hasPrefix $here "/news/" }} aria-current="page"{{ end }}>{{ partial "icon.html" (dict "name" "newspaper" "size" 17) }}News</a>
