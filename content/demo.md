@@ -11,9 +11,9 @@ og_image: "images/og/demo.jpg"
 
 ## Reading the score
 
-The model gives each image one score: the log-odds that it's explicit. The explicit probability is the same score as a percentage. An image is blocked when its log-odds reach the slider's threshold: +4 at Lenient, −3 at the default and −8 at Strict.
+The model gives each image one score: the log-odds that it's explicit. The explicit probability is the same score as a percentage. An image is blocked when its log-odds reach the slider's threshold: +4 at Lenient, −3.70 at the default and −8 at Strict.
 
-The default sits at a probability of about 5%. At −3 the model blocks {{< bench "explicit_web" >}} of explicit web images and {{< bench "safe_web" >}} of safe ones on our [development set](/model/#v4b-in-the-extension). {{< bench "caveat" >}} The [model page](/model/#thresholds) has the full table.
+The default sits at a probability of about 2.4%. On our [independent test](/model/#accuracy) of {{< v6 "images" >}} images, the model blocked {{< v6 "explicit_photos" >}} of explicit web photos and {{< v6 "safe_random" >}} of random safe ones at the default. The [model page](/model/#thresholds) has other thresholds.
 
 ## What it blocks
 
@@ -25,10 +25,10 @@ The demo checks only the first frame of an animated GIF or WebP. The extension c
 
 The page downloads the 11 MB model once, from this site. It runs on your GPU through WebGL, or on your CPU through WebAssembly if WebGL can't run it. Your images are read into the page and not sent anywhere. Once the model loads, you can go offline and keep checking images.
 
-The model, preprocessing and thresholds match the [NSFW Filter extension](/news/how-on-device-nsfw-image-filtering-works/). An image gets the same verdict here as it does while you browse.
+The demo runs v6 with the same preprocessing and thresholds as [NSFW Filter](/news/how-on-device-nsfw-image-filtering-works/) 3.3, the update that moves the extension to v6. Until that update reaches you, the extension runs v4b and can give a different verdict.
 
 ## Use it in your own app
 
-The weights are on [Hugging Face](https://huggingface.co/nsfw-filter/explicit-image-classifier) in TensorFlow.js, ONNX and PyTorch formats. They're free for personal use and research under the PolyForm Noncommercial License 1.0.0. This demo runs v4b. The [model page](/model/#use-it-with-tensorflowjs) has code for v6, the current release, which companies can [license](/licensing/).
+The weights are on [Hugging Face](https://huggingface.co/nsfw-filter/explicit-image-classifier) in TensorFlow.js, ONNX and PyTorch formats. They're free for personal use and research under the PolyForm Noncommercial License 1.0.0. This demo runs v6, the current release. The [model page](/model/#use-it-with-tensorflowjs) has the code, and companies can [license](/licensing/) it.
 
 {{< chrome-cta >}}

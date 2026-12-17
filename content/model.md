@@ -150,7 +150,7 @@ The extension's strictness slider sets the threshold on `z`, from +4 (Lenient) t
 
 {{% bench-table "thresholds" %}}
 
-v4b is on the `main` branch on Hugging Face. The commercial license doesn't cover it.
+v4b is on the `v4b` branch on Hugging Face. The commercial license doesn't cover it.
 
 ## License
 
@@ -180,6 +180,6 @@ No. It only detects sexually explicit content. It's not built for detecting ille
 
 ## Try it
 
-The [demo](/demo/) runs v4b, the extension's model, on images you pick, in your browser. NSFW Filter runs it on every image you see while you browse. [How on-device NSFW image filtering works](/news/how-on-device-nsfw-image-filtering-works/) walks through the full path from page to prediction.
+The [demo](/demo/) runs v6 on images you pick, in your browser. From its next update, NSFW Filter runs it on every image you see while you browse. [How on-device NSFW image filtering works](/news/how-on-device-nsfw-image-filtering-works/) walks through the full path from page to prediction.
 
 {{< chrome-cta >}}

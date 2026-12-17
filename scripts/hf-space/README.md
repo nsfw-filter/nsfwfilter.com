@@ -23,9 +23,9 @@ tags:
 
 Check your own images with [explicit-image-classifier](https://huggingface.co/nsfw-filter/explicit-image-classifier), the 11 MB model inside the [NSFW Filter](https://nsfwfilter.com) browser extension. It runs in your browser with TensorFlow.js, on WebGL or WebAssembly. Your images aren't uploaded.
 
-The demo uses the extension's preprocessing and strictness thresholds.
+The demo runs v6 with the preprocessing and strictness thresholds of NSFW Filter 3.3.
 
-The weights are free for personal use and research under the [PolyForm Noncommercial License 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0). We don't license this version for commercial use. A commercial version is in training.
+The weights are free for personal use and research under the [PolyForm Noncommercial License 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0). Companies can [license it](https://nsfwfilter.com/licensing/) for commercial use.
 
 ## Sample images
 

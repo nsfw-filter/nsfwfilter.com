@@ -42,7 +42,7 @@ There's no limit on products, users or images. Sales tax is added at checkout wh
 | Trial | Not needed | [10 days](/evaluation-terms/) |
 | Refund | Not needed | [Within 10 days](/refunds/) |
 
-The commercial license and the trial cover v6 and later commercial versions. They don't cover v4b, the earlier version on the `main` branch. If you're unsure whether your use is commercial, email us and describe it.
+The commercial license and the trial cover v6 and later commercial versions. They don't cover v4b, the earlier version on the `v4b` branch. If you're unsure whether your use is commercial, email us and describe it.
 
 ## What the license covers
 
