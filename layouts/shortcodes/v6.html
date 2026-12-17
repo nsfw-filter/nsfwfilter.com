@@ -1,0 +1,4 @@
+{{- /* One v6 figure from the [v6] table in data/benchmark.toml, as written. */ -}}
+{{- $v := index site.Data.benchmark.v6 (.Get 0) -}}
+{{- if eq $v nil }}{{ errorf "data/benchmark.toml [v6] has no value %q" (.Get 0) }}{{ end -}}
+{{- $v -}}

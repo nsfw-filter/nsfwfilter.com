@@ -130,8 +130,8 @@
   <div class="wrap split">
     <div class="panel" aria-label="Model summary">
       <div class="panel-title">{{ partial "icon.html" (dict "name" "cpu" "size" 16) }}nsfw-filter/explicit-image-classifier</div>
-      <div class="row"><span class="k">Explicit web images blocked at about 1% false positives</span><span class="v up">{{ partial "bench.html" "matched_explicit_web" }}</span></div>
-      <div class="row"><span class="k">NSFWJS (MobileNetV2Mid) at the same setting</span><span class="v">{{ partial "bench.html" "matched_nsfwjs" }}</span></div>
+      <div class="row"><span class="k">v6 explicit web photos caught, independent test</span><span class="v up">{{ site.Data.benchmark.v6.explicit_photos }}</span></div>
+      <div class="row"><span class="k">Random safe web photos blocked</span><span class="v">{{ site.Data.benchmark.v6.safe_random }}</span></div>
       <div class="row"><span class="k">Size (TensorFlow.js, fp16)</span><span class="v">11 MB</span></div>
       <div class="row"><span class="k">Parameters</span><span class="v">5.6M</span></div>
       <div class="row"><span class="k">CPU time per image, 1 thread</span><span class="v">29.5 ms</span></div>
@@ -140,7 +140,7 @@
     <div class="body">
       <h2>Use the model in your app</h2>
       <p>The <a href="/model/">NSFW Filter model</a> is on Hugging Face in TF.js, ONNX and PyTorch formats.</p>
-      <p>Free for personal use and research. A commercial version is in training.</p>
+      <p>Free for personal use and research. Companies can license v6 for $3,000, paid once.</p>
       <div class="actions">
         {{ partial "btn.html" (dict "href" "/demo/" "label" "Try the demo" "icon" "image-up" "kind" "primary") }}
         {{ partial "btn.html" (dict "href" "/model/" "label" "See the model" "icon" "cpu") }}

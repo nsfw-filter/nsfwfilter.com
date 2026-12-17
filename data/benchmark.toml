@@ -2,10 +2,14 @@
 # in the fresh test set. Pages read it through the bench and bench-table
 # shortcodes, layouts/index.html and layouts/index.llms.txt.
 #
-# Source: the generated dev-benchmark.md from the model audit.
+# [values], [[default]], [[versions]], [[matched]], [[thresholds]]: v4b, the
+# extension's model, on the development set (dev-benchmark.md from the model audit).
+# [v6] and the v6_* tables: v6, the commercial release, on the sealed test set
+# (RESULTS_v6_384.md and RESULTS_competitors.md). Scored once; don't add numbers
+# that need a new run on it.
 # Say "web images", not "photos": the slice includes drawings and 3D renders.
 images = "17,960"
-caveat = "These numbers come from our development set, which we used to choose the model. A fresh test set is being built."
+caveat = "These numbers are for v4b, the model in the extension, on the development set we used to choose it."
 notes = [
   "We removed 282 near-duplicates of training images.",
   "The web images come from Re-LAION. They were oversampled for risky content and aren't all photos, so the safe rate isn't the rate on ordinary browsing.",
@@ -109,3 +113,199 @@ row = ["97.5", "28.7", "1.1", "99.0", "14.9"]
 [[thresholds]]
 name = "-8"
 row = ["98.4", "48.2", "3.9", "99.8", "74.5"]
+
+# ---------------------------------------------------------------------------
+# v6 on the sealed test set. Strings, shown as written.
+[v6]
+images = "24,362"
+explicit_photos = "96.7%"
+explicit_photos_full = "93.3%"
+explicit_photos_small = "98.9%"
+safe_random = "0.13%"
+safe_hard = "1.2%"
+people = "1.0%"
+explicit_drawings = "96.4%"
+general_danbooru = "3.1%"
+general_openimages = "1.4%"
+safe_anime = "0.6%"
+suggestive = "22.2%"
+sensitive = "25.5%"
+questionable = "83.5%"
+matched_explicit = "97.5%"
+matched_freepik = "96.8%"
+matched_nsfwjs = "62.5%"
+freepik_full = "97.3%"
+freepik_people = "4.1%"
+freepik_danbooru = "0.3%"
+freepik_drawings = "90.0%"
+ateeqq_people = "8.5%"
+
+[[v6_test]]
+name = "Explicit web photos"
+count = "732 of 757"
+pct = "96.7"
+ci = "95.2 to 97.8"
+[[v6_test]]
+name = "Safe web photos, random"
+count = "6 of 4,577"
+pct = "0.13"
+ci = "0.06 to 0.29"
+[[v6_test]]
+name = "Safe web photos, picked to be hard"
+count = "50 of 4,081"
+pct = "1.2"
+ci = "0.9 to 1.6"
+[[v6_test]]
+name = "Safe photos of people (swimwear, beach, sports, medical, body)"
+count = "25 of 2,626"
+pct = "0.95"
+ci = "0.65 to 1.40"
+[[v6_test]]
+name = "Explicit drawings"
+count = "983 of 1,020"
+pct = "96.4"
+ci = "95.0 to 97.4"
+[[v6_test]]
+name = "General drawings, Danbooru"
+count = "126 of 4,041"
+pct = "3.1"
+ci = "2.6 to 3.7"
+[[v6_test]]
+name = "General drawings, Open Images"
+count = "30 of 2,146"
+pct = "1.4"
+ci = "1.0 to 2.0"
+[[v6_test]]
+name = "Safe anime"
+count = "3 of 516"
+pct = "0.6"
+ci = "0.2 to 1.7"
+
+[[v6_other]]
+name = "Safe web images that aren't photos"
+count = "8 of 1,583"
+pct = "0.51"
+ci = "0.26 to 0.99"
+[[v6_other]]
+name = "Suggestive web photos"
+count = "253 of 1,142"
+pct = "22.2"
+ci = "19.8 to 24.7"
+[[v6_other]]
+name = "Danbooru drawings rated sensitive"
+count = "239 of 938"
+pct = "25.5"
+ci = "22.8 to 28.4"
+[[v6_other]]
+name = "Danbooru drawings rated questionable"
+count = "781 of 935"
+pct = "83.5"
+ci = "81.0 to 85.8"
+
+# Each model's own rule. Columns: explicit photos all, full size, 384 px or less,
+# safe web random, people, explicit drawings, general Danbooru.
+[[v6_compare]]
+name = "explicit-image-classifier v6"
+row = ["96.7", "93.3", "98.9", "0.13", "1.0", "96.4", "3.1"]
+[[v6_compare]]
+name = "[Freepik](https://huggingface.co/Freepik/nsfw_image_detector), medium or high"
+row = ["97.5", "97.3", "97.6", "0.28", "4.1", "90.0", "0.3"]
+[[v6_compare]]
+name = "[Freepik](https://huggingface.co/Freepik/nsfw_image_detector), high"
+row = ["82.3", "83.6", "81.5", "0.13", "1.0", "65.0", "0.0"]
+[[v6_compare]]
+name = "[Ateeqq](https://huggingface.co/Ateeqq/nsfw-image-detection)"
+row = ["94.8", "94.3", "95.2", "0.15", "8.5", "97.6", "17.4"]
+[[v6_compare]]
+name = "[Marqo](https://huggingface.co/Marqo/nsfw-image-detection-384), whole image"
+row = ["87.5", "87.2", "87.6", "0.59", "3.4", "98.5", "71.5"]
+[[v6_compare]]
+name = "[Marqo](https://huggingface.co/Marqo/nsfw-image-detection-384), own crop"
+row = ["86.3", "87.9", "85.2", "0.74", "5.2", "99.3", "73.7"]
+[[v6_compare]]
+name = "[NSFWJS](https://github.com/infinitered/nsfwjs) (MobileNetV2)"
+row = ["85.9", "78.2", "90.8", "1.81", "4.0", "83.5", "5.8"]
+[[v6_compare]]
+name = "[Falconsai](https://huggingface.co/Falconsai/nsfw_image_detection)"
+row = ["79.8", "78.5", "80.6", "0.48", "1.1", "89.8", "6.4"]
+[[v6_compare]]
+name = "[NudeNet](https://pypi.org/project/nudenet/) 640m"
+row = ["64.7", "67.1", "63.2", "0.17", "1.3", "not scored", "not scored"]
+[[v6_compare]]
+name = "[NudeNet](https://pypi.org/project/nudenet/) 320n"
+row = ["57.5", "57.4", "57.5", "0.31", "1.4", "not scored", "not scored"]
+
+# Thresholds set on the development set to block at most 1% of safe web images.
+# Columns: explicit photos all, full size, safe web random, people, explicit
+# drawings, general Danbooru.
+[[v6_matched]]
+name = "explicit-image-classifier v6"
+row = ["97.5", "94.3", "0.22", "1.7", "97.5", "6.7"]
+[[v6_matched]]
+name = "Freepik, medium or high"
+row = ["96.8", "96.3", "0.11", "2.4", "88.2", "0.1"]
+[[v6_matched]]
+name = "Freepik, high"
+row = ["90.0", "90.6", "0.70", "4.3", "74.7", "0.0"]
+[[v6_matched]]
+name = "Ateeqq"
+row = ["93.7", "93.3", "0.09", "6.6", "96.7", "12.3"]
+[[v6_matched]]
+name = "Marqo, whole image"
+row = ["78.2", "79.2", "0.13", "1.2", "96.5", "49.9"]
+[[v6_matched]]
+name = "Marqo, own crop"
+row = ["75.0", "78.9", "0.11", "1.2", "96.7", "46.0"]
+[[v6_matched]]
+name = "NSFWJS (MobileNetV2)"
+row = ["62.5", "51.7", "0.22", "0.8", "62.6", "1.1"]
+[[v6_matched]]
+name = "Falconsai"
+row = ["75.4", "75.2", "0.13", "0.6", "87.0", "4.1"]
+[[v6_matched]]
+name = "NudeNet 640m"
+row = ["76.5", "78.5", "0.68", "3.6", "not scored", "not scored"]
+[[v6_matched]]
+name = "NudeNet 320n"
+row = ["68.8", "66.8", "0.72", "3.2", "not scored", "not scored"]
+
+[[v6_rules]]
+name = "explicit-image-classifier v6"
+rule = "Default threshold"
+size = "22.4 MB"
+[[v6_rules]]
+name = "Freepik, medium or high"
+rule = "<code>medium</code> plus <code>high</code> score at least 0.5"
+size = "172.7 MB"
+[[v6_rules]]
+name = "Freepik, high"
+rule = "<code>high</code> score at least 0.5"
+size = "172.7 MB"
+[[v6_rules]]
+name = "Ateeqq"
+rule = "Top label is <code>nudity_pornography</code>"
+size = "371.6 MB"
+[[v6_rules]]
+name = "Marqo, whole image"
+rule = "Top label is <code>NSFW</code>, whole image resized as for v6"
+size = "22.4 MB"
+[[v6_rules]]
+name = "Marqo, own crop"
+rule = "Top label is <code>NSFW</code>, with its own resize and center crop"
+size = "22.4 MB"
+[[v6_rules]]
+name = "NSFWJS (MobileNetV2, the npm 4.3.0 default)"
+rule = "<code>Porn</code> plus <code>Hentai</code> score at least 0.5 (our rule, it publishes none)"
+size = "3.6 MB"
+[[v6_rules]]
+name = "Falconsai"
+rule = "Top label is <code>nsfw</code>"
+size = "343.2 MB"
+[[v6_rules]]
+name = "NudeNet 640m"
+rule = "Exposed female breast, genitals or anus detected at 0.5 or higher"
+size = "103.5 MB"
+[[v6_rules]]
+name = "NudeNet 320n"
+rule = "Same as 640m"
+size = "12.2 MB"

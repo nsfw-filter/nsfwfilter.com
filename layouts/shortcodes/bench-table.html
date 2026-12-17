@@ -21,6 +21,31 @@
 |---|---|---|---|---|---|
 {{ range $b.thresholds }}| {{ .name | safeHTML }} | {{ delimit .row " | " }} |
 {{ end }}
+{{- else if eq $t "v6_test" -}}
+| Images | Blocked | Percent | 95% interval |
+|---|---|---|---|
+{{ range $b.v6_test }}| {{ .name }} | {{ .count }} | {{ .pct }} | {{ .ci }} |
+{{ end }}
+{{- else if eq $t "v6_other" -}}
+| Images | Blocked | Percent | 95% interval |
+|---|---|---|---|
+{{ range $b.v6_other }}| {{ .name }} | {{ .count }} | {{ .pct }} | {{ .ci }} |
+{{ end }}
+{{- else if eq $t "v6_compare" -}}
+| Model | Explicit photos | Explicit photos, full size | Explicit photos, 384 px or less | Safe web photos | Safe photos of people | Explicit drawings | General drawings |
+|---|---|---|---|---|---|---|---|
+{{ range $b.v6_compare }}| {{ .name | safeHTML }} | {{ delimit .row " | " }} |
+{{ end }}
+{{- else if eq $t "v6_matched" -}}
+| Model | Explicit photos | Explicit photos, full size | Safe web photos | Safe photos of people | Explicit drawings | General drawings |
+|---|---|---|---|---|---|---|
+{{ range $b.v6_matched }}| {{ .name }} | {{ delimit .row " | " }} |
+{{ end }}
+{{- else if eq $t "v6_rules" -}}
+| Model | Blocks when | Weights |
+|---|---|---|
+{{ range $b.v6_rules }}| {{ .name }} | {{ .rule | safeHTML }} | {{ .size }} |
+{{ end }}
 {{- else if eq $t "notes" -}}
 {{ range $b.notes }}- {{ . | safeHTML }}
 {{ end }}

@@ -14,7 +14,7 @@ These terms cover nsfwfilter.com and anything you buy through it. The site is ru
 
 - **The NSFW Filter extension.** It's free and open source under GPL-3.0. That license covers its code.
 - **The explicit-image-classifier model.** The weights are downloadable and free for noncommercial use. The `LICENSE` file that comes with them has the terms.
-- **A commercial license for the model.** The commercial version is in training and not on sale yet. When it's released, a license costs $3,000, paid once per company. It covers any internal or product use of the commercial version, but not redistributing the weights on their own or reselling the model as a hosted API or SDK. It doesn't cover v4b. The [commercial license](/commercial-license/) has the terms, and the [licensing page](/licensing/) explains it.
+- **A commercial license for the model.** A license costs $3,000, paid once per company, through our reseller Paddle. It covers any internal or product use of v6 and later commercial versions, but not redistributing the weights on their own or reselling the model as a hosted API or SDK. It doesn't cover v4b. The [commercial license](/commercial-license/) has the terms, and the [licensing page](/licensing/) explains it.
 - **A 10-day evaluation for companies.** The [evaluation terms](/evaluation-terms/) cover it.
 
 If these terms conflict with one of those licenses, the license wins.

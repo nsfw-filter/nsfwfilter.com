@@ -32,7 +32,7 @@ It has 4,000+ users and 1,800+ stars on GitHub.
 
 ## Funding
 
-The extension is free, with no ads or paid tier. Its code is GPL-3.0. Sponsors on [Patreon](https://www.patreon.com/nsfwfilter) pay for the work. A [commercial version](/licensing/) of the model is in training, and licenses for it will help fund the extension. They won't change the extension. It stays free and runs on your device.
+The extension is free, with no ads or paid tier. Its code is GPL-3.0. Sponsors on [Patreon](https://www.patreon.com/nsfwfilter) pay for the work. [Commercial licenses](/licensing/) for the model help fund the extension. They won't change the extension. It stays free and runs on your device.
 
 ## Contact
 

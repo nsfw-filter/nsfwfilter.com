@@ -1,14 +1,14 @@
 ---
 title: "License the model"
 seoTitle: "Commercial license for an on-device NSFW image model, $3,000 once"
-description: "NSFW Filter's image classifier is free for personal projects and research. A commercial version is in training: $3,000 once per company, with a 10-day trial."
-subtitle: "The model behind NSFW Filter is free for personal projects and research. A commercial version is in training. It will cost $3,000, paid once per company."
+description: "NSFW Filter's image classifier is free for personal projects and research. Companies license v6 for $3,000 once, with a 10-day trial."
+subtitle: "The model behind NSFW Filter is free for personal projects and research. Companies license v6 for $3,000, paid once."
 type: "page"
 og_image: "images/og/licensing.jpg"
 ---
 
 <div class="cta-row">
-{{< btn href="mailto:contact@nsfwfilter.com?subject=Commercial%20version%20of%20explicit-image-classifier" label="Email us" icon="mail" kind="primary" class="plausible-event-name=License+inquiry+click plausible-event-placement=licensing" >}}
+{{< buy label="Buy a license" placement="licensing-top" >}}
 {{< btn href="/model/" label="See the model" icon="cpu" >}}
 </div>
 
@@ -16,14 +16,17 @@ og_image: "images/og/licensing.jpg"
 
 explicit-image-classifier is a 5.6M-parameter Vision Transformer. It flags sexually explicit photos and drawings. The TensorFlow.js version is 11 MB. It runs in a browser tab, an extension, a mobile app or on your own servers. There's no API to call, and images can stay on your users' devices.
 
-| Spec | explicit-image-classifier |
+| Spec | explicit-image-classifier v6 |
 |---|---|
-| Explicit web images blocked at about 1% false positives | {{< bench "matched_explicit_web" >}} (NSFWJS MobileNetV2Mid: {{< bench "matched_nsfwjs" >}}) on our [benchmark](/model/#accuracy) |
-| Formats | TensorFlow.js (11 MB, fp16), ONNX and PyTorch (22 MB, fp32) |
+| Explicit web photos caught | {{< v6 "explicit_photos" >}} at the default, on an [independent test](/model/#accuracy) |
+| Random safe web photos blocked | {{< v6 "safe_random" >}} |
+| Safe photos of people blocked | {{< v6 "people" >}} |
+| Explicit drawings caught | {{< v6 "explicit_drawings" >}} |
+| Formats | TensorFlow.js and ONNX (11 MB, fp16), ONNX, Transformers and timm (22 MB, fp32) |
 | Input | 384 × 384 RGB image |
 | CPU time per image | 29.5 ms on 1 thread, 15.7 ms on 4 |
 
-{{< bench "caveat" >}} These numbers are for the current noncommercial version. The commercial version will publish its own. Full accuracy results, thresholds and code are on [the model page](/model/).
+Results for nine other models on the same test, and where they do better, are on [the model page](/model/#other-models).
 
 ## Price
 
@@ -31,7 +34,7 @@ explicit-image-classifier is a 5.6M-parameter Vision Transformer. It flags sexua
 
 There's no limit on products, users or images. Sales tax is added at checkout where it applies.
 
-| | Noncommercial | Commercial (in training) |
+| | Noncommercial | Commercial |
 |---|---|---|
 | Who it's for | Personal use, research, charities, schools and public bodies | Companies and paid products |
 | Price | Free | $3,000 once per company |
@@ -39,14 +42,14 @@ There's no limit on products, users or images. Sales tax is added at checkout wh
 | Trial | Not needed | [10 days](/evaluation-terms/) |
 | Refund | Not needed | [Within 10 days](/refunds/) |
 
-The commercial license and the trial cover the commercial version. They don't cover v4b, the version released in December 2026. If you're unsure whether your use is commercial, email us and describe it.
+The commercial license and the trial cover v6 and later commercial versions. They don't cover v4b, the earlier version on the `main` branch. If you're unsure whether your use is commercial, email us and describe it.
 
 ## What the license covers
 
 - Every product you make and every internal tool you run.
 - Shipping the model inside an app, a browser extension, a device or a web page.
 - Changing the model, including fine-tuning it on your own images.
-- The commercial version, plus every new commercial version we release in the 12 months after you buy. You keep those versions for good.
+- v6, plus every new commercial version we release in the 12 months after you buy. You keep those versions for good.
 - Moving the license to the new owner if your company or product is acquired.
 
 ## What it doesn't cover
@@ -57,20 +60,21 @@ If your product is close to one of those lines, [email us](mailto:contact@nsfwfi
 
 ## Test it for 10 days
 
-Once the commercial version is out, download it and run it on your own images. A company can do this free for 10 days under the [evaluation terms](/evaluation-terms/). You don't need an account, and you don't need to tell us.
+Download v6 and run it on your own images. A company can do this free for 10 days under the [evaluation terms](/evaluation-terms/). You don't need an account, and you don't need to tell us.
 
 If you need more time, email us and we'll extend it.
 
-## Get the commercial version
-
-The commercial version is still in training, so you can't buy it yet. [Email us](mailto:contact@nsfwfilter.com?subject=Commercial%20version%20of%20explicit-image-classifier) to hear when it's ready.
-
-Once it's out:
+## Buy a license
 
 1. Test the model on your own images.
 2. Read the [commercial license](/commercial-license/). It's the same for every buyer.
 3. Pay through Paddle, our reseller and merchant of record. Paddle takes the payment, handles sales tax and sends the invoice.
 4. Keep the receipt. It's your proof of license.
+
+<div class="cta-row">
+{{< buy label="Buy a license, $3,000" placement="licensing-buy" >}}
+{{< btn href="mailto:contact@nsfwfilter.com?subject=Commercial%20license%20for%20explicit-image-classifier" label="Email us" icon="mail" class="plausible-event-name=License+inquiry+click plausible-event-placement=licensing" >}}
+</div>
 
 There is no license key to install. The license is a contract, and the model files don't check for it.
 
@@ -78,13 +82,15 @@ If it doesn't suit you after all, you have 10 days to get a [full refund](/refun
 
 ## Other options
 
+**Freepik's model** is free for commercial use under MIT. On our test it catches more full-size explicit photos than v6 and blocks fewer general drawings. It blocks more safe photos of people. Try it before you buy.
+
 **Falconsai** is free for commercial use under Apache-2.0. If it already catches enough for you, keep it.
 
 **NSFWJS** is free under MIT, runs in the browser and sorts images into five classes. Our model gives one score, so it isn't a drop-in replacement.
 
 **Cloud APIs** such as [Amazon Rekognition](https://aws.amazon.com/rekognition/pricing/) charge for each image and need you to send it to the provider. They cover more, including violence. Choose one if you need that or don't want to run a model.
 
-Results for the models we tested are on [the model page](/model/).
+Results for the models we tested are on [the model page](/model/#other-models).
 
 ## Questions
 
@@ -135,3 +141,18 @@ It helps you keep them on systems you control. Under [HIPAA's definitions](https
 ## The extension needs no license
 
 NSFW Filter, the browser extension, is free and open source under GPL-3.0. Anyone can install it, at home or at work. This page only covers using the model in your own software.
+
+## The commercial release
+
+The current commercial release is **explicit-image-classifier v6**, on the `v6` branch of [nsfw-filter/explicit-image-classifier](https://huggingface.co/nsfw-filter/explicit-image-classifier/tree/v6) at commit `34d6b4326c9c8e76b0dc9171dda7a97c1245fc21`. SHA-256 checksums of its model files:
+
+| File | SHA-256 |
+|---|---|
+| `model.safetensors` | `8a42ddd1be2a364633c22c3341d1bd42cce6029597053b3c7ea14e875c393498` |
+| `onnx/model.onnx` | `beb22c349eb59f4f12b22bc3ec1678080f4183ecd319a02743d968504f6ad8a7` |
+| `onnx/model_fp16.onnx` | `ed1dbd1f3b0ab11080441d9ee5921d55884f04be79b532987237cbe54a47eec9` |
+| `timm/model.safetensors` | `cf67ab2de2569a5efd421fe7d967d584873774a5b9344a1ba4040c7858d0a91c` |
+| `tfjs/model.json` | `e85f88bde9a1e179762def027be7b08bae0178dad7e3ad553036e69f5ec43ed2` |
+| `tfjs/group1-shard1of3.bin` | `8929f056e88358be1deb23598db75403562c2dfc90af6a022fd8e9558833b765` |
+| `tfjs/group1-shard2of3.bin` | `543729b3b73c07ca3a6290eaf1c3121be436bc832d99cb27c3178c2210d597b3` |
+| `tfjs/group1-shard3of3.bin` | `568529361afa4ac06125bc14277107f5585f6fe5325cd73b4fc8345fe7ffcba4` |
