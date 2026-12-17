@@ -13,7 +13,7 @@ og_image: "images/og/demo.jpg"
 
 The model gives each image one score: the log-odds that it's explicit. The explicit probability is the same score as a percentage. An image is blocked when its log-odds reach the slider's threshold: +4 at Lenient, −3 at the default and −8 at Strict.
 
-The default sits at a probability of about 5%. At −3 the model blocks {{< bench "explicit_web" >}} of explicit web images and {{< bench "safe_web" >}} of safe ones on our [benchmark](/model/#accuracy). {{< bench "caveat" >}} The [model page](/model/#thresholds) has the full table.
+The default sits at a probability of about 5%. At −3 the model blocks {{< bench "explicit_web" >}} of explicit web images and {{< bench "safe_web" >}} of safe ones on our [development set](/model/#v4b-in-the-extension). {{< bench "caveat" >}} The [model page](/model/#thresholds) has the full table.
 
 ## What it blocks
 
@@ -29,6 +29,6 @@ The model, preprocessing and thresholds match the [NSFW Filter extension](/news/
 
 ## Use it in your own app
 
-The weights are on [Hugging Face](https://huggingface.co/nsfw-filter/explicit-image-classifier) in TensorFlow.js, ONNX and PyTorch formats. They're free for personal use and research under the PolyForm Noncommercial License 1.0.0. The [model page](/model/#use-it-with-tensorflowjs) has the code this demo runs. A [commercial version](/licensing/) is in training.
+The weights are on [Hugging Face](https://huggingface.co/nsfw-filter/explicit-image-classifier) in TensorFlow.js, ONNX and PyTorch formats. They're free for personal use and research under the PolyForm Noncommercial License 1.0.0. This demo runs v4b. The [model page](/model/#use-it-with-tensorflowjs) has code for v6, the current release, which companies can [license](/licensing/).
 
 {{< chrome-cta >}}

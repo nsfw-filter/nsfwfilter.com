@@ -22,7 +22,7 @@ stats:
   - icon: "hard-drive"
     value: "11 MB"
     label: "model, inside the extension"
-stats_note: "On our development set. [How we measured](/model/#accuracy)"
+stats_note: "On our development set. [How we measured](/model/#v4b-in-the-extension)"
 
 steps:
   - icon: "download"
@@ -94,5 +94,5 @@ faq:
   - question: "Does NSFW Filter slow down my browser?"
     answer: "Not noticeably on most computers. The model runs on your GPU through WebGL, or on the CPU through WebAssembly. Each image is checked once and the result is cached."
   - question: "Can I use the NSFW Filter model in my own app?"
-    answer: "Yes. It's on Hugging Face as nsfw-filter/explicit-image-classifier, in TensorFlow.js, ONNX and PyTorch formats. It's free for personal use and research under the PolyForm Noncommercial License 1.0.0. A commercial version is in training. Email contact@nsfwfilter.com to hear when it's ready. See [the NSFW Filter model](/model/)."
+    answer: "Yes. It's on Hugging Face as nsfw-filter/explicit-image-classifier, in TensorFlow.js, ONNX and PyTorch formats. It's free for personal use and research under the PolyForm Noncommercial License 1.0.0. Companies can buy a commercial license for v6. See [the NSFW Filter model](/model/)."
 ---

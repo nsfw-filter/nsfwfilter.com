@@ -1,0 +1,16 @@
+{{- /* The Paddle checkout button. {{< buy label="Buy a license" >}} Falls back to email without JavaScript. */ -}}
+{{- $p := site.Params.paddle -}}
+{{ partial "btn.html" (dict "href" "mailto:contact@nsfwfilter.com?subject=Buy%20a%20commercial%20license" "label" (.Get "label" | default "Buy a license") "icon" "shopping-cart" "kind" (.Get "kind" | default "primary") "class" (printf "js-buy plausible-event-name=Buy+click plausible-event-placement=%s" (.Get "placement" | default "licensing"))) }}
+{{- if not (.Page.Scratch.Get "paddle") }}{{ .Page.Scratch.Set "paddle" true }}
+<script src="https://cdn.paddle.com/paddle/v2/paddle.js" defer></script>
+<script>
+addEventListener("DOMContentLoaded", () => {
+  if (!window.Paddle) return;
+  Paddle.Initialize({ token: "{{ $p.token }}" });
+  document.querySelectorAll(".js-buy").forEach((a) => a.addEventListener("click", (e) => {
+    e.preventDefault();
+    Paddle.Checkout.open({ items: [{ priceId: "{{ $p.price }}", quantity: 1 }] });
+  }));
+});
+</script>
+{{- end }}

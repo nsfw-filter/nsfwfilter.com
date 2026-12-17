@@ -14,6 +14,12 @@ huggingface = "https://huggingface.co/nsfw-filter/explicit-image-classifier"
 patreon = "https://www.patreon.com/nsfwfilter"
 email = "contact@nsfwfilter.com"
 
+# Paddle Billing checkout. The client-side token is public by design: it can only
+# open checkouts, not read or change the account.
+[paddle]
+token = "live_ad2e79a4021bcdd68606a1ca63d"
+price = "pri_01m9yx46cj1py4h1qyk18hchv6"
+
 [metadata]
 description = "NSFW Filter is a free, open source browser extension that blocks explicit images on any website. Its 11 MB AI model runs in your browser."
 author = "Navendu Pottekkat"
