@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- push.py fills the {{...}} slots: icons from the site, figures from data/benchmark.toml. -->
+<!-- push.py fills the {{...}} slots: icons from the site, v6 figures from data/benchmark.toml. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -27,15 +27,15 @@
         <h1>Check images for explicit content</h1>
         <p class="lede">Our 11 MB model, explicit-image-classifier, runs inside NSFW Filter. Here it runs in this tab, and your images aren't uploaded.</p>
         <div class="hero-cta">
-          <a class="btn btn-primary" href="https://huggingface.co/nsfw-filter/explicit-image-classifier" target="_blank" rel="noopener">{{icon:download:18}}Get the weights</a>
+          <a class="btn btn-primary" href="https://huggingface.co/nsfw-filter/explicit-image-classifier/tree/v6" target="_blank" rel="noopener">{{icon:download:18}}Get the weights</a>
           <a class="btn btn-ghost" href="#code">{{icon:code:18}}See the code</a>
         </div>
-        <p class="hero-note">Free for personal use and research. A commercial version is in training.</p>
+        <p class="hero-note">Free for personal use and research. Companies can license it.</p>
       </div>
 
       <section class="demo" id="demo" aria-label="Model demo" data-preload
         data-tf="./tf.js" data-wasm="./"
-        data-model="https://huggingface.co/nsfw-filter/explicit-image-classifier/resolve/main/tfjs/model.json">
+        data-model="https://huggingface.co/nsfw-filter/explicit-image-classifier/resolve/v6/tfjs/model.json">
         <label class="demo-drop" for="demo-file">
           <input id="demo-file" class="sr-only" type="file" accept="image/*" multiple>
           {{icon:image-up:28}}
@@ -63,7 +63,7 @@
             <input id="demo-strict" type="range" min="1" max="100" value="55" aria-describedby="demo-strict-note">
             <span class="demo-strict-ends" aria-hidden="true"><span>Lenient</span><span>Strict</span></span>
           </label>
-          <p id="demo-strict-note" class="demo-note">Same slider as the extension. Moving it updates the verdicts without checking again.</p>
+          <p id="demo-strict-note" class="demo-note">Same slider as the extension from version 3.3. Moving it updates the verdicts without checking again.</p>
         </div>
       </section>
     </div>
@@ -73,16 +73,16 @@
     <div class="wrap">
       <div class="sec-head">
         <h2>Accuracy at the default strictness</h2>
-        <p>The share of each image type that the model blocks on our development benchmark.</p>
+        <p>The share of each image type that v6 blocks on our independent test set.</p>
       </div>
       <div class="stats-card">
         <div class="stats">
-          <div class="stat"><span class="ic">{{icon:globe:20}}</span><b>{{bench:explicit_web}}</b><span>of explicit web images</span></div>
-          <div class="stat"><span class="ic">{{icon:images:20}}</span><b>{{bench:explicit_drawings}}</b><span>of explicit drawings</span></div>
-          <div class="stat"><span class="ic">{{icon:shield-check:20}}</span><b>{{bench:safe_web}}</b><span>of safe web images</span></div>
-          <div class="stat"><span class="ic">{{icon:book-open:20}}</span><b>{{bench:general_drawings}}</b><span>of general-rated drawings</span></div>
+          <div class="stat"><span class="ic">{{icon:globe:20}}</span><b>{{v6:explicit_photos}}</b><span>of explicit web photos</span></div>
+          <div class="stat"><span class="ic">{{icon:images:20}}</span><b>{{v6:explicit_drawings}}</b><span>of explicit drawings</span></div>
+          <div class="stat"><span class="ic">{{icon:shield-check:20}}</span><b>{{v6:safe_random}}</b><span>of random safe web photos</span></div>
+          <div class="stat"><span class="ic">{{icon:book-open:20}}</span><b>{{v6:general_danbooru}}</b><span>of general-rated drawings</span></div>
         </div>
-        <div class="stats-note">{{icon:info:16}}<p>These numbers come from our development set of {{bench:images}} images, which we used to choose the model and its default threshold. We removed 282 near-duplicates of training images. The web images were oversampled for risky content and aren't all photos, so the safe rate isn't the rate on ordinary browsing. Claude labeled the web images. Danbooru's ratings label the drawings. A fresh test set is being built.</p></div>
+        <div class="stats-note">{{icon:info:16}}<p>We scored v6 once on {{v6:images}} images that weren't used to train it, choose it or set its threshold. An AI judge (Claude) labeled the web photos, and the drawings use the ratings from their sources. No person checked the labels, so some are wrong. The test set isn't published. It's full of explicit images we don't have the rights to share.</p></div>
       </div>
     </div>
   </section>
@@ -91,16 +91,17 @@
     <div class="wrap">
       <div class="sec-head">
         <h2>Compared with other models</h2>
-        <p>We set every model to block about 1% of safe web images in the same benchmark. The table shows how many explicit web images each then blocked.</p>
+        <p>We scored nine other models once on the same test images, each with its own rule for when to block. Percent blocked:</p>
       </div>
       <div class="prose space-wide">
         <div class="table-wrap"><table>
-          <thead><tr><th>Model</th><th>Size (fp32)</th><th>Explicit web images blocked</th><th>95% interval (%)</th></tr></thead>
+          <thead><tr><th>Model</th><th>Size</th><th>Explicit web photos</th><th>Safe web photos, random</th><th>Safe photos of people</th><th>Explicit drawings</th><th>General drawings</th></tr></thead>
           <tbody>
-{{bench:matched_rows}}
+{{v6:compare_rows}}
           </tbody>
         </table></div>
-        <p>At that setting our model also blocks {{bench:matched_general_drawings}} of general-rated drawings. FocalNet NSFW, nsfw_image_detection and NSFWJS block fewer. FocalNet NSFW was part of the teacher that trained our model, so that comparison isn't independent.</p>
+        <p>Freepik's medium-or-high rule catches more full-size explicit photos and blocks fewer general drawings. v6 blocks fewer safe photos of people and catches more explicit drawings than Freepik. The labels follow our definition of explicit, and the other models were built to their own, so part of any gap is a difference in policy.</p>
+        <p>The <a href="https://nsfwfilter.com/model/#accuracy" target="_blank" rel="noopener">model page</a> has each model's rule, a comparison at matched thresholds and the 95% intervals.</p>
       </div>
     </div>
   </section>
@@ -115,7 +116,7 @@
           <pre tabindex="0"><code>import * as tf from "@tensorflow/tfjs";
 
 const url = "https://huggingface.co/nsfw-filter/" +
-  "explicit-image-classifier/resolve/main/tfjs/model.json";
+  "explicit-image-classifier/resolve/v6/tfjs/model.json";
 const model = await tf.loadGraphModel(url);
 
 // Draw at full size. A scaled &lt;img&gt; is read at its displayed size.
@@ -130,7 +131,7 @@ const z = tf.tidy(() =&gt; {
     .div(255).sub(0.5).div(0.5).expandDims(0);
   return model.predict(x).dataSync()[0];
 });
-const blocked = z &gt;= -3; // the default strictness</code></pre>
+const blocked = z &gt;= -3.70; // the default strictness</code></pre>
         </div>
       </div>
       <div>
@@ -158,8 +159,9 @@ const blocked = z &gt;= -3; // the default strictness</code></pre>
       </div>
       <div>
         <h2>License</h2>
-        <p>The weights are free for personal use and research under the <a href="https://polyformproject.org/licenses/noncommercial/1.0.0" target="_blank" rel="noopener">PolyForm Noncommercial License 1.0.0</a>. We don't license this version for commercial use. A commercial version is in training.</p>
+        <p>The weights are free for personal use and research under the <a href="https://polyformproject.org/licenses/noncommercial/1.0.0" target="_blank" rel="noopener">PolyForm Noncommercial License 1.0.0</a>. Companies can license v6 for commercial use.</p>
         <div class="actions">
+          <a class="btn btn-primary" href="https://nsfwfilter.com/licensing/" target="_blank" rel="noopener">{{icon:badge-check:18}}Licensing</a>
           <a class="btn btn-ghost" href="mailto:contact@nsfwfilter.com">{{icon:mail:18}}Email us</a>
         </div>
       </div>

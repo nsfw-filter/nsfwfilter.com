@@ -24,7 +24,7 @@ const GPU_GRACE = 1500;
 // A GPU that compiles nothing new, or doesn't return a score, for this long is
 // treated as hung.
 const GPU_STALL = 30000;
-const STRICTNESS_ANCHORS = [[1, 4], [55, -3], [100, -8]];
+const STRICTNESS_ANCHORS = [[1, 4], [55, -3.704980492591858], [100, -8]];
 
 const threshold = (value) => {
   const v = Math.min(100, Math.max(1, value));
