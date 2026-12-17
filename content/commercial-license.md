@@ -1,13 +1,13 @@
 ---
 title: "Commercial license"
 seoTitle: "NSFW Filter commercial license, version 1.0"
-description: "The full text of the NSFW Filter commercial license for the explicit-image-classifier model: $3,000 once per company, perpetual, with 12 months of new versions."
+description: "The full text of the NSFW Filter commercial license for the explicit-image-classifier model: $3,000 once per company, perpetual, with 12 months of new commercial versions."
 subtitle: "Version 1.0. The agreement you accept when you buy a license for the commercial version of the model."
 type: "page"
 og_image: "images/og/licensing.jpg"
 ---
 
-Version 1.0. Last updated December 16, 2026.
+Version 1.0. Last updated December 17, 2026.
 
 This is an agreement between you and Navendu Pottekkat, an individual trading as NSFW Filter ("we", "us"). It lets your company use the commercial release of the explicit-image-classifier model in its products and work, for a one-time fee. It doesn't cover v4b.
 
@@ -17,8 +17,8 @@ You accept this agreement when you pay the fee. If you accept for a company, you
 
 - **Licensed Model** means the weights, config files and example code of:
   - the Commercial Release described in section 4, and
-  - every version of explicit-image-classifier we release in the 12 months after the purchase date.
-- **Excluded versions** means explicit-image-classifier v4b, in every format, and every version released before the Commercial Release. They aren't part of the Licensed Model, even if they share its name. This agreement gives you no rights to them.
+  - any later version we expressly designate as a commercial release and release within 12 months after the purchase date.
+- **Excluded versions** means explicit-image-classifier v4b, in every format, and any other version we haven't expressly designated as a commercial release. They aren't part of the Licensed Model, even if they share its name. This agreement gives you no rights to them.
 - **You** means the company or person named on the order, plus any company it controls. Control means owning more than half of a company, or having the power to direct it.
 - **Your product** means any software, device or service you make or run, including internal tools.
 - **Fee** means the price you paid for this license, before tax.
@@ -47,13 +47,15 @@ These limits also cover any version of the Licensed Model you change.
 
 You can use the Licensed Model inside a product that has its own API, if that API doesn't sell the Licensed Model's image classification to other companies. If you're unsure which side you're on, email us before you buy.
 
+If your product is open source, you can ship the Licensed Model in the builds you sell or license to your customers. Keep it out of your public source repository and your free downloads, and don't publish its files where anyone can fetch them.
+
 ## 4. Covered versions
 
 The Commercial Release is the version we name as the commercial release on the [licensing page](/licensing/), with its version name, Hugging Face commit and file checksums.
 
-Your license also covers every version of explicit-image-classifier we release in the 12 months after the purchase date. We list each one on the licensing page. A version released after those 12 months isn't covered.
+We designate a later version as commercial by saying so in its release notes and on the [licensing page](/licensing/). If we designate it and release it in the 12 months after the purchase date, your license covers it. A version we don't designate isn't covered, whatever its name or release date.
 
-You can keep using every covered version forever. We don't promise to release a new version in that time.
+You can keep using every covered version forever. We don't promise to release or designate a new version in that time.
 
 ## 5. No license key
 

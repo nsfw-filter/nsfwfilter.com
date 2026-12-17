@@ -46,7 +46,7 @@ The commercial license and the trial cover the commercial version. They don't co
 - Every product you make and every internal tool you run.
 - Shipping the model inside an app, a browser extension, a device or a web page.
 - Changing the model, including fine-tuning it on your own images.
-- The commercial version, plus every version we release in the 12 months after you buy. You keep those versions for good.
+- The commercial version, plus every new commercial version we release in the 12 months after you buy. You keep those versions for good.
 - Moving the license to the new owner if your company or product is acquired.
 
 ## What it doesn't cover
