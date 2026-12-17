@@ -89,7 +89,7 @@ name = "[nsfw_image_detection](https://huggingface.co/Falconsai/nsfw_image_detec
 pct = "71.0"
 ci = "65.1 to 75.4"
 [[matched]]
-name = "[NSFWJS](https://github.com/infinitered/nsfwjs)"
+name = "[NSFWJS](https://github.com/infinitered/nsfwjs) (MobileNetV2Mid)"
 pct = "71.0"
 ci = "66.2 to 76.1"
 
