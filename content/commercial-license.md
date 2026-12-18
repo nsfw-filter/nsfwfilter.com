@@ -1,13 +1,13 @@
 ---
 title: "Commercial license"
-seoTitle: "NSFW Filter commercial license, version 1.0"
+seoTitle: "NSFW Filter commercial license, version 1.1"
 description: "The full text of the NSFW Filter commercial license for the explicit-image-classifier model: $3,000 once per company, perpetual, with 12 months of new commercial versions."
-subtitle: "Version 1.0. The agreement you accept when you buy a license for the commercial version of the model."
+subtitle: "Version 1.1. The agreement you accept when you buy a license for the commercial version of the model."
 type: "page"
 og_image: "images/og/licensing.jpg"
 ---
 
-Version 1.0. Last updated December 17, 2026.
+Version 1.1. Last updated December 18, 2026.
 
 This is an agreement between you and Navendu Pottekkat, an individual trading as NSFW Filter ("we", "us"). It lets your company use the commercial release of the explicit-image-classifier model in its products and work, for a one-time fee. It doesn't cover v4b.
 
@@ -105,7 +105,13 @@ When this license ends, stop using the Licensed Model, stop shipping it, and del
 
 ## 13. General
 
-The laws of India govern this agreement. The courts of India have jurisdiction over any dispute about it.
+The laws of India govern this agreement, without regard to conflict-of-law rules. The UN Convention on Contracts for the International Sale of Goods doesn't apply.
+
+If a dispute comes up, email the other side first. We'll both try in good faith to settle it within 30 days.
+
+After that, a claim against us must be brought in the courts of Bengaluru, Karnataka, India, and a claim against you in the courts where your company has its main office. Each of us accepts the jurisdiction of those courts.
+
+Either of us can ask any court, at any time, for an urgent order to stop misuse of the Licensed Model or other intellectual property.
 
 This is the whole agreement about the Licensed Model between you and us. Changes must be in writing and agreed by both. A new version of this page doesn't change a license you already bought. If a court finds one part invalid, the rest stays in force.
 
