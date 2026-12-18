@@ -30,7 +30,7 @@ Once you've paid the fee, you have a worldwide, non-exclusive, perpetual license
 
 - use the Licensed Model for any internal or product use, except as section 3 says, in any number of products, on any number of machines, for any number of images and users.
 - change the Licensed Model. You can convert it, compress it, fine-tune it, or combine it with other models.
-- ship the Licensed Model inside your product, including on your customers' devices and servers, and in web pages that download it to a browser.
+- ship the Licensed Model inside your product, including on your customers' devices and servers, in web pages that download it to a browser, and in apps and browser extensions you publish on public stores, free or paid.
 - let contractors and hosting providers do these things for you.
 
 There are no usage fees and no reporting. Your customers can use the Licensed Model as part of your product. They don't need a license from us for that.
