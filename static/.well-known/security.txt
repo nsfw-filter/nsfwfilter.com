@@ -1,0 +1,4 @@
+Contact: mailto:contact@nsfwfilter.com
+Expires: 2027-12-18T00:00:00Z
+Canonical: https://nsfwfilter.com/.well-known/security.txt
+Preferred-Languages: en

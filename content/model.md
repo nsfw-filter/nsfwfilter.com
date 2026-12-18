@@ -13,7 +13,7 @@ outputs: ["HTML", "markdown"]
 
 explicit-image-classifier flags sexually explicit photos and drawings. The current version is v6. On an [independent test](#accuracy) of {{< v6 "images" >}} images, it caught {{< v6 "explicit_photos" >}} of explicit web photos and blocked {{< v6 "safe_random" >}} of random safe ones at the default threshold.
 
-We trained it for [NSFW Filter](https://github.com/nsfw-filter/nsfw-filter). The extension still runs [v4b](#v4b-in-the-extension) and moves to v6 in its next update. The v6 weights are on [Hugging Face](https://huggingface.co/nsfw-filter/explicit-image-classifier/tree/v6), on the `v6` branch.
+We trained it for [NSFW Filter](https://github.com/nsfw-filter/nsfw-filter). The extension has run v6 [since 3.3.0](#in-the-extension). The v6 weights are on [Hugging Face](https://huggingface.co/nsfw-filter/explicit-image-classifier/tree/v6), on the `v6` branch.
 
 <div class="cta-row">
 {{< btn href="https://huggingface.co/nsfw-filter/explicit-image-classifier/tree/v6" label="Get the weights" icon="download" kind="primary" class="plausible-event-name=Model+download+click plausible-event-placement=model" >}}
@@ -138,19 +138,21 @@ We started from Marqo's weights and replaced the two-class head with a single lo
 
 The image pool had 563,206 files from Re-LAION, Danbooru, COCO, CC3M and fashion photos. We held back 28,595 to monitor training. The full recipe is on the model card.
 
-## v4b in the extension
+## In the extension
 
-NSFW Filter runs v4b until its next update. These are v4b's results on the development set we used to choose it, not an independent test. At the extension's default, it blocked:
+NSFW Filter has run v6 since version 3.3.0, released December 17, 2026. Its strictness slider sets the threshold on `z`, from +4 (Lenient) through -3.70 (the default) to -8 (Strict).
+
+These are v6's results on the development set of {{< bench "images" >}} images we used to set the default. It isn't an independent test. At the extension's default, it blocked:
 
 {{% bench-table "default" %}}
 
 {{% bench-table "notes" %}}
 
-The extension's strictness slider sets the threshold on `z`, from +4 (Lenient) through -3 (the default) to -8 (Strict). Percent blocked at each setting:
+Percent blocked at each slider setting:
 
 {{% bench-table "thresholds" %}}
 
-v4b is on the `v4b` branch on Hugging Face. The commercial license doesn't cover it.
+Versions 3.2.0 to 3.2.2 ran v4b, the previous version. It's on the `v4b` branch on Hugging Face. The commercial license doesn't cover it.
 
 ## License
 
@@ -180,6 +182,6 @@ No. It only detects sexually explicit content. It's not built for detecting ille
 
 ## Try it
 
-The [demo](/demo/) runs v6 on images you pick, in your browser. From its next update, NSFW Filter runs it on every image you see while you browse. [How on-device NSFW image filtering works](/news/how-on-device-nsfw-image-filtering-works/) walks through the full path from page to prediction.
+The [demo](/demo/) runs v6 on images you pick, in your browser. NSFW Filter runs it on every image you see while you browse. [How on-device NSFW image filtering works](/news/how-on-device-nsfw-image-filtering-works/) walks through the full path from page to prediction.
 
 {{< chrome-cta >}}

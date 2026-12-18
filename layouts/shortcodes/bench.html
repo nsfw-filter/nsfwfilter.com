@@ -1,2 +1,7 @@
+{{- /* One dev-set figure from data/benchmark.toml. A second argument "v4b" reads the [v4b] table, for the v3.2.0 post. */ -}}
 {{- $k := .Get 0 -}}
-{{- if in (slice "caveat" "images") $k }}{{ index site.Data.benchmark $k }}{{ else }}{{ partial "bench.html" $k }}{{ end -}}
+{{- if eq (.Get 1) "v4b" -}}
+{{- $v := index site.Data.benchmark.v4b $k -}}
+{{- if eq $v nil }}{{ errorf "data/benchmark.toml [v4b] has no value %q" $k }}{{ end -}}
+{{- if eq $k "caveat" }}{{ $v }}{{ else }}{{ printf "%.1f%%" (float $v) }}{{ end -}}
+{{- else if in (slice "caveat" "images") $k }}{{ index site.Data.benchmark $k }}{{ else }}{{ partial "bench.html" $k }}{{ end -}}

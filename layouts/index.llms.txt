@@ -2,7 +2,7 @@
 
 > A free, open source browser extension that blocks explicit images with an AI model running on the user's own device, and the 11 MB image classifier behind it, which developers can use in their own apps.
 
-The extension works in Chrome, Edge, Brave, Opera and Vivaldi. Nothing a user browses is uploaded: the model ships inside the extension. At the default strictness it blocked {{ partial "bench.html" "explicit_web" }} of explicit web images and {{ partial "bench.html" "safe_web" }} of safe ones. {{ site.Data.benchmark.caveat }} The extension is GPL-3.0. The model weights are free for personal use and research under the PolyForm Noncommercial License 1.0.0. Companies can buy a commercial license for v6, the current model release.
+The extension works in Chrome, Edge, Brave, Opera and Vivaldi. Nothing a user browses is uploaded: the model ships inside the extension. It runs v6 of the model. At the default strictness, on an independent test of {{ site.Data.benchmark.v6.images }} images, v6 blocked {{ site.Data.benchmark.v6.explicit_photos }} of explicit web photos and {{ site.Data.benchmark.v6.safe_random }} of random safe ones. The extension is GPL-3.0. The model weights are free for personal use and research under the PolyForm Noncommercial License 1.0.0. Companies can buy a commercial license for v6, the current model release.
 
 ## Extension
 

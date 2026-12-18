@@ -51,7 +51,7 @@ The service worker caches the last 200 verdicts by address. Scrolling back up a 
 
 ## The model
 
-The model is [explicit-image-classifier](/model/), an 11 MB Vision Transformer we trained for the extension. It's a ViT-Tiny with 5.6 million parameters, fine-tuned from Marqo's nsfw-image-detection-384 on about 680,000 photos and drawings. Since [v3.2.0](/news/v3.2.0/) it's the only model the extension ships.
+The model is [explicit-image-classifier](/model/), an 11 MB Vision Transformer we trained for the extension. It's a ViT-Tiny with 5.6 million parameters, fine-tuned from Marqo's nsfw-image-detection-384 on photos and drawings. Since [v3.2.0](/news/v3.2.0/) it's the only model the extension ships, and since 3.3.0 the extension runs v6 of it.
 
 A Vision Transformer cuts an image into 16 x 16 pixel patches and looks at how the patches relate to each other. Ours takes a 384 x 384 input.
 
@@ -97,7 +97,7 @@ No. The model ships inside the extension and runs in your browser. No image, add
 
 ### What model does NSFW Filter use?
 
-Since v3.2.0, one model: our own [explicit-image-classifier](/model/). It's an 11 MB Vision Transformer (ViT-Tiny, 5.6 million parameters) fine-tuned from Marqo's nsfw-image-detection-384 on about 680,000 photos and drawings. There's no model picker.
+Since v3.2.0, one model: our own [explicit-image-classifier](/model/). It's an 11 MB Vision Transformer (ViT-Tiny, 5.6 million parameters) fine-tuned from Marqo's nsfw-image-detection-384 on photos and drawings. Since 3.3.0 it's v6. There's no model picker.
 
 ### Does NSFW Filter slow down my browser?
 
@@ -105,4 +105,4 @@ Not noticeably on most computers. The model runs on your GPU through WebGL and f
 
 ### Why are images hidden for a moment when a page loads?
 
-That's on purpose. NSFW Filter hides every image as the page starts loading and shows each one only after the model calls it safe. Safe images appear a moment later, and explicit ones stay blurred. A few explicit images still get through. The [v3.2.0 post](/news/v3.2.0/) has the miss rates.
+That's on purpose. NSFW Filter hides every image as the page starts loading and shows each one only after the model calls it safe. Safe images appear a moment later, and explicit ones stay blurred. A few explicit images still get through. The [model page](/model/#accuracy) has the miss rates.

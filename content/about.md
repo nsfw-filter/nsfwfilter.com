@@ -21,6 +21,7 @@ NSFW Filter has no server. The model ships inside the extension and checks each 
 | August 2023 | [v2.3.0](/news/v2.3.0/) added a site allowlist and a new design |
 | June 2026 | [v3.0.0](/news/v3.0.0/) moved to Manifest V3 and a ViT model |
 | December 2026 | [v3.2.0](/news/v3.2.0/) shipped [our own 11 MB model](/model/), trained on photos and drawings |
+| December 2026 | 3.3.0 moved to [v6 of the model](/model/#in-the-extension) |
 
 It has 4,000+ users and 1,800+ stars on GitHub.
 

@@ -11,9 +11,11 @@ og_image: "images/og/demo.jpg"
 
 ## Reading the score
 
-The model gives each image one score: the log-odds that it's explicit. The explicit probability is the same score as a percentage. An image is blocked when its log-odds reach the slider's threshold: +4 at Lenient, −3.70 at the default and −8 at Strict.
+The model gives each image one number, `z`. Higher means more likely explicit. An image is blocked when `z` reaches the slider's threshold: +4 at Lenient, −3.70 at the default and −8 at Strict.
 
-The default sits at a probability of about 2.4%. On our [independent test](/model/#accuracy) of {{< v6 "images" >}} images, the model blocked {{< v6 "explicit_photos" >}} of explicit web photos and {{< v6 "safe_random" >}} of random safe ones at the default. The [model page](/model/#thresholds) has other thresholds.
+The explicit score is `sigmoid(z + 3.70)`. It's 0.5 at the default threshold, the same score the npm package and the Hugging Face files give. Neither number is the chance that an image is explicit. [Choose a threshold](/docs/threshold/) explains both.
+
+On our [independent test](/model/#accuracy) of {{< v6 "images" >}} images, the model blocked {{< v6 "explicit_photos" >}} of explicit web photos and {{< v6 "safe_random" >}} of random safe ones at the default. The [model page](/model/#thresholds) has other thresholds.
 
 ## What it blocks
 
@@ -25,7 +27,11 @@ The demo checks only the first frame of an animated GIF or WebP. The extension c
 
 The page downloads the 11 MB model once, from this site. It runs on your GPU through WebGL, or on your CPU through WebAssembly if WebGL can't run it. Your images are read into the page and not sent anywhere. Once the model loads, you can go offline and keep checking images.
 
-The demo runs v6 with the same preprocessing and thresholds as [NSFW Filter](/news/how-on-device-nsfw-image-filtering-works/) 3.3, the update that moves the extension to v6. Until that update reaches you, the extension runs v4b and can give a different verdict.
+The demo runs v6 with the same preprocessing and thresholds as [NSFW Filter](/news/how-on-device-nsfw-image-filtering-works/) 3.3.0 and later.
+
+This page loads [Plausible's](/privacy/#this-website) script from plausible.io to count visits. Plausible gets the page view and button clicks. Your images stay in this tab.
+
+The demo bundles TensorFlow.js and other open source code. The [third-party notices](/notices/) list them.
 
 ## Use it in your own app
 

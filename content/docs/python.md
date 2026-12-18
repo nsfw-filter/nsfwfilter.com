@@ -93,8 +93,10 @@ session = ort.InferenceSession("explicit-image-classifier/onnx/model.onnx", prov
 not_explicit, explicit = session.run(None, {"pixel_values": preprocess("photo.jpg")})[0][0]
 z = float(explicit - not_explicit) + T0
 print("explicit" if z >= THRESHOLD else "not_explicit", round(z, 2))
-# not_explicit -10.19
+# not_explicit -10.12
 ```
+
+The sample output is for [`popup-window.png`](https://github.com/nsfw-filter/nsfw-filter/blob/master/demo/images/popup-window.png), a safe screenshot of the NSFW Filter popup. The pipeline example above used the same image. Its score is a little lower because the pipeline resizes the image its own way.
 
 `z` is the model's raw score. Higher means more likely explicit. The output is two logits, `[not_explicit, explicit]`, with the default threshold built in. Adding `T0` back gives `z`, so you can compare it with any [threshold](/docs/threshold/).
 

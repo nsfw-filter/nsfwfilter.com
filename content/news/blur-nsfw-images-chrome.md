@@ -39,7 +39,7 @@ The model runs on the GPU through WebGL, or on the CPU through WebAssembly when 
 
 ## Accuracy
 
-On our [benchmark](/model/#accuracy), the default strictness blocked {{< bench "explicit_web" >}} of explicit web images and {{< bench "safe_web" >}} of safe ones. On drawings it blocked {{< bench "explicit_drawings" >}} of explicit ones and {{< bench "general_drawings" >}} of general ones. {{< bench "caveat" >}}
+On our [benchmark](/model/#in-the-extension), the default strictness blocked {{< bench "explicit_web" >}} of explicit web images and {{< bench "safe_web" >}} of safe ones. On drawings it blocked {{< bench "explicit_drawings" >}} of explicit ones and {{< bench "general_drawings" >}} of general ones. {{< bench "caveat" >}}
 
 Some explicit images will get through, and some safe ones will be blurred. To show a safe image that was blurred, right-click it and pick **Unhide this (NSFW Filter)**.
 

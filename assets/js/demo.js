@@ -226,11 +226,13 @@ const score = async (canvas) => {
 
 const backendName = (b) => (b === "webgl" ? "your GPU (WebGL)" : "your CPU (WebAssembly)");
 
-const formatProb = (z) => {
-  const p = 1 / (1 + Math.exp(-z));
-  if (p < 0.001) return "under 0.1%";
-  if (p > 0.999) return "over 99.9%";
-  return `${(p * 100).toFixed(p < 0.1 || p > 0.9 ? 1 : 0)}%`;
+// sigmoid(z - t0): 0.5 at the default threshold, the score the npm package and
+// the Hugging Face files report. Not a probability.
+const formatScore = (z) => {
+  const s = 1 / (1 + Math.exp(-(z - STRICTNESS_ANCHORS[1][1])));
+  if (s < 0.001) return "under 0.001";
+  if (s > 0.999) return "over 0.999";
+  return s.toFixed(3);
 };
 
 const render = (li) => {
@@ -254,7 +256,7 @@ const updateStrictLabel = () => {
   const v = Number(strict.value);
   const t = threshold(v).toFixed(1).replace("-", "−");
   strictOut.textContent = v === 55 ? "55, the default" : `${v}`;
-  strict.setAttribute("aria-valuetext", `${v}, blocks at log-odds ${t} and above`);
+  strict.setAttribute("aria-valuetext", `${v}, blocks at z ${t} and above`);
 };
 
 let queue = Promise.resolve();
@@ -299,8 +301,8 @@ const check = async (li) => {
   }
   const { z, name, ms } = result;
   li.dataset.z = String(z);
-  li.querySelector(".demo-prob").textContent = `Explicit probability ${formatProb(z)}`;
-  li.querySelector(".demo-detail").textContent = `log-odds ${z.toFixed(2).replace("-", "−")} · ${ms} ms`;
+  li.querySelector(".demo-prob").textContent = `Explicit score ${formatScore(z)}`;
+  li.querySelector(".demo-detail").textContent = `z ${z.toFixed(2).replace("-", "−")} · ${ms} ms`;
   render(li);
   setStatus(`Checked on ${backendName(name)}. Nothing was uploaded.`);
 };

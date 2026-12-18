@@ -36,7 +36,7 @@ There's no trial and no paid tier. The popup has these settings:
 - **Filter effect**: Blur, Gray or Hide ([which one to pick](/news/blur-vs-hide-vs-grayscale/)).
 - **Allow this site**: turns filtering off for the current site. **Manage allowed sites** opens the full list.
 
-Changes apply to the open page without a reload. Animated GIF, WebP, APNG and AVIF images are checked frame by frame. A video stays hidden until its poster is checked, then a frame is checked about every 10 seconds while it plays. The [v3.2.0 post](/news/v3.2.0/) has the accuracy numbers.
+Changes apply to the open page without a reload. Animated GIF, WebP, APNG and AVIF images are checked frame by frame. A video stays hidden until its poster is checked, then a frame is checked about every 10 seconds while it plays. The [model page](/model/#accuracy) has the accuracy numbers.
 
 ## Limits
 
