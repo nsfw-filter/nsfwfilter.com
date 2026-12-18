@@ -26,6 +26,8 @@ The package is free for personal projects, research and nonprofits under PolyFor
 
 ## Run it in a browser
 
+In a Chrome extension, follow [Use it in a Chrome extension](/docs/chrome-extension/) instead. Manifest V3's CSP blocks the WASM backend unless you allow it, and the model has to run in an offscreen document.
+
 Copy the package's `model/` folder into your static files:
 
 ```bash
@@ -205,3 +207,4 @@ The model sees the whole image shrunk to 384 x 384. A small explicit area in a l
 
 - [Choose a threshold](/docs/threshold/) for your content.
 - [Use it in Python](/docs/python/) for batch jobs.
+- [Use it in a Chrome extension](/docs/chrome-extension/).
