@@ -8,6 +8,7 @@ layout: single
 ---
 
 - [Use it in Python](/docs/python/): transformers and ONNX Runtime.
+- [Self-host with Docker](/docs/docker/): a local HTTP server, plus a script to test it on your own images.
 - [Use it in Node and browsers](/docs/node-browser/): the npm package, ONNX Runtime and Transformers.js.
 - [Use it in a Chrome extension](/docs/chrome-extension/): a complete Manifest V3 example with an offscreen document.
 - [Choose a threshold](/docs/threshold/): what the score means, and what each threshold blocks on our test set.
