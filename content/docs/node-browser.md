@@ -55,7 +55,7 @@ The package never fetches weights from a URL you didn't give it. Serve the folde
 
 `score()` takes an `<img>`, canvas, video, `ImageData`, `ImageBitmap`, a 3D tensor or `{ data, width, height }`. For an `<img>`, it reads the natural size, and shrinks anything over 2048 px on its long side first. Wait for the image to load before you score it.
 
-The package's Node-only code imports `node:fs/promises` and `node:url` at runtime. webpack skips them. With esbuild, add `--external:node:*` to your browser build.
+The package's Node-only code imports `node:fs/promises` and `node:url` at runtime. webpack skips them. With esbuild, add `'--external:node:*'` to your browser build. Keep the quotes, or zsh tries to expand the `*`.
 
 ## Get labels
 

@@ -11,18 +11,18 @@ hero:
 
 stats:
   - icon: "shield-check"
-    bench: "explicit_web"
-    label: "of explicit web images blocked"
+    v6: "explicit_photos"
+    label: "of explicit web photos blocked"
   - icon: "check"
-    bench: "safe_web"
-    label: "of safe web images blocked by mistake"
+    v6: "safe_random"
+    label: "of random safe web photos blocked by mistake"
   - icon: "sparkles"
-    bench: "general_drawings"
+    v6: "general_danbooru"
     label: "of general drawings blocked by mistake"
   - icon: "hard-drive"
     value: "11 MB"
     label: "model, inside the extension"
-stats_note: "On our development set. [How we measured](/model/#v4b-in-the-extension)"
+stats_note: "v6 at the default, on an independent test. [How we measured](/model/#accuracy)"
 
 steps:
   - icon: "download"

@@ -27,7 +27,7 @@
     <div class="stats-card">
     <div class="stats">
       {{- range .Params.stats }}
-      <div class="stat"><span class="ic">{{ partial "icon.html" (dict "name" .icon "size" 20) }}</span><b>{{ with .bench }}{{ partial "bench.html" . }}{{ else }}{{ .value }}{{ end }}</b><span>{{ .label }}</span></div>
+      <div class="stat"><span class="ic">{{ partial "icon.html" (dict "name" .icon "size" 20) }}</span><b>{{ with .v6 }}{{ index site.Data.benchmark.v6 . }}{{ else }}{{ with .bench }}{{ partial "bench.html" . }}{{ else }}{{ .value }}{{ end }}{{ end }}</b><span>{{ .label }}</span></div>
       {{- end }}
     </div>
     <p class="stats-note">{{ partial "icon.html" (dict "name" "gauge" "size" 16) }}<span>{{ .Params.stats_note | markdownify }}</span></p>

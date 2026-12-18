@@ -110,9 +110,13 @@ It doesn't detect violence. Don't let it ban accounts without a person reviewing
 
 No. The weights are downloadable and free for noncommercial use. NSFW Filter, the browser extension, is open source under GPL-3.0.
 
+### Can we buy through procurement?
+
+Yes. Paddle is our merchant of record, so your vendor is Paddle and the invoice comes from Paddle. If you can't pay by card, email us and we'll have Paddle send an invoice you can pay by bank transfer, with your purchase order number on it. We'll also fill in a short security questionnaire, and we can send a one-page summary of how data flows and how the model is built and shipped.
+
 ### Will you sign our contract?
 
-We sell one license at one price, so we can't negotiate terms or fill in long vendor forms. Email us if a specific clause stops you from buying.
+Every buyer gets the same license at the same price, so we don't sign separate contracts. The license is short, so your counsel can review it quickly. If a specific clause stops you from buying, email us and tell us which one.
 
 ### Can you help us switch?
 
@@ -144,7 +148,7 @@ NSFW Filter, the browser extension, is free and open source under GPL-3.0. Anyon
 
 ## The commercial release
 
-The current commercial release is **explicit-image-classifier v6**, on the `v6` branch of [nsfw-filter/explicit-image-classifier](https://huggingface.co/nsfw-filter/explicit-image-classifier/tree/v6) at commit `34d6b4326c9c8e76b0dc9171dda7a97c1245fc21`. SHA-256 checksums of its model files:
+The current commercial release is **explicit-image-classifier v6**, on the `v6` branch of [nsfw-filter/explicit-image-classifier](https://huggingface.co/nsfw-filter/explicit-image-classifier/tree/v6) at commit `34d6b4326c9c8e76b0dc9171dda7a97c1245fc21`. Later commits on the branch, such as `030c083`, change only the model card, so the files and checksums are the same. SHA-256 checksums of its model files:
 
 | File | SHA-256 |
 |---|---|

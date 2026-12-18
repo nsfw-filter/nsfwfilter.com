@@ -34,7 +34,7 @@ New images are checked as they're added to the page, which covers infinite scrol
 
 ## Accuracy on web images and drawings
 
-On our [benchmark](/model/#accuracy), the default strictness blocked {{< bench "explicit_web" >}} of explicit web images and {{< bench "safe_web" >}} of safe ones. On drawings it blocked {{< bench "explicit_drawings" >}} of explicit ones and {{< bench "general_drawings" >}} of general ones. {{< bench "caveat" >}} Ordinary anime and fan art in your feed gets through.
+On our [benchmark](/model/#in-the-extension), the default strictness blocked {{< bench "explicit_web" >}} of explicit web images and {{< bench "safe_web" >}} of safe ones. On drawings it blocked {{< bench "explicit_drawings" >}} of explicit ones and {{< bench "general_drawings" >}} of general ones. {{< bench "caveat" >}} Ordinary anime and fan art in your feed gets through.
 
 The default blocks nudity and sex. Lingerie and swimwear mostly pass. To blur those too, move **Filter strictness** toward Strict in the popup.
 

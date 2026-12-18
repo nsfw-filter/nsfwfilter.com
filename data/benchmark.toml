@@ -1,15 +1,17 @@
-# The only place benchmark figures and their caveats live. Edit this file to swap
-# in the fresh test set. Pages read it through the bench and bench-table
-# shortcodes, layouts/index.html and layouts/index.llms.txt.
+# The only place benchmark figures and their caveats live. Pages read it through
+# the bench, bench-table and v6 shortcodes, layouts/index.html and
+# layouts/index.llms.txt.
 #
-# [values], [[default]], [[versions]], [[matched]], [[thresholds]]: v4b, the
-# extension's model, on the development set (dev-benchmark.md from the model audit).
-# [v6] and the v6_* tables: v6, the commercial release, on the sealed test set
-# (RESULTS_v6_384.md and RESULTS_competitors.md). Scored once; don't add numbers
-# that need a new run on it.
+# [values], [[default]], [[matched]], [[thresholds]]: v6, the extension's model
+# since 3.3.0, on the development set at the default threshold of -3.705
+# (dev-benchmark.md from the model audit). Not an independent test.
+# [v4b] and [[versions]]: v4b, the model in 3.2.x, on the same set. Only the
+# v3.2.0 post reads them.
+# [v6] and the v6_* tables: v6 on the sealed test set (RESULTS_v6_384.md and
+# RESULTS_competitors.md). Scored once; don't add numbers that need a new run on it.
 # Say "web images", not "photos": the slice includes drawings and 3D renders.
 images = "17,960"
-caveat = "These numbers are for v4b, the model in the extension, on the development set we used to choose it."
+caveat = "These numbers are for v6, the model in the extension, on the development set we used to set its default. It isn't an independent test."
 notes = [
   "We removed 282 near-duplicates of training images.",
   "The web images come from Re-LAION. They were oversampled for risky content and aren't all photos, so the safe rate isn't the rate on ordinary browsing.",
@@ -18,6 +20,18 @@ notes = [
 ]
 
 [values] # percent
+explicit_web = 95.86
+safe_web = 0.58
+suggestive_web = 19.98
+explicit_drawings = 96.80
+general_drawings = 2.81
+questionable_drawings = 79.25
+sensitive_drawings = 17.59
+matched_explicit_web = 97.70
+matched_general_drawings = 6.16
+
+[v4b] # percent
+caveat = "These numbers are for v4b, the model in v3.2, on the development set we used to choose it."
 explicit_web = 95.86
 safe_web = 0.58
 suggestive_web = 21.78
@@ -44,22 +58,22 @@ pct = "0.6"
 ci = "0.4 to 0.8"
 [[default]]
 name = "Suggestive web images"
-count = "193 of 886"
-pct = "21.8"
-ci = "19.2 to 24.6"
+count = "177 of 886"
+pct = "20.0"
+ci = "17.5 to 22.7"
 [[default]]
 name = "Explicit drawings"
-count = "854 of 875"
-pct = "97.6"
-ci = "96.4 to 98.4"
+count = "847 of 875"
+pct = "96.8"
+ci = "95.4 to 97.8"
 [[default]]
 name = "General drawings"
-count = "138 of 3,702"
-pct = "3.7"
-ci = "3.2 to 4.4"
+count = "104 of 3,702"
+pct = "2.8"
+ci = "2.3 to 3.4"
 
-# At each version's default. v3.1.1 is Marqo fed images squeezed to 224 first,
-# as that release did, not Marqo run directly at 384.
+# v4b, for the v3.2.0 post. At each version's default. v3.1.1 is Marqo fed
+# images squeezed to 224 first, as that release did, not Marqo run directly at 384.
 [[versions]]
 name = "Explicit web images"
 row = ["84.1", "95.9"]
@@ -77,9 +91,9 @@ name = "General drawings"
 row = ["61.0", "3.7"]
 
 [[matched]]
-name = "explicit-image-classifier"
-pct = "97.5"
-ci = "95.4 to 98.9"
+name = "explicit-image-classifier v6"
+pct = "97.7"
+ci = "96.1 to 98.9"
 [[matched]]
 name = "[FocalNet NSFW](https://huggingface.co/lovetillion/nsfw-image-detection-large)"
 pct = "90.6"
@@ -100,19 +114,19 @@ ci = "66.2 to 76.1"
 # explicit web, suggestive web, safe web, explicit drawings, general drawings
 [[thresholds]]
 name = "+4"
-row = ["68.0", "1.1", "0.0", "81.9", "0.0"]
+row = ["37.0", "0.0", "0.0", "65.4", "0.0"]
 [[thresholds]]
 name = "0"
-row = ["92.4", "12.2", "0.3", "92.9", "0.6"]
+row = ["81.8", "3.7", "0.1", "88.2", "0.1"]
 [[thresholds]]
-name = "-3 (default)"
-row = ["95.9", "21.8", "0.6", "97.6", "3.7"]
+name = "-3.70 (default)"
+row = ["95.9", "20.0", "0.6", "96.8", "2.8"]
 [[thresholds]]
 name = "-5"
-row = ["97.5", "28.7", "1.1", "99.0", "14.9"]
+row = ["97.7", "31.3", "1.2", "98.4", "8.7"]
 [[thresholds]]
 name = "-8"
-row = ["98.4", "48.2", "3.9", "99.8", "74.5"]
+row = ["98.6", "53.8", "7.2", "99.9", "67.9"]
 
 # ---------------------------------------------------------------------------
 # v6 on the sealed test set. Strings, shown as written.
