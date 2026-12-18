@@ -6,39 +6,40 @@ subtitle: "A small HTTP server around the model. It runs on your machine, makes 
 description: "Run explicit-image-classifier as a local HTTP server in Docker, then test it on your own images with evaluate.py. Images never leave your network."
 type: "page"
 toc: true
-draft: true
 ---
 
-The container wraps the ONNX model in a small Python server. Your services send it an image and get a score back. It keeps no request logs, and it stores no images.
+The image holds a small Python server around the ONNX model. Your services send it an image and get a score back. It keeps no request logs, stores no images, and makes no outbound calls.
 
-The weights aren't in the image. You mount the licensed model folder at `/model`.
+The weights aren't in the image. You download them once and mount the folder at `/model`.
 
 ## Run the server
 
-Put the model folder somewhere on the host. It holds either a bare `model.onnx`, or the Hugging Face layout (`onnx/model.onnx` next to `preprocessor_config.json`). Then build and run:
+Download the v6 model, then start the published image:
 
 ```bash
-docker build -t explicit-image-classifier .
-docker run --rm -p 8080:8080 -v /path/to/folder:/model:ro explicit-image-classifier
+pip install -U huggingface_hub
+hf download nsfw-filter/explicit-image-classifier --revision v6 \
+  --include "onnx/model.onnx" "preprocessor_config.json" "config.json" --local-dir model
+
+docker run --rm -p 127.0.0.1:8080:8080 -v "$PWD/model":/model:ro \
+  ghcr.io/nsfw-filter/classifier-server:1
 ```
 
-For the Hugging Face layout, point it at the ONNX file:
+The image runs on `linux/amd64` and `linux/arm64`. It finds `/model/model.onnx` or `/model/onnx/model.onnx` on its own.
 
-```bash
--e MODEL_PATH=/model/onnx/model.onnx
-```
+The port is published on localhost only. The server has no authentication or TLS, so put it behind a proxy that adds both before other machines can reach it.
 
-The image turns off ONNX Runtime's telemetry. To guarantee no outbound traffic, run the container on an internal Docker network and reach it from your app on that network:
+The image turns off ONNX Runtime's telemetry. To rule out outbound traffic entirely, run the container on an internal Docker network and reach it from your app on that network:
 
 ```bash
 docker network create --internal nsfw
 ```
 
-To run without Docker, install the packages and start the script:
+To run without Docker, get `server.py` from [the source repository](https://github.com/nsfw-filter/classifier-server):
 
 ```bash
 pip install onnxruntime pillow numpy
-MODEL_PATH=./model.onnx python server.py
+MODEL_PATH=model/onnx/model.onnx python server.py
 ```
 
 ## Send an image
@@ -58,7 +59,7 @@ curl -F file=@photo.jpg http://localhost:8080/classify
 |---|---|
 | `?threshold=-5` | Block at a different score for this request. The default is -3.70 (v6's `t0`). |
 | `?format=labels` | Return `explicit` and `not_explicit` scores, top label first. |
-| `GET /healthz` | Liveness check. Returns `{"ok": true}`. |
+| `GET /healthz` | Liveness check. |
 
 With `?format=labels`, the response matches a transformers image-classification pipeline:
 
@@ -69,7 +70,7 @@ curl --data-binary @photo.jpg "http://localhost:8080/classify?format=labels"
 
 Each `score` is `sigmoid(z - threshold)`. A score of 0.5 or more, or the top label, blocks exactly what `explicit` blocks. It isn't a calibrated probability.
 
-A bad image or query returns 400 with an `error` message. A body over the size limit returns 413.
+A bad image or query returns 400 with an `error` message. A body over the size limit returns 413. If the model itself fails, the server returns 500.
 
 ## Call it from your app
 
@@ -86,16 +87,20 @@ print(r.json())  # {'explicit': False, 'z': -10.1198, 'threshold': -3.7049804925
 
 ## Change settings
 
-Set these as environment variables:
+Set these as environment variables with `-e`:
 
 | Variable | Default | What it does |
 |---|---|---|
-| `MODEL_PATH` | `/model/model.onnx` | Path to the ONNX file. |
-| `MODEL_T0` | `-3.704980492591858` | The model's default threshold, v6's `t0`. Hugging Face exports build it into the head, so the server adds it back to get `z`. |
+| `MODEL_PATH` | `/model/model.onnx`, then `/model/onnx/model.onnx` | Path to the ONNX file. |
+| `MODEL_T0` | `-3.704980492591858` | v6's default threshold. Hugging Face exports build it into the head, so the server adds it back to report `z`. Change it only for a different model. |
 | `THRESHOLD` | `MODEL_T0` | The block threshold when a request sets none. |
 | `PORT` | `8080` | The port to listen on. |
 | `THREADS` | `0` (all cores) | ONNX Runtime threads per inference. |
 | `MAX_BYTES` | 20 MB | Larger uploads get a 413. |
+| `MAX_PIXELS` | `50000000` | Larger images get a 400 before they are decoded. |
+| `TIMEOUT` | `60` | Seconds a client gets to send its whole request. |
+| `MAX_CONNECTIONS` | `64` | Connections handled at once. More wait in the queue. |
+| `MAX_DECODES` | `2` | Images decoded at once. A decode at `MAX_PIXELS` peaks around 750 MiB, so size this to the container's memory. |
 
 ## Test it on your images
 
@@ -103,9 +108,8 @@ Set these as environment variables:
 
 ```bash
 docker run --rm --network none \
-  -v /path/to/folder:/model:ro -v "$PWD":/data:ro \
-  -e MODEL_PATH=/model/onnx/model.onnx \
-  explicit-image-classifier python /app/evaluate.py /data/explicit /data/safe
+  -v "$PWD/model":/model:ro -v "$PWD":/data:ro \
+  ghcr.io/nsfw-filter/classifier-server:1 python /app/evaluate.py /data/explicit /data/safe
 ```
 
 `--network none` cuts the container off from the network. Your images can't leave, even by accident.
@@ -118,7 +122,7 @@ It prints a table with three rows:
 
 Each row shows how many explicit images it catches and how many safe ones it blocks. The 0.1% row needs at least 1,000 safe images to mean much.
 
-To see every score, add `--csv /data/scores.csv` and mount `/data` read-write. Then pick your own threshold from the file. [Choose a threshold](/docs/threshold/) shows how.
+To see every score, add `--csv /data/scores.csv`, mount `/data` read-write, and pass `--user "$(id -u):$(id -g)"` so the container can write to your folder. Then pick your own threshold from the file. [Choose a threshold](/docs/threshold/) shows how.
 
 Label the folders yourself. The script trusts them.
 
@@ -126,9 +130,10 @@ Label the folders yourself. The script trusts them.
 
 Images are resized to 384 x 384, so most of the time goes to decoding and inference. Decoding a large PNG can cost more than the model. Resize on the client if you can.
 
-To scale, run more containers behind a load balancer. The model needs no shared state.
+Each container runs one inference at a time on all its cores. To scale, run more containers behind a load balancer. The model needs no shared state.
 
 ## Next steps
 
 - [Choose a threshold](/docs/threshold/) for your content.
 - [Use it in Python](/docs/python/) without a server.
+- [Get a commercial license](/licensing/). The weights are free for noncommercial use only.
