@@ -221,14 +221,14 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
 `build.sh` bundles the offscreen script and copies the model and WASM files into the extension:
 
 ```bash
-npx esbuild src/offscreen.js --bundle --minify '--external:node:*' --outfile=extension/offscreen.js
+npx esbuild src/offscreen.js --bundle --minify --outfile=extension/offscreen.js
 rm -rf extension/nsfw-model extension/wasm
 cp -r node_modules/@nsfwfilter/classifier/model extension/nsfw-model
 mkdir extension/wasm
 cp node_modules/@tensorflow/tfjs-backend-wasm/dist/tfjs-backend-wasm{,-simd}.wasm extension/wasm/
 ```
 
-The package's Node-only code imports `node:fs/promises`, so the esbuild call marks `node:*` as external. Quote it in zsh. With SIMD, Chrome loads `tfjs-backend-wasm-simd.wasm`. Without it, `tfjs-backend-wasm.wasm`. The threaded build isn't needed.
+Use `@nsfwfilter/classifier` 0.2.0 or later. 0.1.0 also needs `'--external:node:*'` on the esbuild call. With SIMD, Chrome loads `tfjs-backend-wasm-simd.wasm`. Without it, `tfjs-backend-wasm.wasm`. The threaded build isn't needed.
 
 Run `bash build.sh`, then load `extension/` from `chrome://extensions` with Developer mode on.
 
@@ -256,7 +256,7 @@ The **Network** tab of the offscreen console should list only `chrome-extension:
 
 ## Plan for speed
 
-Each image is a full 384 x 384 pass through the model, on one thread for WASM. Expect seconds per image on a slow machine, not milliseconds. Time it on the slowest Chromebook you support.
+Each image is a full 384 x 384 pass through the model, on one thread for WASM. From 0.2.0 the package runs attention one head at a time on WASM, which made our own extension about 3 times faster there. Still, expect up to seconds per image on a slow machine, not milliseconds. Time it on the slowest Chromebook you support.
 
 Predictions run in the order images finish loading, so on a long page the last images wait their turn. If that matters, send images as they near the viewport.
 
