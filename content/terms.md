@@ -6,7 +6,7 @@ subtitle: "The terms for this site and for anything you buy through it."
 type: "page"
 ---
 
-Last updated December 16, 2026.
+Last updated December 18, 2026.
 
 These terms cover nsfwfilter.com and anything you buy through it. The site is run by Navendu Pottekkat, an individual trading as NSFW Filter ("we", "us").
 
@@ -55,7 +55,13 @@ We post changes on this page with a new date. A change doesn't affect a license 
 
 ## Governing law
 
-The laws of India govern these terms. The courts of India have jurisdiction over any dispute about them.
+The laws of India govern these terms, without regard to conflict-of-law rules. The UN Convention on Contracts for the International Sale of Goods doesn't apply.
+
+If a dispute comes up, contact the other side first, by email where you can. We'll both try in good faith to settle it within 30 days.
+
+After that, a claim against us must be brought in the courts of Bengaluru, Karnataka, India, and a claim against you in the courts where you live or, for a business, where it has its main place of business. Each of us accepts the jurisdiction of those courts.
+
+Either of us can ask any court, at any time, for an urgent order to stop misuse of the site, the model or other intellectual property.
 
 ## Contact
 
