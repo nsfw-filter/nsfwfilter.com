@@ -57,9 +57,9 @@ We post changes on this page with a new date. A change doesn't affect a license 
 
 The laws of India govern these terms, without regard to conflict-of-law rules. The UN Convention on Contracts for the International Sale of Goods doesn't apply.
 
-If a dispute comes up, email the other side first. We'll both try in good faith to settle it within 30 days.
+If a dispute comes up, contact the other side first, by email where you can. We'll both try in good faith to settle it within 30 days.
 
-After that, a claim against us must be brought in the courts of Bengaluru, Karnataka, India, and a claim against you in the courts where you live or, for a company, where it has its main office. Each of us accepts the jurisdiction of those courts.
+After that, a claim against us must be brought in the courts of Bengaluru, Karnataka, India, and a claim against you in the courts where you live or, for a business, where it has its main place of business. Each of us accepts the jurisdiction of those courts.
 
 Either of us can ask any court, at any time, for an urgent order to stop misuse of the site, the model or other intellectual property.
 
