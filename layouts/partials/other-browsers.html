@@ -1,2 +1,2 @@
-<a class="btn btn-ghost{{ with .size }} btn-{{ . }}{{ end }} other-browsers" href="/news/nsfw-image-filter-edge-brave-opera/"><span class="logos">{{ range slice "microsoftedge" "brave" "opera" "vivaldi" }}<span class="b-{{ . }}">{{ partial "brand-icon.html" (dict "name" . "size" 18) }}</span>{{ end }}</span>Other browsers</a>
+<a class="btn btn-ghost{{ with .size }} btn-{{ . }}{{ end }} other-browsers" href="/news/nsfw-image-filter-edge-brave-opera/"><span class="logos">{{ range slice "microsoftedge" "brave" "opera" "vivaldi" }}<span class="b-{{ . }}">{{ partial "brand-icon.html" (dict "name" . "size" 18) }}</span>{{ end }}</span>{{ i18n "otherBrowsers" }}</a>
 {{- /**/ -}}

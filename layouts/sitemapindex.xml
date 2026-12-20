@@ -1,0 +1,26 @@
+{{- /* Hugo writes a sitemap index here for a multilingual site. One flat urlset
+       of every language keeps a single file for search engines and for
+       scripts/indexnow.mjs, which reads <url> blocks. Translated pages list
+       each other as hreflang alternates. */ -}}
+{{ printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+{{- range hugo.Sites }}
+{{- $default := eq .Language.Lang hugo.Sites.Default.Language.Lang }}
+{{- range .Pages }}
+{{- /* Other languages only list pages that have a translated file. */}}
+{{- if and .Permalink (not .Params.noindex) (ne .Kind "404") (or $default .File) }}
+  <url>
+    <loc>{{ .Permalink }}</loc>
+    {{- if not .Lastmod.IsZero }}
+    <lastmod>{{ safeHTML (.Lastmod.Format "2006-01-02T15:04:05-07:00") }}</lastmod>
+    {{- end }}
+    {{- if .IsTranslated }}
+    {{- range .AllTranslations }}
+    <xhtml:link rel="alternate" hreflang="{{ .Language.Locale }}" href="{{ .Permalink }}"/>
+    {{- end }}
+    {{- end }}
+  </url>
+{{- end }}
+{{- end }}
+{{- end }}
+</urlset>

@@ -1,5 +1,4 @@
 baseURL = "https://nsfwfilter.com/"
-languageCode = "en-us"
 title = "NSFW Filter"
 timeZone = "America/New_York"
 paginate = 24
@@ -51,3 +50,41 @@ filename = "sitemap.xml"
 # An explicit lastmod wins over Git, so a typo fix doesn't re-date a post.
 [frontmatter]
   lastmod = ["lastmod", ":git", "date", "publishDate"]
+
+# English stays at the root. Each other language translates the home page only
+# (content/_index.<lang>.md); every other page links to its English original.
+defaultContentLanguage = "en"
+defaultContentLanguageInSubdir = false
+
+[languages.en]
+locale = "en-US"
+label = "English"
+weight = 1
+[languages.es]
+locale = "es"
+label = "Español"
+weight = 2
+[languages.pt-br]
+locale = "pt-BR"
+label = "Português"
+weight = 3
+[languages.de]
+locale = "de"
+label = "Deutsch"
+weight = 4
+[languages.fr]
+locale = "fr"
+label = "Français"
+weight = 5
+[languages.ru]
+locale = "ru"
+label = "Русский"
+weight = 6
+[languages.id]
+locale = "id"
+label = "Bahasa Indonesia"
+weight = 7
+[languages.ja]
+locale = "ja"
+label = "日本語"
+weight = 8

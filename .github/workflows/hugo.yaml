@@ -24,7 +24,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      HUGO_VERSION: 0.118.2
+      HUGO_VERSION: 0.170.1
     steps:
       - name: Install Hugo CLI
         run: |
@@ -43,8 +43,8 @@ jobs:
         uses: actions/cache@v4
         with:
           path: resources/_gen
-          key: hugo-gen-${{ hashFiles('assets/images/**', 'config/**') }}
-          restore-keys: hugo-gen-
+          key: hugo-gen-${{ env.HUGO_VERSION }}-${{ hashFiles('assets/images/**', 'config/**') }}
+          restore-keys: hugo-gen-${{ env.HUGO_VERSION }}-
       - name: Build with Hugo
         env:
           HUGO_ENVIRONMENT: production

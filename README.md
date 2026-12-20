@@ -4,7 +4,7 @@ Website for [NSFW Filter](https://github.com/nsfw-filter/nsfw-filter), the free,
 
 ## Development
 
-To build and run the website locally, first [install Hugo](https://gohugo.io/installation/) v0.118.2 and run:
+To build and run the website locally, first [install Hugo](https://gohugo.io/installation/) v0.170.1 and run:
 
 ```shell
 npm run dev

@@ -5,6 +5,10 @@ breadcrumb: "Docs"
 subtitle: "Run explicit-image-classifier in Python, Node or the browser. Everything runs on your side."
 description: "Guides for running explicit-image-classifier in Python, Node.js and the browser, and for choosing a threshold."
 layout: single
+cascade:
+  - target:
+      kind: page
+    outputs: ["HTML", "markdown"]
 ---
 
 - [Use it in Python](/docs/python/): transformers and ONNX Runtime.
