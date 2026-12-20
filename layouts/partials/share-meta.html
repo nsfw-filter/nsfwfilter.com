@@ -23,9 +23,11 @@
 <meta name="twitter:description" content="{{ $desc }}">
 <meta property="og:url" content="{{ $p.Permalink }}">
 <meta property="og:site_name" content="NSFW Filter">
-<meta property="og:locale" content="{{ replace site.Language.Locale "-" "_" }}">
+{{- /* Open Graph wants language_TERRITORY; our locales name only the language. */ -}}
+{{- $og := dict "en-US" "en_US" "es" "es_ES" "pt-BR" "pt_BR" "de" "de_DE" "fr" "fr_FR" "ru" "ru_RU" "id" "id_ID" "ja" "ja_JP" -}}
+<meta property="og:locale" content="{{ index $og site.Language.Locale }}">
 {{- range $p.Translations }}
-<meta property="og:locale:alternate" content="{{ replace .Language.Locale "-" "_" }}">
+<meta property="og:locale:alternate" content="{{ index $og .Language.Locale }}">
 {{- end }}
 {{- if and (eq $p.Kind "page") (in site.Params.mainSections $p.Section) }}
 <meta property="og:type" content="article">
