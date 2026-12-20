@@ -1,0 +1,77 @@
+---
+title: "NSFW Filter"
+seoTitle: "NSFW Filter：AIでNSFW画像をブロックするブラウザ拡張機能"
+description: "あらゆるサイトのNSFW画像をブロックする、無料のオープンソースのブラウザ拡張機能。11 MBのAIモデルがブラウザ内で動作し、何もアップロードしません。"
+# Reviews and press come from the English page, quoted as written.
+outputs: ["HTML"]
+
+hero:
+  title: "NSFW画像を<em>AIで</em>ブロック"
+  lede: "すべてのサイトで露骨な画像からあなたを守ります。AIは完全にあなたのデバイス上で動作します。"
+  image: "images/hero-popup.png"
+  image_alt: "ぼかされた画像のページの上に開いたNSFW Filterのポップアップ。4,217枚のブロック数、選択中のBlur効果、厳しさのスライダーが表示されている"
+
+stats:
+  - icon: "shield-check"
+    v6: "explicit_photos"
+    label: "ウェブ上の露骨な写真をブロック"
+  - icon: "check"
+    v6: "safe_random"
+    label: "無作為の安全な写真を誤ってブロック"
+  - icon: "sparkles"
+    v6: "general_danbooru"
+    label: "一般的なイラストを誤ってブロック"
+  - icon: "hard-drive"
+    value: "11 MB"
+    label: "拡張機能に内蔵のモデル"
+stats_note: "v6、初期設定、独立したテストでの結果。[測定方法](/model/#accuracy)"
+
+steps:
+  - icon: "download"
+    title: "インストール"
+    text: "Chrome、Edge、Brave、Opera、Vivaldiに追加します。"
+  - icon: "globe"
+    title: "ブラウジング"
+    text: "画像はチェックが終わるまで非表示になります。"
+  - icon: "droplet"
+    title: "露骨な画像はブロックされたまま"
+    text: "表示したい画像を右クリックし、**Unhide this** を選びます。"
+
+features:
+  - icon: "sliders-horizontal"
+    title: "厳しさ"
+    text: "初期設定ではヌードをブロックします。Strict側に動かすと、下着や水着もブロックします。"
+  - icon: "film"
+    title: "GIFと動画"
+    text: "アニメーション画像は1フレームずつ、動画は再生中にチェックします。"
+  - icon: "shield-ban"
+    title: "アダルトサイト"
+    text: "内蔵リストの20万以上のアダルトサイトを、読み込む前にブロックします。"
+  - icon: "list-checks"
+    title: "自分のリスト"
+    text: "好きなサイトをブロックしたり、信頼できるサイトを許可したりできます。"
+  - icon: "search"
+    title: "セーフサーチ"
+    text: "Google、Bing、DuckDuckGo、Brave、YouTubeで厳格な検索結果にします。"
+  - icon: "code"
+    title: "オープンソース"
+    text: "GitHubでGPL-3.0として公開。スターは1,800以上。"
+
+faq:
+  - question: "NSFW Filterは無料ですか？"
+    answer: "はい。有料プランも広告もありません。コードはGPL-3.0のオープンソースです。"
+  - question: "NSFW Filterは画像や閲覧履歴をサーバーに送信しますか？"
+    answer: "いいえ。モデルはブラウザ内で動作します。画像、URL、閲覧したページが私たちや第三者に送られることはありません。拡張機能が行うリクエストは、ページがすでに読み込んだ画像の取得だけです。"
+  - question: "NSFW Filterはどのブラウザで使えますか？"
+    answer: "パソコンのChrome、Edge、Brave、Opera、Vivaldiで使えます。Firefox、Safari、スマートフォンには対応していません。"
+  - question: "NSFW Filterは何をブロックしますか？"
+    answer: "初期設定では、写真、イラスト、アニメのヌードや性的な画像をブロックします。下着や水着は、**Filter strictness** をStrict側に動かさない限り、ほとんどブロックされません。テキストはフィルタリングしません。"
+  - question: "NSFW Filterはアダルトサイトをブロックできますか？"
+    answer: "はい。20万以上のアダルトサイトの内蔵リストを、ページが読み込まれる前にブロックします。自分でサイトを追加することもできます。アダルトサイトでないサイトがブロックされた場合は、ブロックページの **Not an adult site? Allow it** をクリックしてください。リストはポップアップの **Block adult sites** でオフにできます。"
+  - question: "NSFW Filterは動画やGIFもぼかしますか？"
+    answer: "はい。アニメーションGIF、WebP、APNG、AVIF画像は1フレームずつチェックし、チェックしたフレームのどれかが露骨であればブロックします。動画はサムネイルのチェックが終わるまで非表示です。再生中は約10秒ごとに1フレームをチェックします。"
+  - question: "NSFW Filterでブラウザが重くなりますか？"
+    answer: "ほとんどのパソコンでは体感できるほどではありません。モデルはWebGLでGPU上、またはWebAssemblyでCPU上で動作します。各画像のチェックは1回だけで、結果はキャッシュされます。"
+  - question: "NSFW Filterのモデルを自分のアプリで使えますか？"
+    answer: "はい。Hugging Faceでnsfw-filter/explicit-image-classifierとして、TensorFlow.js、ONNX、PyTorch形式で公開しています。個人利用と研究にはPolyForm Noncommercial License 1.0.0のもとで無料です。企業はv6の商用ライセンスを購入できます。詳しくは[NSFW Filterのモデル](/model/)（英語）をご覧ください。"
+---

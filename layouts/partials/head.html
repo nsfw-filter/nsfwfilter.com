@@ -27,6 +27,15 @@
   {{- $canonical = $pager.URL | absURL }}
 {{- end }}
 <link rel="canonical" href="{{ $canonical }}">
+{{- /* Only translated pages get hreflang. x-default is the English original. */}}
+{{- if .IsTranslated }}
+{{- range .AllTranslations }}
+<link rel="alternate" hreflang="{{ .Language.Locale }}" href="{{ .Permalink }}">
+{{- end }}
+{{- range where .AllTranslations "Lang" hugo.Sites.Default.Language.Lang }}
+<link rel="alternate" hreflang="x-default" href="{{ .Permalink }}">
+{{- end }}
+{{- end }}
 {{- end }}
 
 <link rel="icon" href="/favicon.ico" sizes="48x48">

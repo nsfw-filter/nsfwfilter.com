@@ -1,12 +1,12 @@
 {{- $here := .RelPermalink -}}
 <header class="site-head">
   <div class="wrap head-in">
-    <a class="logo" href="/" aria-label="NSFW Filter home">{{ partial "icon.html" (dict "name" "funnel" "size" 20 "stroke" 2.3) }}<span><b>NSFW</b> Filter</span></a>
+    <a class="logo" href="{{ site.Home.RelPermalink }}" aria-label="{{ i18n "homeLabel" }}">{{ partial "icon.html" (dict "name" "funnel" "size" 20 "stroke" 2.3) }}<span><b>NSFW</b> Filter</span></a>
     <nav class="nav" aria-label="Main">
-      <a href="/model/"{{ if eq $here "/model/" }} aria-current="page"{{ end }}>{{ partial "icon.html" (dict "name" "cpu" "size" 17) }}Model</a>
-      <a href="/news/"{{ if hasPrefix $here "/news/" }} aria-current="page"{{ end }}>{{ partial "icon.html" (dict "name" "newspaper" "size" 17) }}News</a>
+      <a href="/model/"{{ if eq $here "/model/" }} aria-current="page"{{ end }}>{{ partial "icon.html" (dict "name" "cpu" "size" 17) }}{{ i18n "navModel" }}</a>
+      <a href="/news/"{{ if ne .Lang hugo.Sites.Default.Language.Lang }} class="hide-xs"{{ end }}{{ if hasPrefix $here "/news/" }} aria-current="page"{{ end }}>{{ partial "icon.html" (dict "name" "newspaper" "size" 17) }}{{ i18n "navNews" }}</a>
       <a class="hide-sm" href="{{ site.Params.product.github }}" target="_blank" rel="noopener">{{ partial "brand-icon.html" (dict "name" "github" "size" 16) }}GitHub</a>
     </nav>
-    <a class="btn btn-primary btn-sm head-cta plausible-event-name=Store+click plausible-event-placement=header" href="{{ site.Params.product.store }}" target="_blank" rel="noopener">{{ partial "brand-icon.html" (dict "name" "chrome" "size" 17) }}<span>Add<span class="long"> to Chrome</span></span></a>
+    <a class="btn btn-primary btn-sm head-cta plausible-event-name=Store+click plausible-event-placement=header" href="{{ site.Params.product.store }}" target="_blank" rel="noopener">{{ partial "brand-icon.html" (dict "name" "chrome" "size" 17) }}<span class="long">{{ i18n "addToChrome" }}</span><span class="short">{{ i18n "add" }}</span></a>
   </div>
 </header>

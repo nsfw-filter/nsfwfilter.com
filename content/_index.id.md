@@ -1,0 +1,77 @@
+---
+title: "NSFW Filter"
+seoTitle: "NSFW Filter: blokir gambar NSFW dengan AI di browser"
+description: "Ekstensi browser gratis dan open source yang memblokir gambar NSFW di situs mana pun. Model AI 11 MB berjalan di browser Anda, dan tidak ada yang diunggah."
+# Reviews and press come from the English page, quoted as written.
+outputs: ["HTML"]
+
+hero:
+  title: "Blokir gambar NSFW <em>dengan AI</em>"
+  lede: "Melindungi Anda dari gambar eksplisit di setiap situs, dengan AI yang sepenuhnya berjalan di perangkat Anda."
+  image: "images/hero-popup.png"
+  image_alt: "Jendela NSFW Filter terbuka di atas halaman berisi gambar yang diburamkan, menampilkan 4.217 gambar diblokir, efek Blur terpilih, dan penggeser tingkat ketegasan"
+
+stats:
+  - icon: "shield-check"
+    v6: "explicit_photos"
+    label: "foto eksplisit dari web yang diblokir"
+  - icon: "check"
+    v6: "safe_random"
+    label: "foto aman acak yang salah diblokir"
+  - icon: "sparkles"
+    v6: "general_danbooru"
+    label: "gambar ilustrasi umum yang salah diblokir"
+  - icon: "hard-drive"
+    value: "11 MB"
+    label: "model, di dalam ekstensi"
+stats_note: "v6 pada pengaturan bawaan, dalam uji independen. [Cara kami mengukur](/model/#accuracy)"
+
+steps:
+  - icon: "download"
+    title: "Pasang"
+    text: "Tambahkan ke Chrome, Edge, Brave, Opera, atau Vivaldi."
+  - icon: "globe"
+    title: "Jelajahi"
+    text: "Gambar tetap tersembunyi sampai selesai diperiksa."
+  - icon: "droplet"
+    title: "Yang eksplisit tetap diblokir"
+    text: "Klik kanan pada gambar dan pilih **Unhide this** untuk menampilkannya."
+
+features:
+  - icon: "sliders-horizontal"
+    title: "Ketegasan"
+    text: "Pengaturan bawaan memblokir ketelanjangan. Geser ke Strict untuk juga memblokir pakaian dalam dan pakaian renang."
+  - icon: "film"
+    title: "GIF dan video"
+    text: "Gambar animasi diperiksa per frame, video saat diputar."
+  - icon: "shield-ban"
+    title: "Situs dewasa"
+    text: "Daftar bawaan berisi 200.000+ situs dewasa, diblokir sebelum dimuat."
+  - icon: "list-checks"
+    title: "Daftar Anda sendiri"
+    text: "Blokir situs apa pun, atau izinkan situs yang Anda percaya."
+  - icon: "search"
+    title: "Pencarian aman"
+    text: "Hasil ketat di Google, Bing, DuckDuckGo, Brave, dan YouTube."
+  - icon: "code"
+    title: "Open source"
+    text: "GPL-3.0 di GitHub, dengan 1.800+ bintang."
+
+faq:
+  - question: "Apakah NSFW Filter gratis?"
+    answer: "Ya. Tidak ada versi berbayar dan tidak ada iklan. Kodenya open source dengan lisensi GPL-3.0."
+  - question: "Apakah NSFW Filter mengunggah gambar atau riwayat browsing saya ke server?"
+    answer: "Tidak. Model berjalan di browser Anda. Tidak ada gambar, URL, atau halaman yang Anda kunjungi yang dikirim ke kami atau ke pihak lain. Ekstensi hanya meminta gambar yang sudah dimuat oleh halaman."
+  - question: "NSFW Filter berjalan di browser apa saja?"
+    answer: "Chrome, Edge, Brave, Opera, dan Vivaldi di desktop. Tidak berjalan di Firefox, Safari, atau ponsel."
+  - question: "Apa yang diblokir NSFW Filter?"
+    answer: "Pada pengaturan bawaan, ekstensi ini memblokir ketelanjangan dan gambar seksual, baik foto, ilustrasi, maupun anime. Pakaian dalam dan pakaian renang biasanya lolos, kecuali Anda menggeser **Filter strictness** ke Strict. Teks tidak difilter."
+  - question: "Bisakah NSFW Filter memblokir situs dewasa?"
+    answer: "Bisa. Daftar bawaan berisi lebih dari 200.000 situs dewasa diblokir sebelum halaman dimuat, dan Anda bisa menambahkan sendiri. Jika ekstensi memblokir situs yang bukan situs dewasa, klik **Not an adult site? Allow it** di halaman blokir. Matikan daftar ini dengan **Block adult sites** di jendela ekstensi."
+  - question: "Apakah NSFW Filter memburamkan video dan GIF?"
+    answer: "Ya. Gambar animasi GIF, WebP, APNG, dan AVIF diperiksa per frame dan diblokir jika ada frame yang diperiksa bersifat eksplisit. Video tetap tersembunyi sampai gambar sampulnya diperiksa. Saat diputar, satu frame diperiksa kira-kira setiap 10 detik."
+  - question: "Apakah NSFW Filter membuat browser lambat?"
+    answer: "Tidak terasa di sebagian besar komputer. Model berjalan di GPU melalui WebGL, atau di CPU melalui WebAssembly. Setiap gambar diperiksa sekali dan hasilnya disimpan di cache."
+  - question: "Bisakah saya memakai model NSFW Filter di aplikasi saya?"
+    answer: "Bisa. Model ini ada di Hugging Face sebagai nsfw-filter/explicit-image-classifier, dalam format TensorFlow.js, ONNX, dan PyTorch. Gratis untuk penggunaan pribadi dan riset dengan PolyForm Noncommercial License 1.0.0. Perusahaan bisa membeli lisensi komersial untuk v6. Lihat [model NSFW Filter](/model/) (dalam bahasa Inggris)."
+---

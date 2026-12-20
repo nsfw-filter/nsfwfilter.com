@@ -7,6 +7,9 @@ The extension works in Chrome, Edge, Brave, Opera and Vivaldi. Nothing a user br
 ## Extension
 
 - [Overview]({{ .Permalink }}): What the extension does, accuracy and FAQ.
+{{- with .Translations }}
+- Overview in other languages: {{ range $i, $t := . }}{{ if $i }}, {{ end }}[{{ $t.Language.Label }}]({{ $t.Permalink }}){{ end }}.
+{{- end }}
 - [Add to Chrome]({{ site.Params.product.store }}): Install the extension.
 - [Source code]({{ site.Params.product.github }}): The extension's GPL-3.0 code.
 {{- with site.GetPage "/privacy" }}
@@ -25,8 +28,13 @@ The extension works in Chrome, Edge, Brave, Opera and Vivaldi. Nothing a user br
 {{- end }}
 - [Model weights]({{ site.Params.product.huggingface }}/tree/v6): v6 in TensorFlow.js, ONNX and PyTorch formats on Hugging Face.
 {{- with site.GetPage "/licensing" }}
-- [Licensing]({{ .Permalink }}): What the noncommercial license covers, and the price, terms and trial for the v6 commercial license.
+- [Licensing]({{ .Permalink }}){{ with .OutputFormats.Get "markdown" }} ([markdown]({{ .Permalink }})){{ end }}: What the noncommercial license covers, and the price, terms and trial for the v6 commercial license.
 {{- end }}
+
+## Developer docs
+{{ with site.GetPage "/docs" }}{{ range .RegularPages }}
+- [{{ .Title }}]({{ .Permalink }}){{ with .OutputFormats.Get "markdown" }} ([markdown]({{ .Permalink }})){{ end }}: {{ .Description | plainify }}
+{{- end }}{{ end }}
 
 ## Guides
 {{ range where (where site.RegularPages "Section" "news") "Params.llms" true }}

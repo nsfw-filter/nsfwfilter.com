@@ -1,0 +1,77 @@
+---
+title: "NSFW Filter"
+seoTitle: "NSFW Filter: bloqueie imagens NSFW com IA no seu navegador"
+description: "Extensão gratuita e de código aberto que bloqueia imagens NSFW em qualquer site. O modelo de IA de 11 MB roda no seu navegador, e nada é enviado."
+# Reviews and press come from the English page, quoted as written.
+outputs: ["HTML"]
+
+hero:
+  title: "Bloqueie imagens NSFW <em>com IA</em>"
+  lede: "Protege você de imagens explícitas em todos os sites, com uma IA que roda inteiramente no seu dispositivo."
+  image: "images/hero-popup.png"
+  image_alt: "A janela do NSFW Filter aberta sobre uma página de imagens desfocadas, com 4.217 imagens bloqueadas, o efeito Blur selecionado e o controle de rigor"
+
+stats:
+  - icon: "shield-check"
+    v6: "explicit_photos"
+    label: "das fotos explícitas da web bloqueadas"
+  - icon: "check"
+    v6: "safe_random"
+    label: "das fotos seguras aleatórias bloqueadas por engano"
+  - icon: "sparkles"
+    v6: "general_danbooru"
+    label: "dos desenhos comuns bloqueados por engano"
+  - icon: "hard-drive"
+    value: "11 MB"
+    label: "de modelo, dentro da extensão"
+stats_note: "v6 no ajuste padrão, em um teste independente. [Como medimos](/model/#accuracy)"
+
+steps:
+  - icon: "download"
+    title: "Instale"
+    text: "Adicione ao Chrome, Edge, Brave, Opera ou Vivaldi."
+  - icon: "globe"
+    title: "Navegue"
+    text: "As imagens ficam ocultas até serem verificadas."
+  - icon: "droplet"
+    title: "O explícito continua bloqueado"
+    text: "Clique com o botão direito em uma imagem e escolha **Unhide this** para mostrá-la."
+
+features:
+  - icon: "sliders-horizontal"
+    title: "Rigor"
+    text: "O padrão bloqueia nudez. Deslize para Strict para bloquear também lingerie e roupas de banho."
+  - icon: "film"
+    title: "GIFs e vídeos"
+    text: "Imagens animadas são verificadas quadro a quadro, e vídeos enquanto tocam."
+  - icon: "shield-ban"
+    title: "Sites adultos"
+    text: "Uma lista embutida com mais de 200 mil sites adultos, bloqueados antes de carregar."
+  - icon: "list-checks"
+    title: "Suas próprias listas"
+    text: "Bloqueie qualquer site, ou libere os que você confia."
+  - icon: "search"
+    title: "Pesquisa segura"
+    text: "Resultados restritos no Google, Bing, DuckDuckGo, Brave e YouTube."
+  - icon: "code"
+    title: "Código aberto"
+    text: "GPL-3.0 no GitHub, com mais de 1.800 estrelas."
+
+faq:
+  - question: "O NSFW Filter é gratuito?"
+    answer: "Sim. Não tem versão paga nem anúncios. O código é aberto, sob a licença GPL-3.0."
+  - question: "O NSFW Filter envia minhas imagens ou minha navegação para um servidor?"
+    answer: "Não. O modelo roda no seu navegador. Nenhuma imagem, URL ou página que você visita é enviada para nós ou para qualquer outra pessoa. As únicas requisições que a extensão faz são para imagens que a página já carregou."
+  - question: "Em quais navegadores o NSFW Filter funciona?"
+    answer: "Chrome, Edge, Brave, Opera e Vivaldi, no computador. Não funciona no Firefox, no Safari nem em celulares."
+  - question: "O que o NSFW Filter bloqueia?"
+    answer: "No rigor padrão, bloqueia nudez e imagens sexuais, em fotos, desenhos e anime. Lingerie e roupas de banho geralmente passam, a menos que você mova **Filter strictness** para Strict. Não filtra texto."
+  - question: "O NSFW Filter bloqueia sites adultos?"
+    answer: "Sim. Uma lista embutida com mais de 200 mil sites adultos é bloqueada antes de a página carregar, e você pode adicionar os seus. Se ele bloquear um site que não é adulto, clique em **Not an adult site? Allow it** na página de bloqueio. Desative a lista em **Block adult sites** na janela da extensão."
+  - question: "O NSFW Filter desfoca vídeos e GIFs?"
+    answer: "Sim. Imagens animadas GIF, WebP, APNG e AVIF são verificadas quadro a quadro e bloqueadas se algum quadro verificado for explícito. Vídeos ficam ocultos até a imagem de capa ser verificada. Durante a reprodução, um quadro é verificado a cada 10 segundos, mais ou menos."
+  - question: "O NSFW Filter deixa o navegador lento?"
+    answer: "Não de forma perceptível na maioria dos computadores. O modelo roda na sua GPU via WebGL, ou na CPU via WebAssembly. Cada imagem é verificada uma vez e o resultado fica em cache."
+  - question: "Posso usar o modelo do NSFW Filter no meu app?"
+    answer: "Sim. Ele está no Hugging Face como nsfw-filter/explicit-image-classifier, nos formatos TensorFlow.js, ONNX e PyTorch. É gratuito para uso pessoal e pesquisa sob a PolyForm Noncommercial License 1.0.0. Empresas podem comprar uma licença comercial do v6. Veja [o modelo do NSFW Filter](/model/) (em inglês)."
+---

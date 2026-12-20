@@ -5,6 +5,7 @@ description: "NSFW Filter's image classifier is free for personal projects and r
 subtitle: "The model behind NSFW Filter is free for personal projects and research. Companies license v6 for $3,000, paid once."
 type: "page"
 og_image: "images/og/licensing.jpg"
+outputs: ["HTML", "markdown"]
 ---
 
 <div class="cta-row">

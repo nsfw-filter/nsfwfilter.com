@@ -85,13 +85,15 @@ ul, ol { margin: 0; padding: 0; }
 @media (max-width: 520px) { .nav a .i { display: none; } }
 .nav a:hover, .nav a[aria-current] { color: var(--ink); }
 .head-cta { margin-left: 4px; }
+.head-cta .short { display: none; }
 @media (max-width: 720px) {
   .head-in { gap: 14px; height: 60px; }
   .nav { gap: 16px; }
   .nav .hide-sm { display: none; }
   .head-cta .long { display: none; }
+  .head-cta .short { display: inline; }
 }
-@media (max-width: 420px) { .nav a { font-size: 15px; } .logo { font-size: 19px; } .head-cta { padding: 0 13px; } }
+@media (max-width: 420px) { .nav .hide-xs { display: none; } .nav a { font-size: 15px; } .logo { font-size: 19px; } .head-cta { padding: 0 13px; } }
 @media (max-width: 359px) { .nav { display: none; } .head-cta { margin-left: auto; } }
 
 /* Shared section rhythm */
@@ -421,6 +423,10 @@ ul, ol { margin: 0; padding: 0; }
 .foot-base a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .foot-base a:hover { color: var(--accent); }
 .foot-legal { display: flex; flex-wrap: wrap; gap: 6px 18px; flex-basis: 100%; }
+.foot-lang { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; flex-basis: 100%; }
+.foot-lang .i { margin-right: -4px; }
+.foot-base .foot-lang a { text-decoration: none; }
+.foot-base .foot-lang a[aria-current] { color: var(--ink); font-weight: 600; }
 .home .site-foot, .flush-foot .site-foot { margin-top: 0; }
 
 /* 404 */
@@ -441,6 +447,7 @@ ul, ol { margin: 0; padding: 0; }
 .fx-pick span { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 18px; border-radius: 999px; font-weight: 650; font-size: 15px; color: var(--muted); }
 .fx-pick input:checked + span { background: var(--bg); color: var(--accent); box-shadow: 0 1px 3px rgba(15, 40, 48, .14); }
 .fx-pick input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 420px) { .fx-pick span { padding: 0 14px; } .fx-pick .i { display: none; } }
 .fx-shots { display: grid; width: 100%; max-width: 980px; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); box-shadow: var(--shadow), 0 40px 80px -40px rgba(18, 112, 138, .40); background: #fff; }
 .fx-shots > * { grid-area: 1 / 1; opacity: 0; transition: opacity .25s ease; }
 .fx-shots img { width: 100%; }

@@ -2,44 +2,56 @@
   <div class="wrap">
     <div class="foot-grid">
       <div class="foot-about">
-        <a class="logo" href="/">{{ partial "icon.html" (dict "name" "funnel" "size" 18 "stroke" 2.3) }}<span><b>NSFW</b> Filter</span></a>
-        <p>Block NSFW images using AI.</p>
+        <a class="logo" href="{{ site.Home.RelPermalink }}">{{ partial "icon.html" (dict "name" "funnel" "size" 18 "stroke" 2.3) }}<span><b>NSFW</b> Filter</span></a>
+        <p>{{ i18n "tagline" }}</p>
       </div>
       <div>
-        <h2>Product</h2>
+        <h2>{{ i18n "product" }}</h2>
         <ul>
-          <li><a class="plausible-event-name=Store+click plausible-event-placement=footer" href="{{ site.Params.product.store }}" target="_blank" rel="noopener">{{ partial "brand-icon.html" (dict "name" "chrome" "size" 16) }}<span>Add to Chrome</span></a></li>
-          <li><a href="/news/nsfw-image-filter-edge-brave-opera/">{{ partial "icon.html" (dict "name" "app-window" "size" 16) }}<span>Other browsers</span></a></li>
-          <li><a href="/news/how-on-device-nsfw-image-filtering-works/">{{ partial "icon.html" (dict "name" "book-open-text" "size" 16) }}<span>How it works</span></a></li>
-          <li><a href="/privacy/">{{ partial "icon.html" (dict "name" "lock" "size" 16) }}<span>Privacy</span></a></li>
+          <li><a class="plausible-event-name=Store+click plausible-event-placement=footer" href="{{ site.Params.product.store }}" target="_blank" rel="noopener">{{ partial "brand-icon.html" (dict "name" "chrome" "size" 16) }}<span>{{ i18n "addToChrome" }}</span></a></li>
+          <li><a href="/news/nsfw-image-filter-edge-brave-opera/">{{ partial "icon.html" (dict "name" "app-window" "size" 16) }}<span>{{ i18n "otherBrowsers" }}</span></a></li>
+          <li><a href="/news/how-on-device-nsfw-image-filtering-works/">{{ partial "icon.html" (dict "name" "book-open-text" "size" 16) }}<span>{{ i18n "howItWorks" }}</span></a></li>
+          <li><a href="/privacy/">{{ partial "icon.html" (dict "name" "lock" "size" 16) }}<span>{{ i18n "privacy" }}</span></a></li>
         </ul>
       </div>
       <div>
-        <h2>Developers</h2>
+        <h2>{{ i18n "developers" }}</h2>
         <ul>
-          <li><a href="/model/">{{ partial "icon.html" (dict "name" "cpu" "size" 16) }}<span>Model</span></a></li>
-          <li><a href="/demo/">{{ partial "icon.html" (dict "name" "image-up" "size" 16) }}<span>Demo</span></a></li>
-          <li><a href="/licensing/">{{ partial "icon.html" (dict "name" "badge-check" "size" 16) }}<span>Licensing</span></a></li>
+          <li><a href="/model/">{{ partial "icon.html" (dict "name" "cpu" "size" 16) }}<span>{{ i18n "navModel" }}</span></a></li>
+          <li><a href="/demo/">{{ partial "icon.html" (dict "name" "image-up" "size" 16) }}<span>{{ i18n "demo" }}</span></a></li>
+          <li><a href="/licensing/">{{ partial "icon.html" (dict "name" "badge-check" "size" 16) }}<span>{{ i18n "licensing" }}</span></a></li>
           <li><a href="{{ site.Params.product.huggingface }}" target="_blank" rel="noopener">{{ partial "brand-icon.html" (dict "name" "huggingface" "size" 16) }}<span>Hugging Face</span></a></li>
-          <li><a href="{{ site.Params.product.github }}" target="_blank" rel="noopener">{{ partial "brand-icon.html" (dict "name" "github" "size" 16) }}<span>Source code</span></a></li>
+          <li><a href="{{ site.Params.product.github }}" target="_blank" rel="noopener">{{ partial "brand-icon.html" (dict "name" "github" "size" 16) }}<span>{{ i18n "sourceCode" }}</span></a></li>
         </ul>
       </div>
       <div>
-        <h2>Project</h2>
+        <h2>{{ i18n "project" }}</h2>
         <ul>
-          <li><a href="/about/">{{ partial "icon.html" (dict "name" "info" "size" 16) }}<span>About</span></a></li>
-          <li><a href="/news/">{{ partial "icon.html" (dict "name" "newspaper" "size" 16) }}<span>News</span></a></li>
-          <li><a href="/news/index.xml">{{ partial "icon.html" (dict "name" "rss" "size" 16) }}<span>RSS feed</span></a></li>
-          <li><a href="{{ site.Params.product.github }}/issues" target="_blank" rel="noopener">{{ partial "icon.html" (dict "name" "bug" "size" 16) }}<span>Report an issue</span></a></li>
-          <li><a href="https://www.patreon.com/nsfwfilter" target="_blank" rel="noopener">{{ partial "brand-icon.html" (dict "name" "patreon" "size" 16) }}<span>Sponsor on Patreon</span></a></li>
+          <li><a href="/about/">{{ partial "icon.html" (dict "name" "info" "size" 16) }}<span>{{ i18n "about" }}</span></a></li>
+          <li><a href="/news/">{{ partial "icon.html" (dict "name" "newspaper" "size" 16) }}<span>{{ i18n "navNews" }}</span></a></li>
+          <li><a href="/news/index.xml">{{ partial "icon.html" (dict "name" "rss" "size" 16) }}<span>{{ i18n "rss" }}</span></a></li>
+          <li><a href="{{ site.Params.product.github }}/issues" target="_blank" rel="noopener">{{ partial "icon.html" (dict "name" "bug" "size" 16) }}<span>{{ i18n "reportIssue" }}</span></a></li>
+          <li><a href="https://www.patreon.com/nsfwfilter" target="_blank" rel="noopener">{{ partial "brand-icon.html" (dict "name" "patreon" "size" 16) }}<span>{{ i18n "sponsor" }}</span></a></li>
           <li><a href="mailto:contact@nsfwfilter.com">{{ partial "icon.html" (dict "name" "mail" "size" 16) }}<span>contact@<wbr>nsfwfilter.com</span></a></li>
         </ul>
       </div>
     </div>
     <div class="foot-base">
       <span>© 2020–{{ now.Year }} NSFW Filter</span>
-      <span>Extension: <a href="{{ site.Params.product.github }}/blob/master/LICENSE" target="_blank" rel="noopener">GPL-3.0</a>. Model: <a href="https://polyformproject.org/licenses/noncommercial/1.0.0" target="_blank" rel="noopener">PolyForm Noncommercial 1.0.0</a>. <a href="/licensing/">Commercial license</a>.</span>
-      <nav class="foot-legal" aria-label="Legal"><a href="/terms/">Terms</a> <a href="/privacy/">Privacy</a> <a href="/refunds/">Refunds</a> <a href="/commercial-license/">Commercial license</a> <a href="/evaluation-terms/">Evaluation terms</a> <a href="/notices/">Notices</a></nav>
+      <span>{{ i18n "licenseLine" (dict
+        "ext" (printf `<a href="%s/blob/master/LICENSE" target="_blank" rel="noopener">GPL-3.0</a>` site.Params.product.github)
+        "model" `<a href="https://polyformproject.org/licenses/noncommercial/1.0.0" target="_blank" rel="noopener">PolyForm Noncommercial 1.0.0</a>`
+        "commercial" (printf `<a href="/licensing/">%s</a>` (i18n "commercialLicense"))) | safeHTML }}</span>
+      <nav class="foot-legal" aria-label="{{ i18n "legal" }}"><a href="/terms/">{{ i18n "terms" }}</a> <a href="/privacy/">{{ i18n "privacy" }}</a> <a href="/refunds/">{{ i18n "refunds" }}</a> <a href="/commercial-license/">{{ i18n "commercialLicense" }}</a> <a href="/evaluation-terms/">{{ i18n "evaluationTerms" }}</a> <a href="/notices/">{{ i18n "notices" }}</a></nav>
+      {{- /* A page's own translation when it has one, else that language's home. */}}
+      <nav class="foot-lang" aria-label="{{ i18n "language" }}">{{ partial "icon.html" (dict "name" "globe" "size" 16) }}
+        {{- range hugo.Sites }}
+        {{- $target := .Home }}
+        {{- $lang := .Language.Lang }}
+        {{- range where $.AllTranslations "Lang" $lang }}{{ $target = . }}{{ end }}
+        <a href="{{ $target.RelPermalink }}" hreflang="{{ .Language.Locale }}" lang="{{ .Language.Locale }}"{{ if eq $lang site.Language.Lang }} aria-current="true"{{ end }}>{{ .Language.Label }}</a>
+        {{- end }}
+      </nav>
     </div>
   </div>
 </footer>
