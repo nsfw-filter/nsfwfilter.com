@@ -120,7 +120,7 @@ The model sees the whole image shrunk to 384 x 384. A small explicit area in a l
 
 ## License
 
-The weights are free for personal projects, research and nonprofits under PolyForm Noncommercial 1.0.0. A company needs a [commercial license](/licensing/). The license is a contract, so there's no key: you use the same files.
+The weights are free for personal projects and noncommercial research under PolyForm Noncommercial 1.0.0. A company needs a [commercial license](/licensing/). The license is a contract, so there's no key: you use the same files.
 
 ## Next steps
 

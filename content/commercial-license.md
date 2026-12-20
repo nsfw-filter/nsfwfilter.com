@@ -1,13 +1,13 @@
 ---
 title: "Commercial license"
-seoTitle: "NSFW Filter commercial license, version 1.1"
+seoTitle: "NSFW Filter commercial license, version 1.2"
 description: "The full text of the NSFW Filter commercial license for the explicit-image-classifier model: $3,000 once per company, perpetual, with 12 months of new commercial versions."
-subtitle: "Version 1.1. The agreement you accept when you buy a license for the commercial version of the model."
+subtitle: "Version 1.2. The agreement you accept when you buy a license for the commercial version of the model."
 type: "page"
 og_image: "images/og/licensing.jpg"
 ---
 
-Version 1.1. Last updated December 18, 2026.
+Version 1.2. Last updated December 20, 2026.
 
 This is an agreement between you and Navendu Pottekkat, an individual trading as NSFW Filter ("we", "us"). It lets your company use the commercial release of the explicit-image-classifier model in its products and work, for a one-time fee. It doesn't cover v4b.
 
@@ -15,11 +15,11 @@ You accept this agreement when you pay the fee. If you accept for a company, you
 
 ## 1. Definitions
 
-- **Licensed Model** means the weights, config files and example code of:
+- **Licensed Model** means the weights, config files and example code, and the matching versions of our `@nsfwfilter/classifier` npm package, of:
   - the Commercial Release described in section 4, and
   - any later version we expressly designate as a commercial release and release within 12 months after the purchase date.
 - **Excluded versions** means explicit-image-classifier v4b, in every format, and any other version we haven't expressly designated as a commercial release. They aren't part of the Licensed Model, even if they share its name. This agreement gives you no rights to them.
-- **You** means the company or person named on the order, plus any company it controls. Control means owning more than half of a company, or having the power to direct it.
+- **You** means the company named on the order or in our confirmation email, plus any company it controls. If the order names only a person, You means that person. Control means owning more than half of a company, or having the power to direct it.
 - **Your product** means any software, device or service you make or run, including internal tools.
 - **Fee** means the price you paid for this license, before tax.
 - **Purchase date** means the date on your receipt.

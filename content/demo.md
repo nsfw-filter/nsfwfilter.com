@@ -15,7 +15,7 @@ The model gives each image one number, `z`. Higher means more likely explicit. A
 
 The explicit score is `sigmoid(z + 3.70)`. It's 0.5 at the default threshold, the same score the npm package and the Hugging Face files give. Neither number is the chance that an image is explicit. [Choose a threshold](/docs/threshold/) explains both.
 
-On our [independent test](/model/#accuracy) of {{< v6 "images" >}} images, the model blocked {{< v6 "explicit_photos" >}} of explicit web photos and {{< v6 "safe_random" >}} of random safe ones at the default. The [model page](/model/#thresholds) has other thresholds.
+On our [held-out test](/model/#accuracy) of {{< v6 "images" >}} images, the model blocked {{< v6 "explicit_photos" >}} of explicit web photos and {{< v6 "safe_random" >}} of random safe ones at the default. The [model page](/model/#thresholds) has other thresholds.
 
 ## What it blocks
 

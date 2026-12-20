@@ -19,7 +19,7 @@ explicit-image-classifier is a 5.6M-parameter Vision Transformer. It flags sexua
 
 | Spec | explicit-image-classifier v6 |
 |---|---|
-| Explicit web photos caught | {{< v6 "explicit_photos" >}} at the default, on an [independent test](/model/#accuracy) |
+| Explicit web photos caught | {{< v6 "explicit_photos" >}} at the default, on a [held-out test](/model/#accuracy) |
 | Random safe web photos blocked | {{< v6 "safe_random" >}} |
 | Safe photos of people blocked | {{< v6 "people" >}} |
 | Explicit drawings caught | {{< v6 "explicit_drawings" >}} |
@@ -69,8 +69,8 @@ If you need more time, email us and we'll extend it.
 
 1. Test the model on your own images.
 2. Read the [commercial license](/commercial-license/). It's the same for every buyer.
-3. Pay through Paddle, our reseller and merchant of record. Paddle takes the payment, handles sales tax and sends the invoice.
-4. Keep the receipt. It's your proof of license.
+3. Pay through Paddle, our reseller and merchant of record. Add your company name and tax ID at checkout, so the license and invoice name your company. Paddle takes the payment, handles sales tax and sends the invoice.
+4. Keep the receipt. We also email you a confirmation that names your company, the license version and the model version.
 
 <div class="cta-row">
 {{< buy label="Buy a license, $3,000" placement="licensing-buy" >}}

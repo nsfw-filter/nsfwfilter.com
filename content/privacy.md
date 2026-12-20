@@ -13,11 +13,13 @@ This policy covers the NSFW Filter extension, nsfwfilter.com and the explicit-im
 
 The extension has no account and no analytics. A model inside the extension checks images in your browser. Images, URLs and the pages you visit are not sent to us or to anyone else.
 
-To check an image, the extension loads it from the address the page already requested. That is the only network traffic it causes. There is no NSFW Filter server for it to contact.
+To check an image, the extension loads it from the address the page already requested. That is the only network traffic it causes.
+
+Adult sites are blocked by the browser itself. The extension hands it a list of about 218,000 domains that ships inside the extension, and the browser opens a block page instead of the site. Safe search works the same way: the browser adds the SafeSearch or Restricted Mode setting to Google, Bing, DuckDuckGo, Brave Search and YouTube addresses. Neither feature sends anything to us. There is no NSFW Filter server for it to contact.
 
 It stores two things on your computer:
 
-- **Settings**, in the browser's extension storage: whether the filter is on, the effect, the strictness, your allowed sites and the count of blocked images. Uninstalling the extension removes them.
+- **Settings**, in the browser's extension storage: whether the filter is on, the effect, the strictness, your allowed and blocked sites, whether site blocking and safe search are on, and the count of blocked images. Uninstalling the extension removes them.
 - **Recent results**, in memory: whether each of the last 200 image addresses was safe, so an image isn't checked twice. They're cleared when the browser stops the extension's background worker.
 
 ### Permissions
@@ -28,6 +30,7 @@ It stores two things on your computer:
 | Storage | Saving your settings |
 | Offscreen | Running the model in a hidden extension page, separate from the pages you browse |
 | Context menus | The "Unhide this" item in the right-click menu |
+| Declarative Net Request | Sending blocked sites to the block page and turning on safe search |
 
 The extension's code is GPL-3.0. You can check all of this [on GitHub](https://github.com/nsfw-filter/nsfw-filter).
 
@@ -78,4 +81,4 @@ Email us to see, correct or delete what we hold about you. We reply within 30 da
 
 ## Changes and contact
 
-Last updated December 16, 2026. Any change to this policy will be made on this page. Email questions to [contact@nsfwfilter.com](mailto:contact@nsfwfilter.com).
+Last updated December 20, 2026. Any change to this policy will be made on this page. Email questions to [contact@nsfwfilter.com](mailto:contact@nsfwfilter.com).

@@ -38,7 +38,7 @@ The npm package lets you move the threshold, and its scores move with it. The Hu
 
 ## Pick a starting point
 
-NSFW Filter's strictness slider runs from +4 (Lenient) to -8 (Strict), with the default in between. The tables below show what six thresholds in that range block on our [independent test set](/model/#accuracy): images that weren't used to train v6, choose it or set its threshold. Each cell is the percent blocked, with a 95% interval.
+NSFW Filter's strictness slider runs from +4 (Lenient) to -8 (Strict), with the default in between. The tables below show what six thresholds in that range block on our [held-out test set](/model/#accuracy): images that weren't used to train v6, choose it or set its threshold. Each cell is the percent blocked, with a 95% interval.
 
 Explicit images caught (higher is better):
 

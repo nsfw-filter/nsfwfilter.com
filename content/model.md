@@ -3,7 +3,7 @@ title: "The NSFW Filter model"
 seoTitle: "NSFW filter model: an 11 MB on-device image classifier"
 breadcrumb: "Model"
 subtitle: "explicit-image-classifier is an 11 MB NSFW image classifier that runs in the browser. v6 is free for personal use and research, with a commercial license for companies."
-description: "explicit-image-classifier v6: an 11 MB NSFW image model for TensorFlow.js, ONNX and PyTorch, scored on an independent test set. Free for personal use and research."
+description: "explicit-image-classifier v6: an 11 MB NSFW image model for TensorFlow.js, ONNX and PyTorch, scored on a held-out test set. Free for personal use and research."
 type: "page"
 toc: true
 draft: false
@@ -11,7 +11,7 @@ og_image: "images/model/cover.jpg"
 outputs: ["HTML", "markdown"]
 ---
 
-explicit-image-classifier flags sexually explicit photos and drawings. The current version is v6. On an [independent test](#accuracy) of {{< v6 "images" >}} images, it caught {{< v6 "explicit_photos" >}} of explicit web photos and blocked {{< v6 "safe_random" >}} of random safe ones at the default threshold.
+explicit-image-classifier flags sexually explicit photos and drawings. The current version is v6. On a [held-out test](#accuracy) of {{< v6 "images" >}} images, it caught {{< v6 "explicit_photos" >}} of explicit web photos and blocked {{< v6 "safe_random" >}} of random safe ones at the default threshold.
 
 We trained it for [NSFW Filter](https://github.com/nsfw-filter/nsfw-filter). The extension has run v6 [since 3.3.0](#in-the-extension). The v6 weights are on [Hugging Face](https://huggingface.co/nsfw-filter/explicit-image-classifier/tree/v6), on the `v6` branch.
 
@@ -50,9 +50,9 @@ It also blocked:
 
 {{% bench-table "v6_other" %}}
 
-An AI judge (Claude) labeled the web photos, and the drawings use the ratings from their sources. No person checked the labels, so some are wrong. Leaving out photos where a second AI judge disagreed gives 97.0% on explicit photos. The test set isn't published. It's full of explicit images we don't have the rights to share.
+An AI judge (Claude) labeled the web photos, and the drawings use the ratings from their sources. No person checked the labels, so some are wrong. Leaving out photos where a second AI judge disagreed gives 97.0% on explicit photos. The test set isn't published. It contains third-party explicit images, so we don't redistribute it.
 
-**It misses more explicit photos at full size.** It caught {{< v6 "explicit_photos_full" >}} of explicit photos with a long side over 384 px, and {{< v6 "explicit_photos_small" >}} of those at 384 px or less. Freepik, Ateeqq and Marqo don't drop on the same photos, so v6 likely has a weakness on large files. We're working on it for the next version.
+**It misses more explicit photos at full size.** It caught {{< v6 "explicit_photos_full" >}} of explicit photos with a long side over 384 px, and {{< v6 "explicit_photos_small" >}} of those at 384 px or less. Freepik, Ateeqq and Marqo don't drop on the same photos, so v6 likely has a weakness on large files. If you check full-size uploads, test on your own images first.
 
 ### Other models
 
@@ -142,7 +142,7 @@ The image pool had 563,206 files from Re-LAION, Danbooru, COCO, CC3M and fashion
 
 NSFW Filter has run v6 since version 3.3.0, released December 17, 2026. Its strictness slider sets the threshold on `z`, from +4 (Lenient) through -3.70 (the default) to -8 (Strict).
 
-These are v6's results on the development set of {{< bench "images" >}} images we used to set the default. It isn't an independent test. At the extension's default, it blocked:
+These are v6's results on the development set of {{< bench "images" >}} images we used to set the default. It isn't a held-out test. At the extension's default, it blocked:
 
 {{% bench-table "default" %}}
 

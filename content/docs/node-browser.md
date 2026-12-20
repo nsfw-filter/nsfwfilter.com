@@ -22,7 +22,7 @@ npm install @nsfwfilter/classifier @tensorflow/tfjs
 
 `@tensorflow/tfjs` is a peer dependency, so you pick the version and backend. The package imports only `@tensorflow/tfjs`.
 
-The package is free for personal projects, research and nonprofits under PolyForm Noncommercial 1.0.0. A company needs a [commercial license](/licensing/). It covers the same v6 weights the package ships. There's no key and no separate download: the license is a contract, and the files don't check for it.
+The package is free for personal projects and noncommercial research under PolyForm Noncommercial 1.0.0. A company needs a [commercial license](/licensing/). It covers the same v6 weights the package ships. There's no key and no separate download: the license is a contract, and the files don't check for it.
 
 ## Run it in a browser
 
