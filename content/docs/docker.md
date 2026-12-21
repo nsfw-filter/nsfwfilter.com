@@ -18,8 +18,8 @@ Download the v6 model, then start the published image:
 
 ```bash
 pip install -U huggingface_hub
-hf download nsfw-filter/explicit-image-classifier --revision v6 \
-  --include "onnx/model.onnx" "preprocessor_config.json" "config.json" --local-dir model
+hf download nsfw-filter/explicit-image-classifier onnx/model.onnx config.json \
+  preprocessor_config.json --revision v6 --local-dir model
 
 docker run --rm -p 127.0.0.1:8080:8080 -v "$PWD/model":/model:ro \
   ghcr.io/nsfw-filter/classifier-server:1
@@ -29,10 +29,13 @@ The image runs on `linux/amd64` and `linux/arm64`. It finds `/model/model.onnx` 
 
 The port is published on localhost only. The server has no authentication or TLS, so put it behind a proxy that adds both before other machines can reach it.
 
-The image turns off ONNX Runtime's telemetry. To rule out outbound traffic entirely, run the container on an internal Docker network and reach it from your app on that network:
+The image turns off ONNX Runtime's telemetry. To rule out outbound traffic entirely, run the container on an internal Docker network instead of publishing a port. Your app joins the same network and calls `http://classifier:8080`:
 
 ```bash
 docker network create --internal nsfw
+docker run -d --name classifier --network nsfw -v "$PWD/model":/model:ro \
+  ghcr.io/nsfw-filter/classifier-server:1
+docker network connect nsfw your-app-container
 ```
 
 To run without Docker, get `server.py` from [the source repository](https://github.com/nsfw-filter/classifier-server):
