@@ -7,7 +7,7 @@
 <div class="calc" id="{{ $id }}" data-focus="{{ $focus }}">
   <div class="calc-in">
     <label for="{{ $id }}-n">Images checked per month</label>
-    <input id="{{ $id }}-n" type="number" inputmode="numeric" min="0" step="1000" value="{{ $volume }}">
+    <input id="{{ $id }}-n" type="text" inputmode="numeric" autocomplete="off" value="{{ lang.FormatNumberCustom 0 $volume }}">
     <div class="calc-presets" role="group" aria-label="Common volumes">
       {{- range slice 100000 1000000 10000000 }}
       <button type="button" data-n="{{ . }}">{{ if ge . 1000000 }}{{ div . 1000000 }}M{{ else }}{{ div . 1000 }}k{{ end }}</button>
@@ -30,6 +30,8 @@
 (() => {
   const vendors = {{ $d.vendor | jsonify | safeJS }};
   const usd = (x) => "$" + Math.round(x).toLocaleString("en-US");
+  const count = (s) => Number(String(s).replace(/[^0-9]/g, "")) || 0;
+  const grouped = (n) => n.toLocaleString("en-US");
   // Tiers are graduated: each image is priced by the band it falls in that month.
   const monthly = (v, n) => {
     let cost = v.fixed || 0, from = 0;
@@ -43,7 +45,7 @@
   document.querySelectorAll(".calc").forEach((root) => {
     const input = root.querySelector("input");
     const render = () => {
-      const n = Math.max(0, Number(input.value) || 0);
+      const n = count(input.value);
       for (const v of vendors) {
         const row = root.querySelector(`tr[data-key="${v.key}"]`);
         const m = monthly(v, n);
@@ -51,8 +53,9 @@
         row.querySelector('[data-y="3"]').textContent = usd(m * 36);
       }
     };
-    root.querySelectorAll("[data-n]").forEach((b) => b.addEventListener("click", () => { input.value = b.dataset.n; render(); }));
+    root.querySelectorAll("[data-n]").forEach((b) => b.addEventListener("click", () => { input.value = grouped(count(b.dataset.n)); render(); }));
     input.addEventListener("input", render);
+    input.addEventListener("blur", () => { input.value = grouped(count(input.value)); });
     render();
   });
 })();

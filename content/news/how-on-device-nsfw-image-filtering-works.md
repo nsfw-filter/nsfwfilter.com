@@ -85,7 +85,7 @@ To check this, open DevTools on any page and watch the Network tab. For more det
 
 ## Limits
 
-NSFW Filter checks images. It doesn't filter text, block whole sites or check for violence. If you're choosing a tool, read [our comparison of NSFW blockers](/news/free-open-source-nsfw-blocker-comparison/) or [how it differs from SafeSearch](/news/nsfw-filter-vs-safesearch/). Setup [takes two minutes in Chrome](/news/blur-nsfw-images-chrome/).
+NSFW Filter checks images. It doesn't filter text or check for violence. Since [v3.4.0](/news/v3.4.0/) it also blocks known adult sites from a built-in list. If you're choosing a tool, read [our comparison of NSFW blockers](/news/free-open-source-nsfw-blocker-comparison/) or [how it differs from SafeSearch](/news/nsfw-filter-vs-safesearch/). Setup [takes two minutes in Chrome](/news/blur-nsfw-images-chrome/).
 
 {{< chrome-cta >}}
 

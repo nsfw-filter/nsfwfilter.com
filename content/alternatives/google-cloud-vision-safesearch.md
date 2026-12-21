@@ -2,6 +2,7 @@
 title: "Google Cloud Vision SafeSearch alternative"
 seoTitle: "Google Cloud Vision SafeSearch alternative for NSFW image moderation"
 description: "SafeSearch charges by the image. explicit-image-classifier runs on your own hardware for $3,000 once per company, with no per-image fees."
+blurb: "$1.50 per 1,000 images after the first 1,000 each month, and each image goes to Google."
 subtitle: "SafeSearch charges per image and needs each one uploaded. Our model runs on your hardware for $3,000 once."
 type: "page"
 weight: 2

@@ -2,7 +2,7 @@
 # Testing 158 with --log-net-log, one visit to the page below. Requests counted by
 # the initiator Chrome records. Chrome's own update/sync traffic has no initiator
 # and is left out.
-captured = "Dec 14, 2026"
+captured = 2026-12-14
 page = "en.wikipedia.org/wiki/Red_panda"
 version = "3.2.1"
 images = 49

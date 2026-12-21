@@ -9,7 +9,7 @@ draft: false
 related_posts: ["v2.3.0", "v3.0.0", "v3.2.0"]
 ---
 
-> **Update, December 2026:** This is the 2020 launch post. NSFW Filter now runs on Manifest V3 and ships its own 11 MB model. See [v3.2.0](/news/v3.2.0/) and [the model page](/model/).
+> **Update, December 2026:** This is the 2020 launch post. NSFW Filter now runs on Manifest V3 and ships its own 11 MB model. Since [v3.4.0](/news/v3.4.0/) it also blocks adult sites. See [the model page](/model/).
 
 NSFW Filter v1, the first public version, is [on Product Hunt](https://www.producthunt.com/posts/nsfw-filter). It's a free, open source browser extension that hides "not safe for work" images while you browse.
 

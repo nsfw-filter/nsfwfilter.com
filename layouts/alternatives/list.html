@@ -10,7 +10,7 @@
       {{ .Content }}
       <ul>
         {{- range .RegularPages.ByWeight }}
-        <li><a href="{{ .RelPermalink }}">{{ .Title }}</a>: {{ .Description }}</li>
+        <li><a href="{{ .RelPermalink }}">{{ .Title }}</a>. {{ .Params.blurb | default .Description }}</li>
         {{- end }}
       </ul>
     </div>

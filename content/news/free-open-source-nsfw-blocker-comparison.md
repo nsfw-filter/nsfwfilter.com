@@ -57,7 +57,7 @@ You pick the effect (Blur, Gray or Hide, [compared here](/news/blur-vs-hide-vs-g
 
 ## Limits
 
-It doesn't block sites or filter text. It isn't an accountability app and reports to no one. Anyone who can open the browser can switch it off from the popup.
+It doesn't filter text. Since [v3.4.0](/news/v3.4.0/) it also blocks over 200,000 known adult sites. It isn't an accountability app and reports to no one. Anyone who can open the browser can switch it off from the popup.
 
 It runs in Chrome and in other Chromium browsers: [Edge, Brave, Opera and Vivaldi](/news/nsfw-image-filter-edge-brave-opera/). There's no Firefox or Safari version.
 

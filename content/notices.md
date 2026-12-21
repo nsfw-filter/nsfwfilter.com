@@ -36,7 +36,7 @@ The icons are from [Lucide](https://lucide.dev), under the ISC License. Some Luc
 
 ### seedrandom
 
-```text
+```license
 Copyright 2019 David Bau.
 
 Permission is hereby granted, free of charge, to any person obtaining
@@ -61,7 +61,7 @@ SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ### XNNPACK
 
-```text
+```license
 BSD License
 
 For XNNPACK software
@@ -97,7 +97,7 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ### Emscripten
 
-```text
+```license
 Copyright (c) 2010-2014 Emscripten authors, see AUTHORS file.
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
@@ -121,7 +121,7 @@ THE SOFTWARE.
 
 ### Lucide
 
-```text
+```license
 ISC License
 
 Copyright (c) 2026 Lucide Icons and Contributors
@@ -141,7 +141,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
 ### Feather
 
-```text
+```license
 The MIT License (MIT)
 
 Copyright (c) 2013-present Cole Bemis

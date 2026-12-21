@@ -34,7 +34,7 @@
     </section>
 
     <div class="prose">
-      {{ .Content | replaceRE "<table([ >])" "<div class=\"table-wrap\"><table$1" | replaceRE "</table>" "</table></div>" | safeHTML }}
+      {{ .Content | replaceRE "<table([ >])" "<div class=\"table-wrap\"><table$1" | replaceRE "</table>" "</table></div>" | replaceRE "([0-9]) (MB|KB|GB|ms|px|AM|PM)\\b" "$1&nbsp;$2" | replaceRE "([0-9]) x ([0-9])" "$1&nbsp;x&nbsp;$2" | replaceRE "([0-9]) to ([0-9-])" "$1&nbsp;to&nbsp;$2" | safeHTML }}
     </div>
   </div>
 </article>

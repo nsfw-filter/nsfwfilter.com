@@ -2,6 +2,7 @@
 title: "NSFWJS alternative"
 seoTitle: "NSFWJS alternative: a more accurate NSFW model for TensorFlow.js"
 description: "explicit-image-classifier v6 runs in the browser like NSFWJS. On the same test images it caught 96.7% of explicit web photos to NSFWJS's 85.9%, and blocked fewer safe ones."
+blurb: "Free and runs in the browser, but it caught 85.9% of explicit web photos to our 96.7%."
 subtitle: "Runs in the browser like NSFWJS. Catches more explicit photos and blocks fewer safe ones."
 type: "page"
 weight: 5

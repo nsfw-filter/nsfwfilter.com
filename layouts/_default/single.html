@@ -9,7 +9,7 @@
              description repeated it word for word. Pages opt in with subtitle. */}}
       {{ with .Params.subtitle }}<p class="dek">{{ . }}</p>{{ end }}
       {{- if $isPost }}
-      {{- $kind := cond (in (slice "ph-release-2020" "v2.3.0" "v3.0.0" "v3.2.0" "how-we-added-a-more-accurate-model") .File.ContentBaseName) "Release" "Guide" }}
+      {{- $kind := cond (or (findRE "^v[0-9]" .File.ContentBaseName) (eq .File.ContentBaseName "ph-release-2020")) "Release" "Guide" }}
       <div class="byline">
         <div class="by">
           <span><span class="tag">{{ $kind }}</span><time datetime="{{ .PublishDate.Format "2006-01-02" }}">{{ .PublishDate.Format "Jan 2, 2006" }}</time><span aria-hidden="true">·</span><span>{{ .ReadingTime }} min read</span>{{ if ne (.Lastmod.Format "2006-01-02") (.PublishDate.Format "2006-01-02") }}<span aria-hidden="true">·</span><span>Updated <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod.Format "Jan 2, 2006" }}</time></span>{{ end }}</span>
@@ -28,7 +28,7 @@
     </details>
     {{- end }}
     <div class="prose">
-      {{ .Content | replaceRE "<table([ >])" "<div class=\"table-wrap\"><table$1" | replaceRE "</table>" "</table></div>" | safeHTML }}
+      {{ .Content | replaceRE "<table([ >])" "<div class=\"table-wrap\"><table$1" | replaceRE "</table>" "</table></div>" | replaceRE "([0-9]) (MB|KB|GB|ms|px|AM|PM)\\b" "$1&nbsp;$2" | replaceRE "([0-9]) x ([0-9])" "$1&nbsp;x&nbsp;$2" | replaceRE "([0-9]) to ([0-9-])" "$1&nbsp;to&nbsp;$2" | safeHTML }}
     </div>
   </div>
   {{- if $isPost }}

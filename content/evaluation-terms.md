@@ -2,7 +2,7 @@
 title: "Evaluation terms"
 seoTitle: "NSFW Filter evaluation terms: test the model free for 10 days"
 description: "The terms for testing the commercial version of the NSFW Filter image model free for 10 days before you buy a license."
-subtitle: "Version 1.1. Test the commercial version of the model free for 10 days before you buy."
+subtitle: "Test the commercial version of the model free for 10 days before you buy."
 type: "page"
 og_image: "images/og/licensing.jpg"
 ---

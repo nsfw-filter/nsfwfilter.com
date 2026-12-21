@@ -2,7 +2,7 @@
 title: "Commercial license"
 seoTitle: "NSFW Filter commercial license, version 1.2"
 description: "The full text of the NSFW Filter commercial license for the explicit-image-classifier model: $3,000 once per company, perpetual, with 12 months of new commercial versions."
-subtitle: "Version 1.2. The agreement you accept when you buy a license for the commercial version of the model."
+subtitle: "The agreement you accept when you buy a license for the commercial version of the model."
 type: "page"
 og_image: "images/og/licensing.jpg"
 ---

@@ -16,7 +16,7 @@
         {{ partial "other-browsers.html" (dict "size" "lg") }}
       </div>
       <p class="desk-note">{{ i18n "deskNote" }}</p>
-      <a class="proof" href="{{ $p.store }}/reviews" target="_blank" rel="noopener"><span class="stars" aria-hidden="true">{{ range seq 5 }}<span{{ if gt . (int (math.Round (float $p.rating))) }} class="off"{{ end }}>{{ partial "icon.html" (dict "name" "star" "size" 16 "fill" true "stroke" 0) }}</span>{{ end }}</span><span>{{ i18n "ratingProof" (dict "rating" $p.rating "count" $p.ratingCount "users" $p.users) | safeHTML }}</span></a>
+      <a class="proof" href="{{ $p.store }}/reviews" target="_blank" rel="noopener"><span class="stars" aria-hidden="true">{{ range seq 5 }}<span{{ if gt . (int (math.Round (float $p.rating))) }} class="off"{{ end }}>{{ partial "icon.html" (dict "name" "star" "size" 16 "fill" true "stroke" 0) }}</span>{{ end }}</span><span>{{ i18n "ratingProof" (dict "rating" (lang.FormatNumber 1 (float $p.rating)) "count" $p.ratingCount "users" $p.users) | safeHTML }}</span></a>
     </div>
     <div class="hero-shot">
       {{ partial "picture.html" (dict "src" $h.image "alt" $h.image_alt "widths" (slice 640 900 1280 1800) "sizes" "(max-width: 900px) calc(100vw - 32px), 600px" "eager" true) }}
@@ -124,7 +124,7 @@
         <div class="nl-req"><span class="f">{{ .file }}</span><span class="s">{{ .kb }} kB</span></div>
         {{- end }}
       </div>
-      <figcaption>{{ i18n "netlogCaption" (dict "version" $n.version "captured" $n.captured) }}</figcaption>
+      <figcaption>{{ i18n "netlogCaption" (dict "version" $n.version "captured" (time.Format ":date_medium" $n.captured)) }}</figcaption>
     </figure>
   </div>
 </section>
@@ -156,7 +156,7 @@
 <section class="section" id="reviews">
   <div class="wrap">
     <div class="sec-head center">
-      <h2>{{ i18n "rated" (dict "rating" $p.rating "count" $p.ratingCount) }}</h2>
+      <h2>{{ i18n "rated" (dict "rating" (lang.FormatNumber 1 (float $p.rating)) "count" $p.ratingCount) }}</h2>
     </div>
     <div class="quotes">
       {{- range $orig.Params.testimonials }}
@@ -195,7 +195,7 @@
 </section>
 {{- end }}
 
-<section class="section" id="faq">
+<section class="section{{ if ne .Lang hugo.Sites.Default.Language.Lang }} alt{{ end }}" id="faq">
   <div class="wrap faq-wrap">
     <div class="sec-head center">
       <h2>{{ i18n "faq" }}</h2>

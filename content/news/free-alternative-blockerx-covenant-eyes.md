@@ -9,7 +9,7 @@ draft: false
 related_posts: ["free-open-source-nsfw-blocker-comparison", "nsfw-filter-vs-safesearch", "how-on-device-nsfw-image-filtering-works"]
 ---
 
-NSFW Filter is a free alternative to BlockerX and Covenant Eyes if you want explicit images blurred on every site. It needs no account and reports nothing to anyone. It doesn't block whole sites, lock itself against uninstalling, or send anything to an accountability partner. If you rely on those, use it alongside them.
+NSFW Filter is a free alternative to BlockerX and Covenant Eyes if you want explicit images blurred on every site. It needs no account and reports nothing to anyone. Since [v3.4.0](/news/v3.4.0/) it also blocks over 200,000 adult sites. It doesn't lock itself against uninstalling or send anything to an accountability partner. If you rely on those, use it alongside them.
 
 ## What BlockerX and Covenant Eyes do
 
@@ -50,7 +50,7 @@ If a partner seeing your activity or a hard-to-undo block keeps you on track, ke
 
 ### Is there a free alternative to BlockerX?
 
-For blurring explicit images, yes. NSFW Filter is free, needs no account, and its code is open source. It does a different job from BlockerX: it blurs explicit images on any page with a model on your device and doesn't block sites.
+For blurring explicit images, yes. NSFW Filter is free, needs no account, and its code is open source. It blurs explicit images on any page with a model on your device, and it blocks known adult sites from a built-in list.
 
 ### Does NSFW Filter track my browsing like an accountability app?
 
@@ -58,8 +58,8 @@ No. It checks images on your device and reports nothing to anyone. It doesn't mo
 
 ### Can NSFW Filter replace a recovery blocker?
 
-Not on its own. It doesn't block sites, lock itself against uninstalling, or report to a partner, and anyone using the browser can turn it off. Use it as a private image filter alongside a blocker that does those things.
+Not on its own. It blocks adult sites, but it doesn't lock itself against uninstalling or report to a partner, and anyone using the browser can turn it off. Use it as a private image filter alongside a blocker that does those things.
 
 ### Is NSFW Filter good for parental controls?
 
-Only as one layer. It blurs explicit images on any site, but it has no password and doesn't block sites or text. A child can switch it off. On a child's device, pair it with a DNS filter or a parental control app.
+Only as one layer. It blurs explicit images on any site, and blocks known adult sites, but it has no password and doesn't filter text. A child can switch it off. On a child's device, pair it with a DNS filter or a parental control app.

@@ -56,7 +56,7 @@ The same install works in [Edge, Brave, Opera and Vivaldi](/news/nsfw-image-filt
 
 ## Limits
 
-It doesn't filter text or block sites. It isn't an accountability app and doesn't tell anyone what you look at.
+It doesn't filter text. Since [v3.4.0](/news/v3.4.0/) it also blocks known adult sites, which you can switch off. It isn't an accountability app and doesn't tell anyone what you look at.
 
 The extension is free and open source under GPL-3.0. The model is free for personal use.
 
@@ -74,7 +74,7 @@ Yes. It checks the images on whatever page you're on, including feeds, forums, i
 
 ### Do I have to maintain a blocklist?
 
-No. NSFW Filter checks each image and doesn't match addresses against a list. It works on sites it has never seen.
+Not for images. NSFW Filter checks each image itself, so it works on sites it has never seen. Since v3.4.0 it also blocks over 200,000 known adult sites from a list built into the extension.
 
 ### Does it blur GIFs and videos?
 

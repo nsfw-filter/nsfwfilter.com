@@ -2,6 +2,7 @@
 title: "Azure AI Content Safety alternative"
 seoTitle: "Azure AI Content Safety alternative for NSFW image moderation"
 description: "Content Safety charges by the image. explicit-image-classifier runs on your own hardware for $3,000 once per company, with no per-image fees."
+blurb: "$0.75 per 1,000 images on pay-as-you-go, and each image goes to Microsoft."
 subtitle: "Content Safety charges per image and needs each one uploaded. Our model runs on your hardware for $3,000 once."
 type: "page"
 weight: 3
