@@ -34,7 +34,7 @@
     </section>
 
     <div class="prose">
-      {{ .Content | replaceRE "<table>" "<div class=\"table-wrap\"><table>" | replaceRE "</table>" "</table></div>" | safeHTML }}
+      {{ .Content | replaceRE "<table([ >])" "<div class=\"table-wrap\"><table$1" | replaceRE "</table>" "</table></div>" | safeHTML }}
     </div>
   </div>
 </article>
