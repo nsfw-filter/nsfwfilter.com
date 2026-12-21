@@ -1,0 +1,33 @@
+# List prices for explicit-image moderation, from each vendor's own pricing page
+# or official price API. Used by the cost-calc shortcode and the alternatives
+# pages. tiers = [[monthly upper bound, USD per image]], graduated; 0 = no bound.
+# fixed is a monthly plan fee. Recheck all of them together and bump `checked`.
+checked = "2026-12-21"
+
+[[vendor]]
+key = "rekognition"
+name = "Amazon Rekognition"
+url = "https://aws.amazon.com/rekognition/pricing/"
+# DetectModerationLabels, us-east-1, Group 2 price list entry.
+tiers = [[1000000, 0.001], [5000000, 0.0008], [35000000, 0.0006], [0, 0.00025]]
+
+[[vendor]]
+key = "google"
+name = "Google Cloud Vision SafeSearch"
+url = "https://cloud.google.com/vision/pricing"
+tiers = [[1000, 0.0], [5000000, 0.0015], [0, 0.0006]]
+
+[[vendor]]
+key = "azure"
+name = "Azure AI Content Safety"
+url = "https://azure.microsoft.com/en-us/pricing/details/cognitive-services/content-safety/"
+# Standard pay-as-you-go, East US. Commitment tiers are cheaper above 250k/month.
+tiers = [[0, 0.00075]]
+
+[[vendor]]
+key = "sightengine"
+name = "Sightengine"
+url = "https://sightengine.com/pricing"
+# Starter plan plus overage is the cheapest self-serve option at every volume.
+fixed = 29
+tiers = [[10000, 0.0], [0, 0.002]]

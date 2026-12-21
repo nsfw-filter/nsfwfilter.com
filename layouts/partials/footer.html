@@ -20,6 +20,7 @@
           <li><a href="/model/">{{ partial "icon.html" (dict "name" "cpu" "size" 16) }}<span>{{ i18n "navModel" }}</span></a></li>
           <li><a href="/demo/">{{ partial "icon.html" (dict "name" "image-up" "size" 16) }}<span>{{ i18n "demo" }}</span></a></li>
           <li><a href="/licensing/">{{ partial "icon.html" (dict "name" "badge-check" "size" 16) }}<span>{{ i18n "licensing" }}</span></a></li>
+          <li><a href="/alternatives/">{{ partial "icon.html" (dict "name" "scale" "size" 16) }}<span>{{ i18n "alternatives" }}</span></a></li>
           <li><a href="{{ site.Params.product.huggingface }}" target="_blank" rel="noopener">{{ partial "brand-icon.html" (dict "name" "huggingface" "size" 16) }}<span>Hugging Face</span></a></li>
           <li><a href="{{ site.Params.product.github }}" target="_blank" rel="noopener">{{ partial "brand-icon.html" (dict "name" "github" "size" 16) }}<span>{{ i18n "sourceCode" }}</span></a></li>
         </ul>
@@ -42,7 +43,7 @@
         "ext" (printf `<a href="%s/blob/master/LICENSE" target="_blank" rel="noopener">GPL-3.0</a>` site.Params.product.github)
         "model" `<a href="https://polyformproject.org/licenses/noncommercial/1.0.0" target="_blank" rel="noopener">PolyForm Noncommercial 1.0.0</a>`
         "commercial" (printf `<a href="/licensing/">%s</a>` (i18n "commercialLicense"))) | safeHTML }}</span>
-      <nav class="foot-legal" aria-label="{{ i18n "legal" }}"><a href="/terms/">{{ i18n "terms" }}</a> <a href="/privacy/">{{ i18n "privacy" }}</a> <a href="/refunds/">{{ i18n "refunds" }}</a> <a href="/commercial-license/">{{ i18n "commercialLicense" }}</a> <a href="/evaluation-terms/">{{ i18n "evaluationTerms" }}</a> <a href="/notices/">{{ i18n "notices" }}</a></nav>
+      <nav class="foot-legal" aria-label="{{ i18n "legal" }}"><a href="/terms/">{{ i18n "terms" }}</a> <a href="/privacy/">{{ i18n "privacy" }}</a> <a href="/refunds/">{{ i18n "refunds" }}</a> <a href="/commercial-license/">{{ i18n "commercialLicense" }}</a> <a href="/evaluation-terms/">{{ i18n "evaluationTerms" }}</a> <a href="/notices/">{{ i18n "notices" }}</a> <a href="/subprocessors/">{{ i18n "subprocessors" }}</a></nav>
       {{- /* A page's own translation when it has one, else that language's home. */}}
       <nav class="foot-lang" aria-label="{{ i18n "language" }}">{{ partial "icon.html" (dict "name" "globe" "size" 16) }}
         {{- range hugo.Sites }}

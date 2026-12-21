@@ -1,0 +1,61 @@
+{{- /* Yearly cost of the per-image APIs in data/pricing.toml against the one-time
+       license. {{< cost-calc volume="1000000" vendor="rekognition" >}} */ -}}
+{{- $d := site.Data.pricing -}}
+{{- $volume := int (.Get "volume" | default "1000000") -}}
+{{- $focus := .Get "vendor" | default "" -}}
+{{- $id := printf "calc-%d" .Ordinal -}}
+<div class="calc" id="{{ $id }}" data-focus="{{ $focus }}">
+  <div class="calc-in">
+    <label for="{{ $id }}-n">Images checked per month</label>
+    <input id="{{ $id }}-n" type="number" inputmode="numeric" min="0" step="1000" value="{{ $volume }}">
+    <div class="calc-presets" role="group" aria-label="Common volumes">
+      {{- range slice 100000 1000000 10000000 }}
+      <button type="button" data-n="{{ . }}">{{ if ge . 1000000 }}{{ div . 1000000 }}M{{ else }}{{ div . 1000 }}k{{ end }}</button>
+      {{- end }}
+    </div>
+  </div>
+  {{- /* single.html wraps every table in .table-wrap, so no wrapper here. */}}
+  <table class="calc-out">
+    <thead><tr><th>Service</th><th>Per year</th><th>3 years</th></tr></thead>
+    <tbody>
+      <tr class="calc-us"><td>explicit-image-classifier v6</td><td>$3,000 once</td><td>$3,000</td></tr>
+      {{- range $d.vendor }}
+      <tr data-key="{{ .key }}"{{ if eq .key $focus }} class="calc-focus"{{ end }}><td><a href="{{ .url }}" target="_blank" rel="noopener">{{ .name }}</a></td><td data-y="1">…</td><td data-y="3">…</td></tr>
+      {{- end }}
+    </tbody>
+  </table>
+  <p class="calc-note">List prices for image moderation, checked {{ (time $d.checked).Format "January 2, 2006" }}, before tax. Lowest self-serve plan, standard rates, no commitments or trial credits. Your own server or device costs aren't included. The license covers v6 and every commercial version for 12 months after you buy, and you keep them.</p>
+</div>
+{{- if not (.Page.Scratch.Get "calc") }}{{ .Page.Scratch.Set "calc" true }}
+<script>
+(() => {
+  const vendors = {{ $d.vendor | jsonify | safeJS }};
+  const usd = (x) => "$" + Math.round(x).toLocaleString("en-US");
+  // Tiers are graduated: each image is priced by the band it falls in that month.
+  const monthly = (v, n) => {
+    let cost = v.fixed || 0, from = 0;
+    for (const [upTo, perImage] of v.tiers) {
+      const top = upTo === 0 ? Infinity : upTo;
+      if (n > from) cost += (Math.min(n, top) - from) * perImage;
+      from = top;
+    }
+    return cost;
+  };
+  document.querySelectorAll(".calc").forEach((root) => {
+    const input = root.querySelector("input");
+    const render = () => {
+      const n = Math.max(0, Number(input.value) || 0);
+      for (const v of vendors) {
+        const row = root.querySelector(`tr[data-key="${v.key}"]`);
+        const m = monthly(v, n);
+        row.querySelector('[data-y="1"]').textContent = usd(m * 12);
+        row.querySelector('[data-y="3"]').textContent = usd(m * 36);
+      }
+    };
+    root.querySelectorAll("[data-n]").forEach((b) => b.addEventListener("click", () => { input.value = b.dataset.n; render(); }));
+    input.addEventListener("input", render);
+    render();
+  });
+})();
+</script>
+{{- end }}

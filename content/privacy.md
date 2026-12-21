@@ -71,7 +71,7 @@ Our email is hosted by Titan, GoDaddy's email service, which stores these messag
 
 ## Who else gets your data
 
-We don't sell your data or share it for advertising. The companies named on this page handle it to provide their services. We may share records with an accountant or a tax authority when the law requires it.
+We don't sell your data or share it for advertising. The companies named on this page handle it to provide their services. The [sub-processors page](/subprocessors/) lists them in one table. We may share records with an accountant or a tax authority when the law requires it.
 
 We work from India, so your order details and emails may be handled there.
 

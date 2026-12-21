@@ -1,0 +1,19 @@
+{{ define "main" }}
+<article class="article">
+  <div class="wrap">
+    <header class="article-head">
+      {{ partial "crumbs.html" . }}
+      <h1>{{ .Title }}</h1>
+      {{ with .Params.subtitle }}<p class="dek">{{ . }}</p>{{ end }}
+    </header>
+    <div class="prose">
+      {{ .Content }}
+      <ul>
+        {{- range .RegularPages.ByWeight }}
+        <li><a href="{{ .RelPermalink }}">{{ .Title }}</a>: {{ .Description }}</li>
+        {{- end }}
+      </ul>
+    </div>
+  </div>
+</article>
+{{ end }}

@@ -30,6 +30,17 @@ The extension works in Chrome, Edge, Brave, Opera and Vivaldi. Nothing a user br
 {{- with site.GetPage "/licensing" }}
 - [Licensing]({{ .Permalink }}){{ with .OutputFormats.Get "markdown" }} ([markdown]({{ .Permalink }})){{ end }}: What the noncommercial license covers, and the price, terms and trial for the v6 commercial license.
 {{- end }}
+{{- with site.GetPage "/cost-calculator" }}
+- [Cost calculator]({{ .Permalink }}): Yearly list price of Rekognition, SafeSearch, Azure AI Content Safety and Sightengine at a given volume, next to the one-time license.
+{{- end }}
+{{- with site.GetPage "/subprocessors" }}
+- [Sub-processors]({{ .Permalink }}): The model runs on your hardware, so no data processing agreement is needed.
+{{- end }}
+
+## Alternatives
+{{ with site.GetPage "/alternatives" }}{{ range .RegularPages.ByWeight }}
+- [{{ .Title }}]({{ .Permalink }}): {{ .Description | plainify }}
+{{- end }}{{ end }}
 
 ## Developer docs
 {{ with site.GetPage "/docs" }}{{ range .RegularPages }}

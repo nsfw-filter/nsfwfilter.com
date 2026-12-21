@@ -89,7 +89,7 @@ If it doesn't suit you after all, you have 10 days to get a [full refund](/refun
 
 **NSFWJS** is free under MIT, runs in the browser and sorts images into five classes. Our model gives one score, so it isn't a drop-in replacement.
 
-**Cloud APIs** such as [Amazon Rekognition](https://aws.amazon.com/rekognition/pricing/) charge for each image and need you to send it to the provider. They cover more, including violence. Choose one if you need that or don't want to run a model.
+**Cloud APIs** such as [Amazon Rekognition](https://aws.amazon.com/rekognition/pricing/) charge for each image and need you to send it to the provider. They cover more, including violence. Choose one if you need that or don't want to run a model. The [cost calculator](/cost-calculator/) compares their prices with the license at your volume, and the [alternatives pages](/alternatives/) compare each one.
 
 Results for the models we tested are on [the model page](/model/#other-models).
 
@@ -114,6 +114,14 @@ No. The weights are downloadable and free for noncommercial use. NSFW Filter, th
 ### Can we buy through procurement?
 
 Yes. Paddle is our merchant of record, so your vendor is Paddle and the invoice comes from Paddle. If you can't pay by card, email us and we'll have Paddle send an invoice you can pay by bank transfer, with your purchase order number on it. We'll also fill in a short security questionnaire, and we can send a one-page summary of how data flows and how the model is built and shipped.
+
+### How do we get support?
+
+Email [contact@nsfwfilter.com](mailto:contact@nsfwfilter.com). We reply within one business day, Monday to Friday, 9 AM to 6 PM India time (UTC+5:30). Support covers setup, thresholds and questions about the license.
+
+### Do you need a data processing agreement?
+
+No. The model runs on your side, so we never process your data. The [sub-processors page](/subprocessors/) lists the companies that handle website and order data.
 
 ### Will you sign our contract?
 

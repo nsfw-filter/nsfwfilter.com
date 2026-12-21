@@ -494,3 +494,18 @@ ul, ol { margin: 0; padding: 0; }
 .demo-item.is-shown .demo-reveal .ic-show, .demo-item:not(.is-shown) .demo-reveal .ic-blur { display: none; }
 .demo-clear { justify-self: start; }
 @media (max-width: 600px) { .demo-drop { padding: 32px 16px; } .demo-list { grid-template-columns: 1fr 1fr; gap: 12px; } .demo-meta { padding: 10px 12px 12px; } }
+
+/* Cost calculator */
+.calc { display: grid; gap: 16px; margin: 24px 0; padding: 20px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.calc-in { display: grid; gap: 8px; }
+.calc-in label { font-weight: 650; color: var(--ink); }
+.calc-in input { font: inherit; font-variant-numeric: tabular-nums; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); max-width: 260px; }
+.calc-presets { display: flex; gap: 8px; flex-wrap: wrap; }
+.calc-presets button { font: inherit; font-size: 15px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 99px; background: var(--bg); color: var(--ink); cursor: pointer; }
+.calc-presets button:hover { border-color: var(--accent); color: var(--accent); }
+.calc .table-wrap { margin: 0; }
+.calc-out td:not(:first-child), .calc-out th:not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.calc-us td { font-weight: 650; color: var(--accent-ink); }
+.calc-focus td { background: var(--accent-soft); }
+.calc-note { font-size: 15px; color: var(--muted); margin: 0; }
+@media (max-width: 480px) { .calc { padding: 14px; } .calc-out th, .calc-out td { padding-left: 8px; padding-right: 8px; } }
