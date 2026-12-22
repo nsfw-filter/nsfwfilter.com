@@ -22,7 +22,7 @@ stats:
   - icon: "hard-drive"
     value: "11 MB"
     label: "model, inside the extension"
-stats_note: "v6 at the default, on an independent test. [How we measured](/model/#accuracy)"
+stats_note: "v6 at the default, on a held-out test. [How we measured](/model/#accuracy)"
 
 steps:
   - icon: "download"

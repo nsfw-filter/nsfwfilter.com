@@ -88,17 +88,22 @@ def scores(folder):
     return [score(p) for p in Path(folder).rglob("*") if p.suffix.lower() in EXT]
 
 
+def rate(values, t):
+    return sum(z >= t for z in values) / len(values) if values else float("nan")
+
+
 explicit, safe = scores("explicit"), scores("safe")
 for t in [0, T0, -4.54, -5]:
-    caught = sum(z >= t for z in explicit) / len(explicit)
-    blocked = sum(z >= t for z in safe) / len(safe)
+    caught, blocked = rate(explicit, t), rate(safe, t)
     print(f"{t:6.2f}  caught {caught:6.1%}  safe blocked {blocked:6.2%}")
 
-k = len(safe) // 100
-print("blocks about 1% of your safe images:", sorted(safe, reverse=True)[k])
+limit = 0.01  # the share of safe images you can afford to block
+k = int(limit * len(safe))
+# just above the first safe score to let through, so at most k are blocked
+print(f"blocks at most {limit:.1%} of these safe images:", sorted(safe, reverse=True)[k] + 1e-6)
 ```
 
-Choose the threshold from the safe images. Decide how many safe images you can afford to block, then set the cutoff just above them. A review team can absorb a higher rate than an automatic block can. With fewer than 1,000 safe images, a rate under 0.1% is only a rough estimate.
+Choose the threshold from the safe images. Set `limit` to the share you can afford to block, and the last line prints the cutoff. It works without explicit images too, but then `caught` shows `nan`. Then check that cutoff on images you didn't use to pick it. A review team can absorb a higher rate than an automatic block can. With fewer than 1,000 safe images, a rate under 0.1% is only a rough estimate.
 
 ## Use a score cutoff
 

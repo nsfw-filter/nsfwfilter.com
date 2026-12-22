@@ -112,7 +112,7 @@ if (z >= -5) console.log('blocked at -5')
 
 ### Use the npm package in Node
 
-The npm package runs in Node too, but TensorFlow.js's default Node backend is slow, about 20 seconds per image on a laptop. On a server, use ONNX Runtime instead. In Node, `load()` with no URL reads the bundled weights from disk. Pass the image as RGBA pixels:
+The npm package runs in Node too, but TensorFlow.js's default Node backend is slow, about 7 to 9 seconds per image on an M5 Pro. The WASM backend takes about 0.25 seconds there. On a server, use ONNX Runtime instead. In Node, `load()` with no URL reads the bundled weights from disk. Pass the image as RGBA pixels:
 
 ```bash
 npm install @nsfwfilter/classifier @tensorflow/tfjs pngjs

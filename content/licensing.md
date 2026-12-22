@@ -157,7 +157,7 @@ NSFW Filter, the browser extension, is free and open source under GPL-3.0. Anyon
 
 ## The commercial release
 
-The current commercial release is **explicit-image-classifier v6**, on the `v6` branch of [nsfw-filter/explicit-image-classifier](https://huggingface.co/nsfw-filter/explicit-image-classifier/tree/v6) at commit `34d6b4326c9c8e76b0dc9171dda7a97c1245fc21`. Later commits on the branch, such as `030c083`, change only the model card, so the files and checksums are the same. SHA-256 checksums of its model files:
+The current commercial release is **explicit-image-classifier v6**, on the `v6` branch of [nsfw-filter/explicit-image-classifier](https://huggingface.co/nsfw-filter/explicit-image-classifier/tree/v6) at commit `34d6b4326c9c8e76b0dc9171dda7a97c1245fc21`. Later commits on the branch don't change the model files. They update the model card, and [`8886605`](https://huggingface.co/nsfw-filter/explicit-image-classifier/commit/8886605ab70ca059eef35e1035eb7aa4b3fa73be) makes the example `preprocess.mjs` put transparent images on white. The matching npm package is `@nsfwfilter/classifier` 0.2.1, with the same TensorFlow.js files. SHA-256 checksums of its model files:
 
 | File | SHA-256 |
 |---|---|

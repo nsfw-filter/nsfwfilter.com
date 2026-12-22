@@ -24,7 +24,7 @@ stats:
   - icon: "hard-drive"
     value: "11 MB"
     label: "model, di dalam ekstensi"
-stats_note: "v6 pada pengaturan bawaan, dalam uji independen. [Cara kami mengukur](/model/#accuracy)"
+stats_note: "v6 pada pengaturan bawaan, pada gambar di luar data latih. [Cara kami mengukur](/model/#accuracy)"
 
 steps:
   - icon: "download"

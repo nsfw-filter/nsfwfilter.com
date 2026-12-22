@@ -24,7 +24,7 @@ stats:
   - icon: "hard-drive"
     value: "11 MB"
     label: "拡張機能に内蔵のモデル"
-stats_note: "v6、初期設定、独立したテストでの結果。[測定方法](/model/#accuracy)"
+stats_note: "v6、初期設定、学習に使っていない画像での結果。[測定方法](/model/#accuracy)"
 
 steps:
   - icon: "download"

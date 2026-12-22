@@ -24,7 +24,7 @@ stats:
   - icon: "hard-drive"
     value: "11 MB"
     label: "de modelo, dentro de la extensión"
-stats_note: "v6 con el ajuste predeterminado, en una prueba independiente. [Cómo lo medimos](/model/#accuracy)"
+stats_note: "v6 con el ajuste predeterminado, con imágenes no usadas en el entrenamiento. [Cómo lo medimos](/model/#accuracy)"
 
 steps:
   - icon: "download"

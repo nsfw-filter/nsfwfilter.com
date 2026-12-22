@@ -87,34 +87,78 @@ img:not([data-nsfw="safe"]) {
 }
 ```
 
-`extension/content.js` sends each image's URL for a verdict, including images added later:
+`extension/content.js` asks for a verdict on each image once it loads. If the image's source changes, it hides the image again and asks for a new one:
 
 ```js
-const seen = new WeakSet()
+const checked = new WeakMap() // image -> the URL its verdict is for
 
-function check (img) {
-  if (seen.has(img)) return
-  seen.add(img)
-  chrome.runtime.sendMessage({ type: 'classify', url: img.currentSrc || img.src }).then((r) => {
-    // Anything but a clear "not explicit" stays hidden, errors included.
-    img.dataset.nsfw = r?.explicit === false ? 'safe' : 'blocked'
-    img.dataset.nsfwZ = r?.z
+// The page's blob: URLs don't open in the offscreen document, so send the bytes.
+async function portable (url) {
+  if (!url.startsWith('blob:')) return url
+  const blob = await (await fetch(url)).blob()
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader()
+    reader.onload = () => resolve(reader.result)
+    reader.onerror = () => reject(reader.error)
+    reader.readAsDataURL(blob)
   })
 }
 
-for (const img of document.images) check(img)
+function reset (img) {
+  checked.delete(img)
+  delete img.dataset.nsfw
+  delete img.dataset.nsfwZ
+}
+
+async function check (img) {
+  const url = img.currentSrc || img.src
+  if (!url || checked.get(img) === url) return
+  reset(img)
+  checked.set(img, url)
+  const r = await portable(url)
+    .then((url) => chrome.runtime.sendMessage({ type: 'classify', url }))
+    .catch(() => null)
+  if (checked.get(img) !== url) return // the image changed while we waited
+  // Anything but a clear "not explicit" stays hidden, errors included.
+  img.dataset.nsfw = r?.explicit === false ? 'safe' : 'blocked'
+  img.dataset.nsfwZ = r?.z
+}
+
+const checkLoaded = (img) => { if (img.complete) check(img) }
+
+// load doesn't bubble, so listen in the capture phase. It also covers a late or changed src.
+document.addEventListener('load', (e) => {
+  if (e.target instanceof HTMLImageElement) check(e.target)
+}, true)
 
 new MutationObserver((records) => {
-  for (const record of records) {
-    for (const node of record.addedNodes) {
-      if (node instanceof HTMLImageElement) check(node)
-      else if (node.querySelectorAll) node.querySelectorAll('img').forEach(check)
+  for (const { type, target, addedNodes } of records) {
+    if (type === 'attributes') {
+      // A new source: hide the image again until its load event brings a new verdict.
+      const img = target instanceof HTMLImageElement ? target : target.parentElement?.querySelector('img')
+      if (img) reset(img)
+      continue
+    }
+    for (const node of addedNodes) {
+      if (node instanceof HTMLImageElement) checkLoaded(node)
+      else if (node.querySelectorAll) node.querySelectorAll('img').forEach(checkLoaded)
     }
   }
-}).observe(document, { childList: true, subtree: true })
+}).observe(document, { childList: true, subtree: true, attributes: true, attributeFilter: ['src', 'srcset'] })
+
+for (const img of document.images) checkLoaded(img)
 ```
 
 An error, or a reply without a verdict, leaves the image hidden. For a school filter, failing closed is usually what you want. `data-nsfw-z` keeps the score on the element, so you can read it in DevTools while you tune.
+
+To blur blocked images instead of hiding them, add this to the end of `hide.css`. Images still waiting for a verdict stay hidden:
+
+```css
+img[data-nsfw="blocked"] {
+  visibility: visible !important;
+  filter: blur(30px) !important;
+}
+```
 
 ## Route requests in the service worker
 
@@ -256,14 +300,14 @@ The **Network** tab of the offscreen console should list only `chrome-extension:
 
 ## Plan for speed
 
-Each image is a full 384 x 384 pass through the model, on one thread for WASM. From 0.2.0 the package runs attention one head at a time on WASM, which made our own extension about 3 times faster there. Still, expect up to seconds per image on a slow machine, not milliseconds. Time it on the slowest Chromebook you support.
+Each image is a full 384 x 384 pass through the model, on one thread for WASM. From 0.2.0 the package runs attention one head at a time on WASM, which made our own extension about 3 times faster there. In Chrome on an Apple M5 Pro, an image took 21 to 75 ms on WebGL and 440 to 720 ms on WASM. With the CPU slowed down 4 times, WASM took about 2.2 seconds. We haven't measured on a Chromebook. Time it on the slowest one you support, and check that it logs `classifier ready on webgl`.
 
 Predictions run in the order images finish loading, so on a long page the last images wait their turn. If that matters, send images as they near the viewport.
 
 ## Limits
 
 - The request for the image is a CORS request without cookies, so images that need the site's login may not load. They stay hidden.
-- The content script checks new `<img>` elements, not `src` changes on existing ones, CSS backgrounds or video. Lazy-loading sites that swap `src` need a `MutationObserver` on the `src` attribute too.
+- The content script checks `<img>` elements. It doesn't check CSS backgrounds, video or images inside a shadow root, so those stay visible.
 - It runs in the top frame only. Add `"all_frames": true` to the content script to cover iframes.
 - The model sees the whole image shrunk to 384 x 384. A small explicit area in a large image can be missed.
 

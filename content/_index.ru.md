@@ -24,7 +24,7 @@ stats:
   - icon: "hard-drive"
     value: "11 MB"
     label: "модель внутри расширения"
-stats_note: "v6 с настройками по умолчанию, независимый тест. [Как мы измеряли](/model/#accuracy)"
+stats_note: "v6 с настройками по умолчанию, на изображениях вне обучения. [Как мы измеряли](/model/#accuracy)"
 
 steps:
   - icon: "download"

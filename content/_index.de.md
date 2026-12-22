@@ -24,7 +24,7 @@ stats:
   - icon: "hard-drive"
     value: "11 MB"
     label: "Modell, in der Erweiterung enthalten"
-stats_note: "v6 in der Standardeinstellung, in einem unabhängigen Test. [So haben wir gemessen](/model/#accuracy)"
+stats_note: "v6 in der Standardeinstellung, mit Bildern, die nicht im Training waren. [So haben wir gemessen](/model/#accuracy)"
 
 steps:
   - icon: "download"
