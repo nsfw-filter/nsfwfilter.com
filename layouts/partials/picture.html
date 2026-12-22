@@ -10,12 +10,17 @@
   {{- if not $small }}{{ $small = $r }}{{ end -}}
   {{- $set = $set | append (printf "%s %dw" $r.RelPermalink $r.Width) -}}
 {{- end -}}
-{{- /* An eager (hero) image paints a tiny inline preview with the first frame,
-       so the slot never sits empty while the full image downloads. No async
-       decode on it: that can hold the LCP paint back a frame. */ -}}
-{{- $lqip := "" -}}
-{{- if $.eager }}{{ $lqip = printf "background:url(data:image/webp;base64,%s) center/cover" (($img.Resize "32x webp q50").Content | base64Encode) }}{{ end -}}
-<img src="{{ $small.RelPermalink }}" srcset="{{ delimit (uniq $set) ", " }}" sizes="{{ $.sizes }}" width="{{ $small.Width }}" height="{{ $small.Height }}" alt="{{ $.alt }}"{{ if $.eager }} fetchpriority="high" style="{{ $lqip | safeCSS }}"{{ else }} loading="lazy" decoding="async"{{ end }}>
+{{- if $.eager -}}
+{{- /* The hero ships inside the HTML. On GitHub Pages a separate request costs a
+       full round trip after the HTML, so the hero painted visibly after the
+       text; inline, it arrives with the first frame. One 2x-sized copy, since a
+       data URI can't be cached for a srcset to pick from. */ -}}
+{{- $w := cond (gt 1200 $img.Width) $img.Width 1200 -}}
+{{- $r := $img.Resize (printf "%dx webp q78" $w) -}}
+<img src="data:image/webp;base64,{{ $r.Content | base64Encode }}" width="{{ div $r.Width 2 }}" height="{{ div $r.Height 2 }}" alt="{{ $.alt }}">
+{{- else -}}
+<img src="{{ $small.RelPermalink }}" srcset="{{ delimit (uniq $set) ", " }}" sizes="{{ $.sizes }}" width="{{ $small.Width }}" height="{{ $small.Height }}" alt="{{ $.alt }}" loading="lazy" decoding="async">
+{{- end }}
 {{- else -}}
 {{- with .src }}{{ errorf "picture: image %q not found in assets" . }}{{ end -}}
 {{- end -}}
