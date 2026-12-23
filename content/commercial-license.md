@@ -1,13 +1,13 @@
 ---
 title: "Commercial license"
-seoTitle: "NSFW Filter commercial license, version 1.2"
+seoTitle: "NSFW Filter commercial license, version 1.3"
 description: "The full text of the NSFW Filter commercial license for the explicit-image-classifier model: $3,000 once per company, perpetual, with 12 months of new commercial versions."
 subtitle: "The agreement you accept when you buy a license for the commercial version of the model."
 type: "page"
 og_image: "images/og/licensing.jpg"
 ---
 
-Version 1.2. Last updated December 20, 2026.
+Version 1.3. Last updated December 23, 2026.
 
 This is an agreement between you and Navendu Pottekkat, an individual trading as NSFW Filter ("we", "us"). It lets your company use the commercial release of the explicit-image-classifier model in its products and work, for a one-time fee. It doesn't cover v4b.
 
@@ -19,7 +19,7 @@ You accept this agreement when you pay the fee. If you accept for a company, you
   - the Commercial Release described in section 4, and
   - any later version we expressly designate as a commercial release and release within 12 months after the purchase date.
 - **Excluded versions** means explicit-image-classifier v4b, in every format, and any other version we haven't expressly designated as a commercial release. They aren't part of the Licensed Model, even if they share its name. This agreement gives you no rights to them.
-- **You** means the company named on the order or in our confirmation email, plus any company it controls. If the order names only a person, You means that person. Control means owning more than half of a company, or having the power to direct it.
+- **You** means the company named on the order or in our confirmation email, plus any company it controls. If the order names only a person, You means that person. Control means owning more than half of a company, or having the power to direct it. A company that controls you, or a sister company under the same owner, isn't covered and needs its own license, unless it only uses the Licensed Model inside your product.
 - **Your product** means any software, device or service you make or run, including internal tools.
 - **Fee** means the price you paid for this license, before tax.
 - **Purchase date** means the date on your receipt.
@@ -32,6 +32,8 @@ Once you've paid the fee, you have a worldwide, non-exclusive, perpetual license
 - change the Licensed Model. You can convert it, compress it, fine-tune it, or combine it with other models.
 - ship the Licensed Model inside your product, including on your customers' devices and servers, in web pages that download it to a browser, and in apps and browser extensions you publish on public stores, free or paid.
 - let contractors and hosting providers do these things for you.
+
+We also grant you a patent license for the Licensed Model, for the same uses. It covers patent claims we can license, or become able to license, that you would infringe by using the Licensed Model. If you claim in writing that the Licensed Model infringes a patent, this patent license ends.
 
 There are no usage fees and no reporting. Your customers can use the Licensed Model as part of your product. They don't need a license from us for that.
 
@@ -120,3 +122,5 @@ Paddle, our reseller and merchant of record, handles payment, tax and invoices u
 ## 14. Contact
 
 Navendu Pottekkat, [contact@nsfwfilter.com](mailto:contact@nsfwfilter.com).
+
+Notices under this agreement go by email: yours to that address, ours to the email address on your order, or a newer one you send us.

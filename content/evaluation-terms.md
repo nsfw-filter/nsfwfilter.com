@@ -7,7 +7,7 @@ type: "page"
 og_image: "images/og/licensing.jpg"
 ---
 
-Version 1.1. Last updated December 18, 2026.
+Version 1.2. Last updated December 23, 2026.
 
 These terms let a company test the commercial release of the explicit-image-classifier model for 10 days, free, before buying a [commercial license](/commercial-license/). You don't need to sign up. Download the model and start.
 
@@ -86,7 +86,7 @@ Either of us can ask any court, at any time, for an urgent order to stop misuse 
 ## Definitions
 
 - The **licensor** is Navendu Pottekkat, an individual trading as NSFW Filter.
-- The **software** is the release of the explicit-image-classifier model that we name as the commercial release on the [licensing page](/licensing/): its weights, config files and example code. It doesn't include v4b.
+- The **software** is the release of the explicit-image-classifier model that we name as the commercial release on the [licensing page](/licensing/): its weights, config files and example code, and the matching versions of our `@nsfwfilter/classifier` npm package. It doesn't include v4b.
 - **You** means the person or company agreeing to these terms.
 - **Your company** is the organization you work for, plus every organization that controls it, is controlled by it, or is under common control with it.
 - **Use** means anything you do with the software that needs a license.
